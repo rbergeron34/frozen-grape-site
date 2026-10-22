@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/count21/support",
     "/hoopstrivia2/support",
     "/dailyproverb/support",
+    "/glowcount/support",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "monthly" as const,

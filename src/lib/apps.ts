@@ -450,6 +450,74 @@ export const APPS: AppEntry[] = [
     },
   },
   {
+    // Copy mirrors release/website-content/landing.md in the Glowcount app repo
+    // ("Population Puzzle (Idea)"); prices mirror release/iap/.
+    slug: "glowcount",
+    name: "Glowcount",
+    shortName: "Glowcount",
+    category: "Games",
+    status: "coming-soon",
+    featured: false, // until Ryan's ready to announce it on the home page (needs a scene and an orbit slot)
+    tagline: "Paint where the people live.",
+    description:
+      "A daily geography puzzle: paint where half of a country's people live, on as little land as you can, then watch the lights come on.",
+    longDescription:
+      "Everyone in a country is hiding as fireflies. Paint where half of them live, on as little land as you can, then lock it in and watch the lights come on. A few cities hold a surprising share of a country, and Glowcount shows you exactly how little land they need. Three puzzles every night (World, Your country and Wildcard), one streak, a spoiler-free card to share your night, and Glowcount Plus for every night since launch, unlimited fresh puzzles and Pick a place.",
+    icon: "/assets/apps/glowcount/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "4+",
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Three puzzles every night: World, Your country and Wildcard",
+      "New puzzles at midnight, wherever you are",
+      "One streak, kept by any puzzle finished on its night",
+      "The last 7 nights are free to catch up",
+      "A spoiler-free card to share your night",
+      "A Home Screen widget and an optional nightly reminder",
+      "Glowcount Plus: every night since launch, unlimited fresh puzzles and Pick a place",
+    ],
+    privacyInfo: "No data collected",
+    platforms: ["iPhone"],
+    inAppPurchases: [
+      { name: "Glowcount Plus, monthly", price: "$4.99" },
+      { name: "Glowcount Plus, yearly", price: "$24.99" },
+      { name: "Glowcount Plus, lifetime", price: "$49.99" },
+    ],
+    subscription: {
+      name: "Glowcount Plus",
+      period: "per month",
+      price: "$4.99",
+      note: "A yearly plan ($24.99 per year, with a 1-week free trial) and a one-time lifetime purchase ($49.99) are also available. The three nightly puzzles, the last 7 nights, the streak, sharing, the widget and the reminder stay free.",
+    },
+    gameCenter: true,
+    disclaimers: [
+      "Glowcount's population figures are estimates from a global model (GHS-POP R2023A, European Commission Joint Research Centre), not a headcount. Answers are a good picture, not a census.",
+      "Borders and place names come from Natural Earth. Their appearance in Glowcount isn't a statement about any border or territory, and Glowcount leaves out countries whose borders are disputed or legally sensitive.",
+    ],
+    legal: { privacy: "/glowcount/privacy", terms: "/glowcount/terms" },
+    legalEffectiveDate: "October 22, 2026", // same as EFFECTIVE_DATE in src/app/glowcount/content.ts
+    landingPath: "/glowcount",
+    accent: "#436838",
+    tint: "rgba(170,235,70,.16)",
+    iconBg: "#06110f",
+    fallbackGlyph: "✦",
+    lead: "A daily geography puzzle about where people live.",
+    screenHeadline: "Watch the lights come on.",
+    showcaseFeatures: [
+      { glyph: "◐", title: "Three puzzles every night", desc: "World, Your country and Wildcard." },
+      { glyph: "✦", title: "One streak", desc: "Kept by any puzzle finished on its night." },
+      { glyph: "◎", title: "Real data", desc: "A model of where people live, honestly labeled." },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/glowcount/screen-1.png",
+      alt: "Glowcount's reveal for Egypt: fireflies light up along the Nile, half of Egypt fits on just 0.74% of the land, and the score is 45",
+    },
+  },
+  {
     // Slug stays `hoops-connect` so URLs and legal paths survive the rename.
     slug: "hoops-connect",
     name: "Hoops Slate", // renamed in-app July 2026; trademark check still pending
