@@ -10,7 +10,7 @@ import { EFFECTIVE_DATE } from "../content";
 export const metadata: Metadata = {
   title: "Glowcount — Privacy Policy",
   description:
-    "Glowcount keeps your results, streak and settings on your iPhone: no account, no ads, no tracking. Puzzles download from a server that keeps no record of who asked.",
+    "Glowcount keeps your results, streak and settings on your iPhone: no account, no ads, no tracking. Puzzles download from a server whose request logs are deleted after a day.",
   alternates: { canonical: "/glowcount/privacy" },
 };
 
@@ -36,12 +36,13 @@ export default function GlowcountPrivacyPage() {
         <ul className={legalUl}>
           <li>Your results, streak and settings stay on your iPhone. There&rsquo;s no Glowcount account.</li>
           <li>
-            Each night&rsquo;s puzzles download from our puzzle server, which doesn&rsquo;t keep a
-            record of who asked.
+            Each night&rsquo;s puzzles download from our puzzle server. Its host keeps a log of
+            those requests, including your network address, for one day, then deletes it.
           </li>
           <li>No ads, no third-party analytics, no tracking.</li>
           <li>
-            App Store privacy label: <strong>Data Not Collected</strong>.
+            App Store privacy label: <strong>Data Not Linked to You: Location</strong> (that
+            one-day log), used only to deliver puzzles.
           </li>
           <li>Apple handles purchases. We never see your payment details.</li>
         </ul>
@@ -61,8 +62,9 @@ export default function GlowcountPrivacyPage() {
         </h2>
         <p>
           Nothing that identifies you. Glowcount contains no advertising, analytics or tracking
-          code, and it doesn&rsquo;t collect your name, email, location, contacts or advertising
-          identifier.
+          code, and it doesn&rsquo;t collect your name, email, precise location, contacts or
+          advertising identifier. The one thing kept, briefly, is the puzzle server&rsquo;s request
+          log below.
         </p>
 
         <h3 id="what-our-puzzle-server-receives" className={legalH3}>
@@ -74,8 +76,16 @@ export default function GlowcountPrivacyPage() {
             downloads them from our puzzle server: the night&rsquo;s list of puzzles, then the
             puzzles themselves, including the one for your country. Like any web request, each one
             comes from your device&rsquo;s network address. The server only checks that a
-            puzzle&rsquo;s date has begun somewhere in the world, then sends it. It doesn&rsquo;t
-            keep these requests.
+            puzzle&rsquo;s date has begun somewhere in the world, then sends it.
+          </li>
+          <li>
+            <strong>The request log.</strong> Our host keeps a log of these requests for one day,
+            then deletes it. Each entry holds the network address, the device and app type the
+            request reports (its user agent), the time, and which file was asked for. A network
+            address gives a rough idea of where a device is, which is why the App Store label lists
+            Location, not linked to you. We use the log only to keep the puzzle server working. We
+            don&rsquo;t combine it with anything else, use it for advertising, or try to work out
+            who you are.
           </li>
         </ul>
         <p>
@@ -90,7 +100,7 @@ export default function GlowcountPrivacyPage() {
           Glowcount reads your App Store country from your device to choose your Your country
           puzzle. You can pick a different country in Settings › Your country. Which country&rsquo;s
           puzzle the app downloads is the only thing about you a puzzle request could suggest, and
-          the server doesn&rsquo;t keep it.
+          it&rsquo;s in the request log for one day only.
         </p>
 
         <h2 id="notifications" className={legalH2}>
@@ -166,8 +176,8 @@ export default function GlowcountPrivacyPage() {
             behavior.
           </li>
           <li>
-            <strong>On our server:</strong> nothing about you is kept, so there&rsquo;s nothing to
-            delete.
+            <strong>On our server:</strong> the request log is deleted after one day. Nothing else
+            about you is kept.
           </li>
           <li>
             <strong>Purchases:</strong> your purchase history is kept by Apple with your Apple

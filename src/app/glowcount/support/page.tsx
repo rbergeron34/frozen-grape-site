@@ -86,7 +86,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "How do I delete my data?",
-    a: "Deleting Glowcount removes everything it stored on your iPhone, including your results and streak. There's nothing of yours on our servers.",
+    a: "Deleting Glowcount removes everything it stored on your iPhone, including your results and streak. Apart from the puzzle server's request log, which is deleted after a day, there's nothing of yours on our servers.",
   },
   {
     q: "Why does Glowcount ask to send notifications?",

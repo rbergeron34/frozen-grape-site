@@ -479,7 +479,7 @@ export const APPS: AppEntry[] = [
       "A Home Screen widget and an optional nightly reminder",
       "Glowcount Plus: every night since launch, unlimited fresh puzzles and Pick a place",
     ],
-    privacyInfo: "No data collected",
+    privacyInfo: "Data not linked to you",
     platforms: ["iPhone"],
     inAppPurchases: [
       { name: "Glowcount Plus, monthly", price: "$4.99" },
