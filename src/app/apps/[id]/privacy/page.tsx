@@ -38,6 +38,7 @@ export default async function AppPrivacyPage({ params }: { params: Promise<{ id:
   if (app.legal && app.legal.privacy !== canonical) redirect(app.legal.privacy);
 
   const collectsNothing = app.privacyInfo === "No data collected";
+  const collection = app.privacyCollection;
   const hasPurchases =
     (app.inAppPurchases?.length ?? 0) > 0 || !!app.subscription || app.price !== "Free";
 
@@ -58,15 +59,27 @@ export default async function AppPrivacyPage({ params }: { params: Promise<{ id:
           In one sentence
         </h2>
         <p>
-          {collectsNothing
-            ? `${app.name} does not collect personal data — what you do in the app stays on your device.`
-            : `${app.name} is built to collect as little as possible; this page describes exactly what is and isn't handled.`}
+          {collection
+            ? collection.summary
+            : collectsNothing
+              ? `${app.name} does not collect personal data — what you do in the app stays on your device.`
+              : `${app.name} is built to collect as little as possible; this page describes exactly what is and isn't handled.`}
         </p>
 
         <h2 id="what-we-collect" className={legalH2}>
           What we collect
         </h2>
-        {collectsNothing ? (
+        {collection ? (
+          <>
+            {collection.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p>
+              This matches the app&rsquo;s privacy label on the App Store:{" "}
+              <strong>{collection.label}</strong>.
+            </p>
+          </>
+        ) : collectsNothing ? (
           <>
             <p>
               We do not collect, store, or transmit personal information through {app.name}. There
@@ -167,8 +180,9 @@ export default async function AppPrivacyPage({ params }: { params: Promise<{ id:
           Children
         </h2>
         <p>
-          {app.name} is rated {app.ageRating} and does not knowingly collect information from
-          anyone, including children. If you have a concern, contact <SupportEmail />.
+          {app.name} is rated {app.ageRating} and does not knowingly collect{" "}
+          {collection ? "personal information" : "information"} from anyone, including children.
+          If you have a concern, contact <SupportEmail />.
         </p>
 
         <h2 id="changes" className={legalH2}>
