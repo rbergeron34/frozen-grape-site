@@ -234,9 +234,9 @@ export const APPS: AppEntry[] = [
     status: "live",
     tagline: "One proverb a day, beautifully set",
     description:
-      "A clean, distraction-free way to read, journal, and reflect on the Book of Proverbs — one verse a day.",
+      "A clean, distraction-free way to read, journal, and reflect on the Book of Proverbs — a verse for every day of the year.",
     longDescription:
-      "Daily Proverb (formerly Daily Wisdom) serves one verse a day from the Book of Proverbs — 365 curated proverbs in a clean, distraction-free reader. Save favorites, keep private journal notes on any verse, and build a gentle reading streak. Beautiful share cards, Home and Lock Screen widgets, and up to three daily reminders keep wisdom close; favorites and notes sync privately across your devices through iCloud.",
+      "One verse a day from the Book of Proverbs: 365 proverbs, one for every day of the year, in four translations and a calm, distraction-free design. Save favorites and keep private journal notes on any verse, free for everyone, and build a gentle reading streak. Share cards, Home Screen and Lock Screen widgets, and up to three daily reminders keep wisdom close; favorites and notes sync privately across your devices through iCloud.",
     icon: "/assets/apps/daily-proverb/icon.png",
     rating: 5.0,
     ratingsCount: 2,
@@ -245,10 +245,10 @@ export const APPS: AppEntry[] = [
     size: "13.5 MB",
     developer: APP_STORE_SELLER,
     features: [
-      "A daily proverb, from a library of 365 curated verses",
-      "Per-verse journal notes and favorites, synced via iCloud",
+      "A proverb for every day of the year — 365 verses",
+      "Journal notes and favorites, free for everyone and synced via iCloud",
       "Reading streaks and beautiful shareable verse cards",
-      "Home Screen and Lock Screen widgets",
+      "A Home Screen widget in your chosen translation, plus Lock Screen widgets",
       "Up to three daily reminder notifications",
       "Four translations — NIV free; KJV, NLT, and ESV with Premium",
       "Dark mode and adjustable text sizes",
@@ -266,11 +266,6 @@ export const APPS: AppEntry[] = [
       period: "per month", // EDITABLE — confirm live pricing once the 3.0 update ships
       price: "$2.99",
       note: "An annual plan ($19.99/year) and a one-time Lifetime unlock ($39.99) are also available; monthly and annual include a 3-day free trial.",
-    },
-    upcoming: {
-      version: "3.0",
-      notes: "A complete refresh: a 365-verse library, journal notes, reading streaks, widgets, and four translations.",
-      today: "Until then it's listed on the App Store as Daily Wisdom.",
     },
     privacyNotes: [
       {
@@ -291,14 +286,14 @@ export const APPS: AppEntry[] = [
     lead: "One proverb a day, beautifully set.",
     screenHeadline: "A small daily pause.",
     showcaseFeatures: [
-      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one idea at a time." },
-      { glyph: "✎", title: "Journal & favorites", desc: "Keep what resonates, privately." },
+      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one for every day." },
+      { glyph: "✎", title: "Journal & favorites", desc: "Free, and kept privately." },
       { glyph: "—", title: "No feeds", desc: "Just a moment to think." },
     ],
     screen: {
       kind: "image",
       src: "/assets/apps/daily-proverb/screen-1.png",
-      alt: "Daily Proverb's Today screen with a Proverbs verse, reading streak, and saved reflection",
+      alt: "The Today screen with a Proverbs verse, reading streak, and saved reflection",
     },
   },
   {
