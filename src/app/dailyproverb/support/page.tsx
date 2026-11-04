@@ -48,7 +48,7 @@ export default function DailyProverbSupportPage() {
       </section>
 
       <div className="mt-12 flex flex-wrap gap-5 text-sm">
-        <Link href="/dailyproverb" className="font-medium underline">Marketing page</Link>
+        <Link href="/dailyproverb" className="font-medium underline">About Daily Wisdom</Link>
         <Link href="/apps/daily-proverb/privacy" className="font-medium underline">Privacy Policy</Link>
         <Link href="/apps/daily-proverb/terms" className="font-medium underline">Terms of Use</Link>
       </div>
