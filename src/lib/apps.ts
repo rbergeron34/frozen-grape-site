@@ -323,7 +323,7 @@ export const APPS: AppEntry[] = [
     rating: 0,
     ratingsCount: 0,
     price: "Free",
-    ageRating: "4+", // 1.1 App Store listing draft; was 9+ (Health or Wellness Topics) — confirm in App Store Connect
+    ageRating: "4+", // matches the live App Store listing (checked 2026-11-17); the site said 9+ before 1.1
     size: "17 MB",
     developer: APP_STORE_SELLER,
     features: [
