@@ -86,6 +86,13 @@ export interface AppEntry {
    * Each becomes its own headed section after "What we collect."
    */
   privacyNotes?: { heading: string; body: string }[];
+  /**
+   * Replaces the generated privacy page's one-sentence summary and "What we
+   * collect" section, for an app that sends something the generic copy doesn't
+   * describe (LockIN's crash reports). `label` is the App Store privacy label,
+   * shown in bold.
+   */
+  privacyCollection?: { summary: string; paragraphs: string[]; label: string };
   /** Overrides the shared effective date on the generated /apps/<slug>/privacy + /terms pages. */
   legalEffectiveDate?: string;
 
@@ -316,7 +323,7 @@ export const APPS: AppEntry[] = [
     rating: 0,
     ratingsCount: 0,
     price: "Free",
-    ageRating: "9+", // Apple's questionnaire: Health or Wellness Topics
+    ageRating: "4+", // matches the live App Store listing (checked 2026-11-17); the site said 9+ before 1.1
     size: "17 MB",
     developer: APP_STORE_SELLER,
     features: [
@@ -329,7 +336,7 @@ export const APPS: AppEntry[] = [
       "Apple Music with coaching-cue ducking and on-device AI mixes",
     ],
     appStoreUrl: "https://apps.apple.com/us/app/lockin-zone-2-running/id6788562182",
-    privacyInfo: "No data collected",
+    privacyInfo: "Data not linked to you",
     platforms: ["iPhone", "Apple Watch"],
     usesAI: true,
     aiNote: "Drafts playlists with on-device Apple Intelligence — nothing is sent to AI servers.",
@@ -342,25 +349,28 @@ export const APPS: AppEntry[] = [
     privacyNotes: [
       {
         heading: "Health & workout data",
-        body: "With your permission, LockIN reads your heart rate and workout history from Apple Health to coach you in real time and calibrate your zones, and saves each run back to Apple Health as a workout. All of it stays in Apple Health and on your device — LockIN has no servers, and your health data is never transmitted to us or anyone else.",
+        body: "With your permission, LockIN reads from Apple Health: heart rate, resting heart rate, heart rate variability, heart-rate recovery, VO₂max, steps, your workouts and their routes, and your date of birth. It uses them to coach you in real time, set your zones, bring in past runs and build your Health report, and it saves each run back to Apple Health as a workout. All of it stays in Apple Health and on your device — LockIN has no servers, and your health data is never transmitted to us or anyone else, and never used for advertising.",
       },
       {
         heading: "Location",
         body: "If you allow location access, LockIN records your route and pace with GPS during runs. Location is optional — coaching works without it — and routes are stored only on your device.",
       },
       {
-        heading: "Motion & fitness",
-        body: "LockIN uses your iPhone's motion sensors to improve pace accuracy and auto-pause. Motion data is processed on-device and never leaves it.",
-      },
-      {
         heading: "Apple Music & AI mixes",
         body: "If you connect Apple Music, LockIN plays your library and can draft playlists using Apple Intelligence, entirely on your device. Building a mix sends only catalog searches (like genre or song titles) to Apple Music — never your health, workout, or location data.",
       },
-      {
-        heading: "Sign in with Apple",
-        body: "Signing in stores just two things on your device: your Apple identifier and your first name, used to personalize the app. There is no LockIN account on any server; signing out removes both.",
-      },
     ],
+    // 1.1 sends crash and hang reports to Sentry in Release builds
+    // (sendDefaultPii, screenshots and view hierarchy off; no analytics or ad SDKs).
+    privacyCollection: {
+      summary:
+        "LockIN keeps your health and training data on your devices; it only sends crash reports to Sentry.",
+      paragraphs: [
+        "LockIN has no accounts and no servers of its own. The one thing it sends is crash reports: when the app crashes or freezes, it sends a report to Sentry, our crash-reporting service, so we can find and fix the bug. A report contains technical details such as the device model, iOS version, app version and the steps inside the app that led to the crash. It never contains your health data, location, routes, name or email, and it is not linked to you or used for tracking or advertising. There are no analytics or advertising SDKs.",
+      ],
+      label: "Data Not Linked to You — Diagnostics",
+    },
+    legalEffectiveDate: "December 2, 2026", // LockIN 1.1: crash reporting via Sentry. Set to the day this goes live.
     disclaimers: [
       "LockIN is a fitness training tool, not a medical device. Heart-rate zones and coaching cues are general fitness guidance, not medical advice — consult a qualified physician before starting a new training program, especially if you have a heart condition.",
     ],

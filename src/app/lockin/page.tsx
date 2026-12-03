@@ -285,8 +285,9 @@ export default function LockInPage() {
             <div className="lk-pitem">
               <i>✓</i>
               <p>
-                <strong>No analytics, no tracking.</strong> No third-party SDKs, no advertising,
-                no cross-app tracking.
+                <strong>No analytics, no tracking.</strong> No advertising, no cross-app
+                tracking. The one thing LockIN sends is a crash report if the app crashes, and
+                it&rsquo;s never linked to you.
               </p>
             </div>
             <div className="lk-pitem">
