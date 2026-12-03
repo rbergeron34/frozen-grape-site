@@ -349,15 +349,11 @@ export const APPS: AppEntry[] = [
     privacyNotes: [
       {
         heading: "Health & workout data",
-        body: "With your permission, LockIN reads your heart rate and workout history from Apple Health to coach you in real time and calibrate your zones, and saves each run back to Apple Health as a workout. All of it stays in Apple Health and on your device — LockIN has no servers, and your health data is never transmitted to us or anyone else.",
+        body: "With your permission, LockIN reads from Apple Health: heart rate, resting heart rate, heart rate variability, heart-rate recovery, VO₂max, steps, your workouts and their routes, and your date of birth. It uses them to coach you in real time, set your zones, bring in past runs and build your Health report, and it saves each run back to Apple Health as a workout. All of it stays in Apple Health and on your device — LockIN has no servers, and your health data is never transmitted to us or anyone else, and never used for advertising.",
       },
       {
         heading: "Location",
         body: "If you allow location access, LockIN records your route and pace with GPS during runs. Location is optional — coaching works without it — and routes are stored only on your device.",
-      },
-      {
-        heading: "Motion & fitness",
-        body: "LockIN uses your iPhone's motion sensors to improve pace accuracy and auto-pause. Motion data is processed on-device and never leaves it.",
       },
       {
         heading: "Apple Music & AI mixes",
@@ -374,7 +370,7 @@ export const APPS: AppEntry[] = [
       ],
       label: "Data Not Linked to You — Diagnostics",
     },
-    legalEffectiveDate: "November 3, 2026", // LockIN 1.1: crash reporting via Sentry
+    legalEffectiveDate: "December 2, 2026", // LockIN 1.1: crash reporting via Sentry. Set to the day this goes live.
     disclaimers: [
       "LockIN is a fitness training tool, not a medical device. Heart-rate zones and coaching cues are general fitness guidance, not medical advice — consult a qualified physician before starting a new training program, especially if you have a heart condition.",
     ],
