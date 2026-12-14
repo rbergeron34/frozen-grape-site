@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/apps/hoops-connect/privacy",
+        destination: "/hoopsconnect/privacy",
+        permanent: true,
+      },
+      {
         source: "/apps/hoops-connect/support",
         destination: "/hoopsconnect/support",
         permanent: true,

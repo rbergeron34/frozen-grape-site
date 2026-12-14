@@ -34,8 +34,8 @@ export default function HoopsSupportPage() {
       <section className="mt-14 space-y-5 text-[var(--ink)]/80 leading-relaxed">
         <h2 className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">Quick answers</h2>
         <div><h3 className="font-bold text-[var(--ink)]">How do I restore Hoops Slate Pro?</h3><p className="mt-1">Open the Pro paywall from the Archive, then tap <strong>Restore Purchases</strong> in the top bar. Use the same Apple Account that made the purchase.</p></div>
-        <div><h3 className="font-bold text-[var(--ink)]">Where is my progress stored?</h3><p className="mt-1">Your results, streaks, settings, and Box Score stay locally on your iPhone. Hoops Slate has no account or cloud service.</p></div>
-        <div><h3 className="font-bold text-[var(--ink)]">When does a new slate arrive?</h3><p className="mt-1">A fresh set of five puzzles becomes available every day at midnight on your device.</p></div>
+        <div><h3 className="font-bold text-[var(--ink)]">Where is my progress stored?</h3><p className="mt-1">Progress is saved on your device. Starting in version 1.1, you can enable career sync with iCloud in Settings. Switching it off or clearing local progress does not erase the iCloud copy.</p></div>
+        <div><h3 className="font-bold text-[var(--ink)]">When does a new slate arrive?</h3><p className="mt-1">A fresh set of puzzles becomes available every day at midnight on your device.</p></div>
         <div><h3 className="font-bold text-[var(--ink)]">Can I replay an older slate?</h3><p className="mt-1">Hoops Slate Pro unlocks the rolling 30-day puzzle archive.</p></div>
       </section>
 

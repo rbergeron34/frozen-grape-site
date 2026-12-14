@@ -11,18 +11,41 @@ export const metadata: Metadata = {
 export default function HoopsPrivacyPage() {
   return (
     <article className="max-w-2xl mx-auto px-6 pt-28 pb-20">
-      <LegalHeader title="Privacy Policy" effectiveDate="August 8, 2026" appName="Hoops Slate" />
+      <LegalHeader title="Privacy Policy" effectiveDate="December 14, 2026" appName="Hoops Slate" />
       <div className="mt-8 space-y-5 text-[var(--ink)]/80 leading-relaxed border-t border-[var(--border)] pt-8">
-        <h2 className={legalH2}>In one sentence</h2>
-        <p>Hoops Slate does not collect personal data — what you do in the app stays on your device.</p>
-
-        <h2 className={legalH2}>What we collect</h2>
+        <h2 className={legalH2}>Your game data</h2>
         <p>
-          We do not collect, store, or transmit personal information through Hoops Slate. The app
-          has no accounts, third-party analytics SDKs, advertising networks, or tracking. Your
-          puzzle results, streaks, settings, and Box Score remain on your device.
+          You can play without a separate game account. Results, settings and in-progress puzzles
+          are saved locally. The game has no advertising networks, third-party analytics or tracking.
+          The optional features below are available from version 1.1.
         </p>
-        <p>This matches the app&rsquo;s App Store privacy label: <strong>No Data Collected</strong>.</p>
+
+        <h2 className={legalH2}>iCloud and Game Center</h2>
+        <p>
+          If you enable career sync, Apple stores completed game history in your iCloud account
+          so your devices can merge results and update streaks and cards. In-progress puzzles and
+          friend scores stay local. Turning off sync or resetting local progress leaves the iCloud
+          copy in place. Turning sync back on may restore previous results.
+        </p>
+        <p>
+          When you choose to sync with Game Center in Settings, the app sends your career XP and
+          supported achievements to Apple. Other players may see your Game Center profile and
+          leaderboard score. Your private friend scores are excluded.
+        </p>
+
+        <h2 className={legalH2}>Sharing and leagues</h2>
+        <p>
+          A challenge link includes your nickname, dates, scores and any selected league’s name
+          and identifier. Anyone with a current league link can join. Choose a nickname that
+          does not identify you. Recipients can save or forward your results. Clearing local
+          scores does not delete copies you shared. We do not host league standings.
+        </p>
+
+        <h2 className={legalH2}>Widgets</h2>
+        <p>
+          The app shares daily totals and your streak with its widget on the same device.
+          Anyone who can see the widget may see those numbers.
+        </p>
 
         <h2 className={legalH2}>Notifications</h2>
         <p>

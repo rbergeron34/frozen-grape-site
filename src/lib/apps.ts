@@ -498,7 +498,7 @@ export const APPS: AppEntry[] = [
     disclaimers: [
       "Hoops Slate is an independent puzzle game. It is not affiliated with, endorsed by, or sponsored by the NBA or any team, league, or player. Player names and factual sports information are used solely for informational and puzzle purposes.",
     ],
-    legal: { privacy: "/apps/hoops-connect/privacy", terms: "/apps/hoops-connect/terms" },
+    legal: { privacy: "/hoopsconnect/privacy", terms: "/apps/hoops-connect/terms" },
     landingPath: "/hoopsconnect",
     accent: "#D2742E",
     tint: "rgba(210,116,46,.12)",
