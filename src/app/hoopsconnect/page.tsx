@@ -58,7 +58,7 @@ export default function HoopsConnectPage() {
               <a href="#games" className="hs-button hs-button-secondary">Meet the games</a>
             </div>
             <div className="hs-proof" aria-label="App highlights">
-              <span>No ads</span><span>No account</span><span>Fully offline</span>
+              <span>No ads</span><span>No account</span><span>Play offline</span>
             </div>
           </div>
           <div className="hs-hero-shot">
@@ -102,7 +102,7 @@ export default function HoopsConnectPage() {
         <div>
           <p className="hs-kicker">Free on iPhone</p>
           <h2>Your next daily ritual tips off at midnight.</h2>
-          <p>No ads. No account. Your game data stays on your phone.</p>
+          <p>No ads. Play offline without a game account.</p>
         </div>
         <AppStoreBadge href={APP_STORE_URL} height={48} />
       </section>
