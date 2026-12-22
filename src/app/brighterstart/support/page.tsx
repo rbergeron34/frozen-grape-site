@@ -24,7 +24,7 @@ export default function BrighterStartSupportPage() {
       </div>
       <p className="mt-6 text-[var(--muted)] text-lg max-w-2xl">
         BrighterStart is a wake-up alarm that doesn&rsquo;t stop at waking you — dismissing it
-        starts a short wake-up mission, then a guided morning routine. Need a hand? We read every
+        starts a quick wake-up task, then a guided morning routine. Need a hand? We read every
         message.
       </p>
 
@@ -33,7 +33,7 @@ export default function BrighterStartSupportPage() {
           <h2 className="font-bold text-lg">Contact support</h2><p className="text-sm text-[var(--muted)] mt-1">Include your iPhone model, iOS version, and what you expected to happen — it makes fixes much faster.</p>
         </a>
         <a href={mail("BrighterStart bug report")} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--ink)] transition-colors">
-          <h2 className="font-bold text-lg">Report a problem</h2><p className="text-sm text-[var(--muted)] mt-1">Tell us what you were doing — setting an alarm, in a mission, mid-routine — and what went wrong.</p>
+          <h2 className="font-bold text-lg">Report a problem</h2><p className="text-sm text-[var(--muted)] mt-1">Tell us what you were doing — setting an alarm, in the wake-up task, mid-routine — and what went wrong.</p>
         </a>
       </div>
 

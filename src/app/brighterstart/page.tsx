@@ -21,7 +21,7 @@ const APP_STORE_URL = app?.appStoreUrl ?? "/apps/brighterstart";
 export const metadata: Metadata = {
   title: "BrighterStart — Wake up and actually get up.",
   description:
-    "The alarm that walks you into your morning: dismiss it into a short wake-up mission, then a guided routine. Private by design. Try it free for 14 days with the yearly plan.",
+    "Turn off your alarm and your morning starts, one step at a time. Private by design. Try it free for 14 days with the yearly plan.",
   alternates: { canonical: "/brighterstart" },
   ...smartAppBanner("brighterstart"),
   openGraph: {
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 
 const steps = [
   ["1", "bs-step-1", "The alarm rings", "Built on Apple's AlarmKit, so it sounds with Clock-level reliability — through Silent mode and Focus."],
-  ["2", "bs-step-2", "Prove you're up", "Clearing it takes a small mission: solve the math, take a few steps, or snap a photo that's checked entirely on your device."],
-  ["3", "bs-step-3", "Walk into your morning", "Dismissal starts a guided routine, one timed step at a time, mirrored to your Lock Screen and Dynamic Island."],
+  ["2", "bs-step-2", "Your first step appears", "After a quick wake-up task, one step fills the screen. It has its own timer, so there's nothing to work out."],
+  ["3", "bs-step-3", "Then the next one", "Tap Done and the next step is there. Your progress stays on the Lock Screen and in the Dynamic Island."],
 ];
 
 const nightCards = [
@@ -59,8 +59,8 @@ export default function BrighterStartPage() {
             <h1>Wake up and <span>actually get up.</span></h1>
             <p className="bs-lede">
               Most alarms end at &ldquo;off&rdquo; — the exact moment mornings fall apart.
-              BrighterStart bridges the gap: dismissing your alarm starts a short wake-up
-              mission, then a guided routine that carries you from awake to actually up.
+              BrighterStart bridges the gap: turning off your alarm starts your
+              routine, one step at a time, until you&rsquo;re actually up.
             </p>
             <div className="bs-actions">
               <AppStoreBadge href={APP_STORE_URL} height={48} />

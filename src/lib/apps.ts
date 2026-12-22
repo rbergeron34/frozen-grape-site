@@ -182,7 +182,7 @@ export const APPS: AppEntry[] = [
     description:
       "A wake-up app that doesn't stop at the alarm — dismissing it walks you straight into a guided morning routine.",
     longDescription:
-      "BrighterStart is a wake-up app that doesn't stop at the alarm. Its alarm rings with Clock-level reliability — through silent mode and Focus — and clearing it takes a small mission: solve the math, take the steps, or prove you're up with a live photo checked entirely on your device. The moment you're up, BrighterStart walks you into a guided, one-step-at-a-time morning routine, mirrored to your Lock Screen and Dynamic Island. Built for anyone who wins the alarm and still loses the morning.",
+      "BrighterStart is a wake-up app that doesn't stop at the alarm. Its alarm rings with Clock-level reliability — through silent mode and Focus — and turning it off starts your morning. After a quick wake-up task, BrighterStart walks you through a guided routine, one step at a time, mirrored to your Lock Screen and Dynamic Island. Built for anyone who wins the alarm and still loses the morning.",
     icon: "/assets/apps/brighterstart/icon.png",
     rating: 5.0,
     ratingsCount: 1,
@@ -192,8 +192,7 @@ export const APPS: AppEntry[] = [
     developer: APP_STORE_SELLER,
     features: [
       "A reliable alarm that breaks through silent mode and Focus",
-      "Dismissal missions: math, steps, or a live 'prove you're up' photo",
-      "Dismiss → a guided, timed morning routine, one step at a time",
+      "Turn off the alarm and a guided, timed routine starts, one step at a time",
       "Routine timeline on the Lock Screen and Dynamic Island",
       "A wake-up check that rings again, for up to 45 minutes, if you fall back asleep",
       "Wake-rhythm trends and a gentle wake-earlier goal",
@@ -230,7 +229,7 @@ export const APPS: AppEntry[] = [
     screenHeadline: "Wake up — then keep going.",
     showcaseFeatures: [
       { glyph: "◔", title: "An alarm that means it", desc: "Rings through silent mode and Focus." },
-      { glyph: "✓", title: "Prove you're up", desc: "Math, steps, or a live photo — no snooze spiral." },
+      { glyph: "✓", title: "One thing at a time", desc: "A single step fills the screen, with its own timer." },
       { glyph: "▷", title: "Straight into a routine", desc: "Dismissing the alarm starts your morning." },
     ],
     screen: {
