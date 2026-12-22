@@ -2,29 +2,26 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
-import { getApp, smartAppBanner, upcomingLabel } from "@/lib/apps";
+import { getApp, smartAppBanner } from "@/lib/apps";
 import "./brighterstart.css";
 import { AppStoreBadge } from "../components/AppStoreBadge";
 import { navScene } from "../components/nav/navScene";
 
 // The top nav takes on this page's palette.
-const NAV_SCENE = { bg: "#fffaf3", ink: "#2c2013", muted: "#6f6253", accent: "#ff8243" };
+const NAV_SCENE = { bg: "#e1f3ff", ink: "#10304a", muted: "#3f5c73", accent: "#ee733b" };
 
-// Branded landing page — the marketing voice and sunrise palette come from the
+// Branded landing page — the marketing voice and sky palette come from the
 // app itself (see the app repo's design brief and App Store metadata).
 
 const nunito = localFont({ src: "../../fonts/nunito.woff2", weight: "700 900" });
 
-// The screens below are the all-new 2.0; the App Store still serves 1.0, so
-// every download button carries the "Version 2.0 coming soon" label.
 const app = getApp("brighterstart");
 const APP_STORE_URL = app?.appStoreUrl ?? "/apps/brighterstart";
-const UPCOMING = upcomingLabel(app);
 
 export const metadata: Metadata = {
   title: "BrighterStart — Wake up and actually get up.",
   description:
-    "The alarm that walks you into your morning: dismiss it into a short wake-up mission, then a guided routine. Private by design. The core alarm is free, forever.",
+    "The alarm that walks you into your morning: dismiss it into a short wake-up mission, then a guided routine. Private by design. Try it free for 14 days with the yearly plan.",
   alternates: { canonical: "/brighterstart" },
   ...smartAppBanner("brighterstart"),
   openGraph: {
@@ -48,8 +45,8 @@ const nightCards = [
 ];
 
 const shots = [
-  ["/assets/apps/brighterstart/screen-2.png", "BrighterStart dismissal mission asking you to solve 3 × 6 before the alarm clears"],
-  ["/assets/apps/brighterstart/screen-3.png", "BrighterStart guided routine step on the Lock Screen: take your meds, with a 20-second countdown and the next step queued"],
+  ["/assets/apps/brighterstart/screen-2.png", "A BrighterStart morning routine step with its picture and countdown ring"],
+  ["/assets/apps/brighterstart/screen-3.png", "The BrighterStart bedside clock at night"],
 ];
 
 export default function BrighterStartPage() {
@@ -69,17 +66,14 @@ export default function BrighterStartPage() {
               <AppStoreBadge href={APP_STORE_URL} height={48} />
               <a href="#how" className="bs-button bs-button-secondary">How it works</a>
             </div>
-            {UPCOMING && (
-              <p className="bs-version"><strong>{UPCOMING}.</strong> {app?.upcoming?.today}</p>
-            )}
             <div className="bs-proof" aria-label="App highlights">
-              <span>No account</span><span>No tracking</span><span>Core alarm free, forever</span>
+              <span>No account</span><span>No tracking</span><span>14 days free with the yearly plan</span>
             </div>
           </div>
           <div className="bs-hero-shot">
             <Image
               src="/assets/apps/brighterstart/screen-1.png"
-              alt="BrighterStart home screen with a 6:28 weekday alarm, wake rhythm chart, and morning routine"
+              alt="BrighterStart Home showing tomorrow's wake time and the sun"
               fill
               priority
               sizes="(max-width: 800px) 80vw, 350px"
@@ -111,7 +105,6 @@ export default function BrighterStartPage() {
             from real mornings — with optional, read-only Apple Health overlay — and skip days
             never break your streak. The routine takes the blame, not you.
           </p>
-          {UPCOMING && <p className="bs-version">Screens show version {app?.upcoming?.version}, coming soon.</p>}
           <div className="bs-shots">
             {shots.map(([src, alt], index) => (
               <div className={index === 1 ? "bs-shot bs-shot-raised" : "bs-shot"} key={src}>
@@ -138,11 +131,29 @@ export default function BrighterStartPage() {
         </div>
       </section>
 
+      <section className="bs-prices bs-wrap" aria-labelledby="bs-prices-title">
+        <h2 id="bs-prices-title">What it costs</h2>
+        <div className="bs-plans">
+          <article>
+            <h3>Yearly: $39.99 a year.</h3>
+            <p>Starts with 14 days free. Cancel a day before, pay nothing.</p>
+          </article>
+          <article>
+            <h3>Monthly: $9.99 a month.</h3>
+            <p>Cancel anytime.</p>
+          </article>
+        </div>
+        <p>You can also pay once, $49.99, and never renew.</p>
+        <p>Every plan opens the whole app. If your plan ends, alarms you&rsquo;ve already set keep ringing.</p>
+        <p>Had BrighterStart 1.0? All of 2.0 is free for you.</p>
+        <p className="bs-fine">Prices in US dollars. The App Store shows your local price.</p>
+      </section>
+
       <section className="bs-close bs-wrap">
         <div>
-          <p className="bs-kicker">{UPCOMING ?? "Free on the App Store"}</p>
+          <p className="bs-kicker">Free to download</p>
           <h2>Tomorrow morning can go differently.</h2>
-          <p>No account. No tracking. Everything stays on your device and your own iCloud.</p>
+          <p>No account. No tracking. Your data stays on your device.</p>
         </div>
         <AppStoreBadge href={APP_STORE_URL} height={48} />
       </section>

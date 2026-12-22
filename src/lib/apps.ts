@@ -177,7 +177,7 @@ export const APPS: AppEntry[] = [
     name: "BrighterStart",
     shortName: "BrighterStart",
     category: "Productivity",
-    status: "live", // the original 1.0 listing; the all-new 2.0 shown here replaces it when it ships
+    status: "live",
     tagline: "The alarm that walks you into your day",
     description:
       "A wake-up app that doesn't stop at the alarm — dismissing it walks you straight into a guided morning routine.",
@@ -200,14 +200,20 @@ export const APPS: AppEntry[] = [
       "Guilt-free streaks — skip days don't break them",
     ],
     appStoreUrl: "https://apps.apple.com/us/app/brighterstart/id6745766308",
-    upcoming: {
-      version: "2.0",
-      notes: "The all-new BrighterStart: a reliable alarm, wake-up missions, and a guided morning routine that starts the moment you're up.",
-      today: "Version 1.0 on the App Store is the original BrighterStart routines app.",
-    },
     privacyInfo: "No data collected",
     platforms: ["iPhone", "iPad"],
-    // Privacy specifics (HealthKit, Screen Time blocker, camera/motion, iCloud)
+    inAppPurchases: [
+      { name: "BrighterStart Yearly", price: "$39.99" },
+      { name: "BrighterStart Monthly", price: "$9.99" },
+      { name: "BrighterStart Lifetime", price: "$49.99" },
+    ],
+    subscription: {
+      name: "BrighterStart Yearly",
+      period: "per year",
+      price: "$39.99",
+      note: "Starts with a 14-day free trial. A monthly plan ($9.99/month) and a one-time Lifetime purchase ($49.99) are also available.",
+    },
+    // Privacy specifics (HealthKit, Screen Time blocker, camera/motion)
     // live in the bespoke policy at /brighterstart/privacy.
     disclaimers: [
       "BrighterStart is a wellness and productivity tool, not a medical device or mental-health treatment. It does not diagnose, treat, or cure ADHD, insomnia, or any other condition, and it is not a substitute for advice from a qualified healthcare professional.",
@@ -216,9 +222,9 @@ export const APPS: AppEntry[] = [
     ],
     legal: { privacy: "/brighterstart/privacy", terms: "/brighterstart/terms" },
     landingPath: "/brighterstart",
-    accent: "#FF8A3D",
-    tint: "rgba(255,138,61,.12)",
-    iconBg: "#FFE9DA",
+    accent: "#AC471C",
+    tint: "rgba(238,115,59,.1)",
+    iconBg: "#E1F3FF",
     fallbackGlyph: "☀",
     lead: "The alarm that walks you into your day.",
     screenHeadline: "Wake up — then keep going.",
@@ -230,7 +236,7 @@ export const APPS: AppEntry[] = [
     screen: {
       kind: "image",
       src: "/assets/apps/brighterstart/screen-1.png",
-      alt: "BrighterStart's home screen with a 6:28 weekday alarm, wake-rhythm chart, and morning routine",
+      alt: "BrighterStart Home showing tomorrow's wake time and the sun",
     },
   },
   {
