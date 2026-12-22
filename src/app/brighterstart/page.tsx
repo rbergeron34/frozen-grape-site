@@ -45,8 +45,8 @@ const nightCards = [
 ];
 
 const shots = [
-  ["/assets/apps/brighterstart/screen-2.png", "A BrighterStart morning routine step with its picture and countdown ring"],
-  ["/assets/apps/brighterstart/screen-3.png", "The BrighterStart bedside clock at night"],
+  ["/assets/apps/brighterstart/step-2-0.png", "A BrighterStart morning routine step with its picture and countdown ring"],
+  ["/assets/apps/brighterstart/bedside-2-0.png", "The BrighterStart bedside clock at night"],
 ];
 
 export default function BrighterStartPage() {
@@ -72,8 +72,8 @@ export default function BrighterStartPage() {
           </div>
           <div className="bs-hero-shot">
             <Image
-              src="/assets/apps/brighterstart/screen-1.png"
-              alt="BrighterStart Home showing tomorrow's wake time and the sun"
+              src="/assets/apps/brighterstart/home-2-0.png"
+              alt="BrighterStart Home showing the next wake time, 6:30, above a paper sun"
               fill
               priority
               sizes="(max-width: 800px) 80vw, 350px"
@@ -101,9 +101,9 @@ export default function BrighterStartPage() {
           <p className="bs-kicker">Built for mornings that put up a fight</p>
           <h2>No snooze spiral. No guilt.</h2>
           <p className="bs-copy">
-            A wake-up check re-rings until you&rsquo;re truly up, your wake rhythm is charted
-            from real mornings — with optional, read-only Apple Health overlay — and skip days
-            never break your streak. The routine takes the blame, not you.
+            Fall back asleep and it checks on you again, for up to 45 minutes. Your wake rhythm
+            is charted from real mornings, with optional, read-only Apple Health sleep, and skip
+            days never break your streak. The routine takes the blame, not you.
           </p>
           <div className="bs-shots">
             {shots.map(([src, alt], index) => (

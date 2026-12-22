@@ -195,7 +195,7 @@ export const APPS: AppEntry[] = [
       "Dismissal missions: math, steps, or a live 'prove you're up' photo",
       "Dismiss → a guided, timed morning routine, one step at a time",
       "Routine timeline on the Lock Screen and Dynamic Island",
-      "A wake-up check that re-rings until you're actually up",
+      "A wake-up check that rings again, for up to 45 minutes, if you fall back asleep",
       "Wake-rhythm trends and a gentle wake-earlier goal",
       "Guilt-free streaks — skip days don't break them",
     ],
@@ -235,8 +235,8 @@ export const APPS: AppEntry[] = [
     ],
     screen: {
       kind: "image",
-      src: "/assets/apps/brighterstart/screen-1.png",
-      alt: "BrighterStart Home showing tomorrow's wake time and the sun",
+      src: "/assets/apps/brighterstart/home-2-0.png",
+      alt: "BrighterStart Home showing the next wake time, 6:30, above a paper sun",
     },
   },
   {
