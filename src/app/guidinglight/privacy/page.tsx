@@ -27,7 +27,7 @@ const ext = "text-[var(--ink)] font-medium hover:underline";
 
 export default function GuidingLightPrivacyPage() {
   return (
-    <article className="max-w-2xl mx-auto px-6 pt-28 pb-20">
+    <article className="break-words max-w-2xl mx-auto px-6 pt-28 pb-20">
       <h1 className="text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
       <div className="mt-4 text-sm text-[var(--muted)] space-y-1">
         <p>

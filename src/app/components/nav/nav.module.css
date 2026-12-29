@@ -67,6 +67,16 @@
   .capsule { padding: 3px; }
   .link { padding: 6px 7px; font-size: 12px; }
 }
+/* The bar needs 372px at the sizes above. Down to 360 it tightens and keeps the
+   studio name; narrower than that, Pip stands alone (the link keeps its label). */
+@media (max-width: 374px) {
+  .nav { left: 8px; right: 8px; }
+  .link { padding-inline: 6px; }
+}
+@media (max-width: 359px) {
+  .brand { --brand-wordmark: none; padding-right: 4px; }
+  .link { padding-inline: 7px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .pill, .brand, .capsule { transition: none; }
 }
