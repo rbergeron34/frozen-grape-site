@@ -663,8 +663,8 @@ export const APPS: AppEntry[] = [
     ],
     privacyInfo: "No data collected",
     platforms: ["iPhone"],
-    // The one-time unlock is left out until launch, so no price shows on the site.
-    // At launch add: inAppPurchases: [{ name: "Kartfuffle Full Game", price }].
+    // The two one-time purchases are left out until launch, so no price shows on the site.
+    // At launch add inAppPurchases: "Kartfuffle Party Pass" and "Kartfuffle Full Game", with their prices.
     privacyNotes: [
       {
         heading: "Local Network",

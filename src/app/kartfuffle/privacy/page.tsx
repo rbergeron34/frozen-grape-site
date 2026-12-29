@@ -46,8 +46,8 @@ export default function KartfufflePrivacyPage() {
         <p>
           Kartfuffle saves your player name, driver, kart look, story progress, best times and
           settings on your iPhone. It also saves how many free races you&rsquo;ve hosted and whether
-          the full game is unlocked. We don&rsquo;t receive any of it. Depending on your settings, it
-          may be included in a device backup that Apple manages.
+          you have the Party Pass or the Full Game. We don&rsquo;t receive any of it. Depending on
+          your settings, it may be included in a device backup that Apple manages.
         </p>
         <h2 id="racing-with-friends" className={legalH2}>Racing with friends</h2>
         <ul className={legalUl}>
@@ -81,9 +81,9 @@ export default function KartfufflePrivacyPage() {
         </p>
         <h2 id="purchases" className={legalH2}>Purchases</h2>
         <p>
-          Apple processes the optional full game purchase. Kartfuffle reads Apple&rsquo;s signed
-          record of the purchase on your iPhone to know whether the game is unlocked. We never receive
-          your card details.
+          Apple processes the two optional purchases, the Party Pass and the Full Game. Kartfuffle
+          reads Apple&rsquo;s signed record of them on your iPhone to know what to open. We never
+          receive your card details.{" "}
           <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" className={legalExt}>Apple&rsquo;s
           privacy policy</a> covers how Apple handles the payment. Buying and restoring need an
           internet connection.
@@ -96,8 +96,8 @@ export default function KartfufflePrivacyPage() {
         <h2 id="keeping-and-deleting-your-data" className={legalH2}>Keeping and deleting your data</h2>
         <p>
           Your data stays on your iPhone until you delete Kartfuffle. Deleting the app deletes your
-          progress, kart look and settings. A backup managed by Apple may keep a copy. Your purchase
-          stays with your Apple Account.
+          progress, kart look and settings. A backup managed by Apple may keep a copy. Your purchases
+          stay with your Apple Account.
         </p>
         <h2 id="children" className={legalH2}>Children</h2>
         <p>
@@ -116,7 +116,7 @@ export default function KartfufflePrivacyPage() {
         </p>
         <h2 id="contact" className={legalH2}>Contact</h2>
         <p>
-          Email <SupportEmail /> or visit
+          Email <SupportEmail /> or visit{" "}
           <Link href="/kartfuffle/support" className={legalExt}>Kartfuffle Support</Link>.
         </p>
       </div>

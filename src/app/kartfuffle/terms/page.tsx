@@ -34,33 +34,44 @@ export default function KartfuffleTermsPage() {
         <p>
           We grant you a personal, non-exclusive, non-transferable license to use Kartfuffle on Apple
           devices you own or control, as the App Store terms permit. Your use is also governed by
-          Apple&rsquo;s standard
+          Apple&rsquo;s standard{" "}
           <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" className={legalExt}>Licensed
           Application End User License Agreement</a>. These terms add to it and don&rsquo;t replace
           it.
         </p>
-        <h2 id="in-app-purchase" className={legalH2}>In-app purchase</h2>
+        <h2 id="in-app-purchases" className={legalH2}>In-app purchases</h2>
         <p>
           The download includes the first four story races, Quick Race in every world, joining any
-          race, and hosting two races. One optional purchase unlocks story races 5 to 48 and unlimited
-          hosting. It&rsquo;s a one-time purchase. It isn&rsquo;t a subscription and never renews. The
-          App Store shows the price before you confirm.
+          race, and hosting two races. There are two optional purchases. Each is paid once. Neither is
+          a subscription, and neither renews. The App Store shows the price before you confirm.
+        </p>
+        <ul className={legalUl}>
+          <li>
+            <strong>Party Pass:</strong> unlimited hosting.
+          </li>
+          <li>
+            <strong>Full Game:</strong> unlimited hosting and story races 5 to 48.
+          </li>
+        </ul>
+        <p>
+          The Party Pass isn&rsquo;t taken off the price of the Full Game. These also apply:
         </p>
         <ul className={legalUl}>
           <li>
             Apple takes the payment through your Apple Account.
           </li>
           <li>
-            The purchase belongs to your Apple Account. On a new iPhone, tap the gear on the home
-            screen, then FULL GAME, then RESTORE.
+            Purchases belong to your Apple Account. The Full Game can also be shared through
+            Apple&rsquo;s Family Sharing. On a new iPhone, tap the gear on the home screen, then FULL
+            GAME, then RESTORE.
           </li>
           <li>
             People who join your race don&rsquo;t need to buy anything.
           </li>
           <li>
-            Apple handles refunds. Ask for one at
+            Apple handles refunds. Ask for one at{" "}
             <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer" className={legalExt}>reportaproblem.apple.com</a>.
-            After a refund, the paid races lock again.
+            After a refund, what that purchase opened locks again.
           </li>
         </ul>
         <h2 id="your-player-name-and-kart" className={legalH2}>Your player name and kart</h2>

@@ -103,13 +103,45 @@ const QA: { q: string; a: ReactNode }[] = [
     ),
   },
   {
-    q: "What’s included, and what does the purchase add?",
+    q: "What’s included, and what can I buy?",
     a: (
         <>
           <p>
             The download includes the first four story races, Quick Race in all six worlds, joining any
-            race, and hosting two races. The optional full game adds story races 5 to 48 and unlimited
-            hosting. You pay once. Friends who join you don&rsquo;t need to buy it.
+            race, and hosting two races. There are two optional purchases. You pay for each one once.
+          </p>
+          <ul className={legalUl}>
+            <li>
+              <strong>Party Pass:</strong> host as often as you like.
+            </li>
+            <li>
+              <strong>Full Game:</strong> host as often as you like, plus story races 5 to 48.
+            </li>
+          </ul>
+          <p>
+            Friends who join your race don&rsquo;t need to buy anything.
+          </p>
+        </>
+    ),
+  },
+  {
+    q: "If I buy the Party Pass, does the Full Game cost less?",
+    a: (
+        <>
+          <p>
+            No. The Party Pass isn&rsquo;t taken off the price of the Full Game. The Full Game already
+            includes unlimited hosting, so if you want the whole story, buy only the Full Game.
+          </p>
+        </>
+    ),
+  },
+  {
+    q: "Can my family share a purchase?",
+    a: (
+        <>
+          <p>
+            The Full Game works with Apple&rsquo;s Family Sharing, so one purchase can cover your family
+            group. Purchase sharing has to be turned on in your Apple family settings.
           </p>
         </>
     ),
@@ -141,7 +173,7 @@ const QA: { q: string; a: ReactNode }[] = [
     a: (
         <>
           <p>
-            A purchase that needs approval, such as Ask to Buy, unlocks when Apple confirms it. If it
+            A purchase that needs approval, such as Ask to Buy, opens when Apple confirms it. If it
             doesn&rsquo;t, open the game again or tap RESTORE.
           </p>
         </>
@@ -154,7 +186,7 @@ const QA: { q: string; a: ReactNode }[] = [
           <p>
             On your iPhone only. There&rsquo;s no account and no syncing, so progress doesn&rsquo;t move
             to another iPhone by itself. Deleting the app deletes your progress. It doesn&rsquo;t remove
-            your purchase.
+            your purchases.
           </p>
         </>
     ),

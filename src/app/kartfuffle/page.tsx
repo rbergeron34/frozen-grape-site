@@ -153,8 +153,9 @@ export default function KartfufflePage() {
         <h2>Friends never have to pay</h2>
         <p className="kfl-intro">
           The download includes the first four story races, Quick Race in all six worlds, and joining
-          any friend&rsquo;s race. You can host two races as well. One optional purchase opens the
-          rest of the story and lets you host as often as you like. It isn&rsquo;t a subscription.
+          any friend&rsquo;s race. You can host two races as well. Want more? The Party Pass
+          lets you host as often as you like. The Full Game does that and opens the other 44 story
+          races. Each is paid once, and neither is a subscription.
         </p>
         <div className="kfl-promises">
           {PROMISES.map((p) => (
