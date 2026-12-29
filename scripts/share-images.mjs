@@ -14,12 +14,12 @@ const file = (p) => pathToFileURL(path.join(ROOT, p)).href;
 
 const APPS = {
   "guiding-light": { name: "Guiding Light", line: "A verse, then<br>room to answer.", font: "playfair-display-italic", weight: 500, style: "italic", size: 78, bg: "#ece7df", ink: "#14130f", accent: "#835a14", glow: "#c28a2c33" },
-  brighterstart: { name: "BrighterStart", line: "Wake up and<br>actually get up.", font: "nunito", weight: 900, size: 80, bg: "linear-gradient(180deg,#cdebf7,#e8f6fc 55%,#fffaf3)", ink: "#2c2013", accent: "#b0440d", glow: "#fce883aa" },
+  brighterstart: { name: "BrighterStart", line: "Wake up and<br>actually get up.", font: "nunito", weight: 900, size: 80, bg: "linear-gradient(180deg,#87cefa,#e1f3ff 85%)", ink: "#10304a", accent: "#10304a", glow: "#ffffffaa", screen: "home-2-0.png" },
   "daily-proverb": { name: "Daily Proverb", line: "One proverb a day, beautifully set.", font: "lora", weight: 600, size: 72, bg: "#f7f4ec", ink: "#2f4a2b", accent: "#7c6210", glow: "#b08c1e26" },
   lockin: { name: "LockIN", line: "Keep your easy<br>runs easy.", font: "barlow-condensed-700", weight: 700, size: 112, caps: true, bg: "#0a0a0b", ink: "#f4f6ef", accent: "#d2ff3a", glow: "#d2ff3a26", dark: true },
   count21: { name: "Count21", line: "Learn to count cards, one idea at a time.", font: "newsreader", weight: 600, size: 74, bg: "#0e1012", ink: "#f4efe2", accent: "#f0b849", glow: "#f0b84926", dark: true },
-  "hoops-connect": { name: "Hoops Slate", line: "A fresh slate of basketball puzzles every day.", font: null, weight: 900, size: 70, bg: "#fbf9f4", ink: "#14181e", accent: "#a84f16", glow: "#d2742e33" },
-  passphoto: { name: "PassPhoto", line: "Passport photos and headshots, on your iPhone.", font: "plus-jakarta-sans", weight: 800, size: 62, bg: "#eaf1fa", ink: "#273951", accent: "#365f99", glow: "#bdd5f2" },
+  "hoops-connect": { name: "Hoops Slate", line: "Six basketball puzzles. One fresh slate a day.", font: null, weight: 900, size: 70, bg: "#fbf9f4", ink: "#14181e", accent: "#a84f16", glow: "#d2742e33", screen: "home-1-1.png" },
+  passphoto: { name: "PassPhoto", line: "Your real photo, checked against US passport rules.", font: "plus-jakarta-sans", weight: 800, size: 62, bg: "#eaf1fa", ink: "#273951", accent: "#365f99", glow: "#bdd5f2", screen: "review-1-0.png" },
 };
 
 const html = (slug, a) => `<!doctype html><meta charset="utf-8"><style>
@@ -35,7 +35,7 @@ h1{margin:auto 0;font-family:${a.font ? "Display" : "Georgia"},serif;font-weight
 .studio{font-size:22px;font-weight:600;color:${a.accent}}
 .phone{position:absolute;right:84px;top:62px;width:330px;height:718px;padding:9px;border-radius:52px;background:${a.dark ? "#2b2d30" : "#17150f"};box-shadow:0 30px 70px ${a.dark ? "#000000a0" : "#2b20133d"}}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:43px;display:block}
-</style><div class="glow"></div><div class="copy"><div class="app"><img src="${file(`public/assets/apps/${slug}/icon.png`)}">${a.name}</div><h1>${a.line}</h1><div class="studio">Frozen Grape Studios</div></div><div class="phone"><img src="${file(`public/assets/apps/${slug}/screen-1.png`)}"></div>`;
+</style><div class="glow"></div><div class="copy"><div class="app"><img src="${file(`public/assets/apps/${slug}/icon.png`)}">${a.name}</div><h1>${a.line}</h1><div class="studio">Frozen Grape Studios</div></div><div class="phone"><img src="${file(`public/assets/apps/${slug}/${a.screen ?? "screen-1.png"}`)}"></div>`;
 
 const wanted = process.argv.slice(2);
 const tmp = mkdtempSync(path.join(tmpdir(), "share-images-"));
