@@ -633,6 +633,67 @@ export const APPS: AppEntry[] = [
     },
   },
 
+  {
+    slug: "kartfuffle",
+    name: "Kartfuffle",
+    shortName: "Kartfuffle",
+    category: "Games",
+    status: "coming-soon",
+    featured: false, // switch on at launch: needs a scene in scenes.ts and an orbit position
+    tagline: "Race the people next to you",
+    description:
+      "Kart racing for two to four people on nearby iPhones, with a secret mission for everyone and a 48-race story to play alone.",
+    longDescription:
+      "Kartfuffle puts two to four nearby iPhones in the same kart race. One person hosts, everyone else taps Join, and there's no internet or account needed. Every racer gets a secret mission, and after the podium one of them is shown on every screen. On your own, race the computer in six worlds or play the 48-race story of Nell and the League of Terrible Inventions.",
+    icon: "/assets/apps/kartfuffle/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "9+", // App Store Connect's result, 2026-12-29 (12+ in Vietnam)
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Two to four people race on nearby iPhones, with no internet or accounts",
+      "A secret mission for every racer, worth bonus points",
+      "Quick Race in six worlds: Island, Mountain, Space, River, Snow and Reef",
+      "A 48-race story across 14 worlds, with short animated films",
+      "Four inventors to drive as, all at the same speed",
+      "Paint, numbers, stickers, gear and suits for your kart",
+      "No ads, chat, strangers or tracking",
+    ],
+    privacyInfo: "No data collected",
+    platforms: ["iPhone"],
+    // The two one-time purchases are left out until launch, so no price shows on the site.
+    // At launch add inAppPurchases: "Kartfuffle Party Pass" and "Kartfuffle Full Game", with their prices.
+    privacyNotes: [
+      {
+        heading: "Local Network",
+        body: "With your permission, Kartfuffle uses the local network to find and talk to iPhones in the same race. Your player name, driver, kart look and kart position go only to the phones in that race, and never to us.",
+      },
+    ],
+    legal: { privacy: "/kartfuffle/privacy", terms: "/kartfuffle/terms" },
+    landingPath: "/kartfuffle",
+    legalEffectiveDate: "December 29, 2026",
+    accent: "#0F6E6A",
+    tint: "rgba(15,110,106,.12)",
+    iconBg: "#17A9A6",
+    fallbackGlyph: "⚑",
+    lead: "Race the people next to you.",
+    screenHeadline: "Everyone has a secret.",
+    showcaseFeatures: [
+      { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet." },
+      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end." },
+      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas." },
+    ],
+    screen: {
+      kind: "image",
+      // A Simulator capture of a real Island race, December 29, 2026.
+      // It is landscape, so the portrait phone on /apps/kartfuffle crops to the middle.
+      src: "/assets/apps/kartfuffle/screen-1.webp",
+      alt: "Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them",
+    },
+  },
+
   // ——— Live but no longer featured on the home page ———
   {
     slug: "hoops-trivia",
