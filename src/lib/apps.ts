@@ -314,26 +314,28 @@ export const APPS: AppEntry[] = [
     shortName: "LockIN",
     category: "Health & Fitness",
     status: "live",
-    tagline: "Run smarter. Stay locked in.",
+    tagline: "Keep your easy runs easy, with a coach in your ear.",
     description:
-      "A Zone 2–first running coach for iPhone and Apple Watch that keeps your easy runs actually easy.",
+      "A running coach for iPhone and Apple Watch that shows your heart-rate training zone and tells you, out loud, when you drift outside it.",
     longDescription:
-      "LockIN is a Zone 2–first running coach. It calibrates a personal easy-effort heart-rate band, then keeps you inside it while you run — a live band chart on your wrist, gentle haptics, and a voice that says 'ease up' before you drift. An adaptive 80/20 plan builds toward your goal (5K to marathon, or just a solid base), and every run is scored by minutes in zone, not pace. Music comes along too: Apple Music with coaching cues ducked over your mix, and on-device AI playlists matched to your effort.",
+      "LockIN uses your Apple Watch heart rate to show your training zone and tells you, out loud, when you drift outside it. Hear the cue, adjust your pace, and keep running. Seven coaches each have their own voice: Elise is free for everyone, and Premium adds Nova, Mark, Finn, Theo, June and Dez. Pick a plan for 5K, 10K, half marathon or marathon, or for building base, getting fit, learning to run, staying fit or coming back from a break. Replay your runs on a map, bring in past runs from Apple Health, and build an Apple Music mix that fits the length of your run.",
     icon: "/assets/apps/lockin/icon.png",
     rating: 0,
     ratingsCount: 0,
     price: "Free",
     ageRating: "4+", // matches the live App Store listing (checked 2026-11-17); the site said 9+ before 1.1
-    size: "17 MB",
+    size: "62.4 MB",
     developer: APP_STORE_SELLER,
     features: [
-      "Live heart-rate coaching on 'The Line' — your personal Zone 2 band",
-      "Voice cues and directional haptics when you drift high or low",
-      "Personalized zone calibration, with three methods and manual override",
-      "Adaptive 80/20 training plans, from 5K to marathon",
-      "A full Apple Watch app that mirrors live to your iPhone",
-      "Runs scored by minutes in zone — not pace",
-      "Apple Music with coaching-cue ducking and on-device AI mixes",
+      "Seven coaches, each with their own voice — Elise is free, Premium adds six more",
+      "Your heart rate against your personal training band, on Apple Watch and iPhone",
+      "Spoken cues through your iPhone when you drift outside your zone",
+      "A guided field test to help set your training zones",
+      "Plans for 5K, 10K, half marathon and marathon, or building base, getting fit, learning to run, staying fit, or coming back from a break",
+      "A workouts library, from easy runs with strides to hill repeats",
+      "Run history and Maps: replay a route and compare runs on the same loop",
+      "Apple Music mixes that fit the length of your run",
+      "Premium Health report: zone minutes, running efficiency, heart-rate recovery, resting heart rate, HRV and VO₂max over time",
     ],
     appStoreUrl: "https://apps.apple.com/us/app/lockin-zone-2-running/id6788562182",
     privacyInfo: "Data not linked to you",
@@ -380,23 +382,23 @@ export const APPS: AppEntry[] = [
     tint: "rgba(132,204,22,.13)",
     iconBg: "#101509",
     fallbackGlyph: "◉",
-    lead: "A Zone 2 running coach on your wrist.",
-    screenHeadline: "Stay in the zone.",
+    lead: "Keep your easy runs easy, with a coach in your ear.",
+    screenHeadline: "Stay in your zone.",
     showcaseFeatures: [
-      { glyph: "∿", title: "The Line", desc: "Your live heart rate against your easy band." },
-      { glyph: "◉", title: "Gentle cues", desc: "A voice and a tap before you drift." },
-      { glyph: "▤", title: "80/20 plan", desc: "Scored by minutes in zone, not pace." },
+      { glyph: "∿", title: "Your zone, live", desc: "Your heart rate against your training band." },
+      { glyph: "◉", title: "Seven coaches", desc: "Elise is free. Premium adds six more." },
+      { glyph: "▤", title: "A plan for your goal", desc: "From learning to run to the marathon." },
     ],
     // Runners watch the wrist, not the phone: the run itself is shown on the
     // watch, and the phone shows the day's plan.
     screen: {
       kind: "image",
       src: "/assets/apps/lockin/screen-1.png",
-      alt: "LockIN's Today screen: keep it easy, a 30-minute run in the 138–150 bpm Zone 2 band, and a Start today's run button",
+      alt: "LockIN's Today screen: keep it easy, a 30-minute run in the 138–150 bpm band, and a Start today's run button",
     },
     watchScreen: {
       src: "/assets/apps/lockin/watch-locked.png",
-      alt: "LockIN on Apple Watch mid-run: 144 bpm locked inside the 138–150 target band",
+      alt: "LockIN on Apple Watch mid-run: 144 bpm inside the 138–150 training band",
     },
   },
   {
@@ -470,7 +472,7 @@ export const APPS: AppEntry[] = [
     description:
       "A daily NBA puzzle suite — five quick games on one fresh slate, every day.",
     longDescription:
-      "Hoops Slate is a daily basketball puzzle suite in the spirit of the great newspaper games. Every day brings a fresh slate of five: Hoop Connections (group 16 names into four fours), Lineup (pin down the mystery player in eight guesses), Journey (name the player from their career path), Crossover (spot the odd one out), and HoopGrid (fill the 3×3). Build wins-only streaks, watch your Box Score grow, and share your grids — all offline, no account needed.",
+      "Hoops Slate is a daily basketball puzzle suite in the spirit of the great newspaper games. Every day brings a fresh slate of five: Hoop Connections (group 16 names into four fours), Lineup (pin down the mystery player in eight guesses), Journey (name the player from their career path), Crossover (spot the odd one out), and HoopGrid (fill the 3×3). Build a daily streak by finishing any of today's puzzles, win or lose. Watch your Box Score grow and share your grids — all offline, no account needed.",
     icon: "/assets/apps/hoops-connect/icon.png",
     rating: 0,
     ratingsCount: 0,
@@ -481,7 +483,7 @@ export const APPS: AppEntry[] = [
     features: [
       "Five daily games: Hoop Connections, Lineup, Journey, Crossover, HoopGrid",
       "One fresh hand-curated slate every day",
-      "Wins-only streaks and a career Box Score of your stats",
+      "Daily streaks for finishing any of today's puzzles, win or lose, and a career Box Score",
       "Emoji share grids for every game",
       "A 30-day puzzle archive for subscribers",
       "Fully offline — no account, no waiting",
