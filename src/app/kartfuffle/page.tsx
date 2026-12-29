@@ -81,7 +81,7 @@ export default function KartfufflePage() {
           <div className="kfl-phone">
             <Image
               src={`${ART}/screen-1.webp`}
-              alt="The start of an Island race in Kartfuffle: a big number three over four karts, with Nell's yellow buggy in front"
+              alt="Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them"
               width={1966}
               height={904}
               priority

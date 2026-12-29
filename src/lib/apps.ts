@@ -649,7 +649,7 @@ export const APPS: AppEntry[] = [
     rating: 0,
     ratingsCount: 0,
     price: "Free",
-    ageRating: "9+", // proposed 2026-12-29; replace with App Store Connect's result
+    ageRating: "9+", // App Store Connect's result, 2026-12-29 (12+ in Vietnam)
     size: "—",
     developer: APP_STORE_SELLER,
     features: [
@@ -687,10 +687,10 @@ export const APPS: AppEntry[] = [
     ],
     screen: {
       kind: "image",
-      // REPLACE before launch: a Simulator capture from the game's design/qa/round-one (December 2026).
+      // A Simulator capture of a real Island race, December 29, 2026.
       // It is landscape, so the portrait phone on /apps/kartfuffle crops to the middle.
       src: "/assets/apps/kartfuffle/screen-1.webp",
-      alt: "Kartfuffle on the Island start line, counting down from three with Nell's yellow kart in front",
+      alt: "Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them",
     },
   },
 
