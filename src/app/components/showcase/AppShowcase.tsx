@@ -15,6 +15,9 @@ import { ORBITS, sceneFor, sceneStyle, STUDIO_SCENE } from "./scenes";
 import { useShowcaseState } from "./useShowcaseState";
 import styles from "./showcase.module.css";
 
+const NUMBER_WORDS = ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE"];
+const APP_COUNT = NUMBER_WORDS[FEATURED_APPS.length] ?? String(FEATURED_APPS.length);
+
 export function AppShowcase() {
   const root = useRef<HTMLDivElement>(null);
   const state = useShowcaseState(root);
@@ -41,7 +44,7 @@ export function AppShowcase() {
               );
             })}
           </div>
-          <div className={styles.assemblyCaption} aria-hidden="true"><span>SEVEN SMALL APPS.</span><strong>A home for your every day.</strong></div>
+          <div className={styles.assemblyCaption} aria-hidden="true"><span>{APP_COUNT} SMALL APPS.</span><strong>A home for your every day.</strong></div>
         </div>
         <nav className={styles.appRail} aria-label="Explore our apps" inert={!state.showNavigation} data-visible={state.showNavigation}>
           <span className={styles.railLabel}>THE APPS</span>

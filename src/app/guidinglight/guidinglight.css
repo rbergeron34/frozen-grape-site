@@ -11,8 +11,9 @@
   --paper: #fffdf9;
   --ink: #14130f;
   --brass: #c28a2c;
+  --brass-text: #835a14; /* brass dark enough to read as text on parchment */
   --brass-soft: rgba(194, 138, 44, 0.14);
-  --muted: #7b7466;
+  --muted: #676154;
   --rule: rgba(20, 19, 15, 0.11);
 
   background: var(--parchment);
@@ -61,7 +62,7 @@
   color: var(--muted);
 }
 .gl .gl-brass {
-  color: var(--brass);
+  color: var(--brass-text);
 }
 
 /* ---------- hero ---------- */
@@ -95,7 +96,7 @@
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #9c6d1d;
+  color: var(--brass-text);
 }
 .gl-badge i {
   width: 6px;
@@ -123,7 +124,7 @@
 }
 .gl-mark .gl-lit {
   position: relative;
-  color: var(--brass);
+  color: var(--brass-text);
 }
 .gl-mark .gl-lit::before {
   content: "";
@@ -180,7 +181,7 @@
 }
 .gl-btn-ghost:hover {
   border-color: var(--brass);
-  color: #9c6d1d;
+  color: var(--brass-text);
 }
 
 /* ---------- phone frame ---------- */
@@ -231,7 +232,7 @@
   font-style: italic;
   font-weight: 500;
   font-size: clamp(30px, 4vw, 42px);
-  color: var(--brass);
+  color: var(--brass-text);
   line-height: 1.1;
 }
 .gl-stat p {
@@ -334,8 +335,44 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.gl-verse-cite span:last-child {
-  color: var(--brass);
+.gl-verse-cite button {
+  margin: -10px -12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--brass-text);
+  cursor: pointer;
+}
+.gl-verse-cite button:hover {
+  background: var(--brass-soft);
+}
+.gl-verse-cite button:focus-visible,
+.gl-reflect textarea:focus-visible {
+  outline: 2px solid var(--brass-text);
+  outline-offset: 2px;
+}
+.gl-reflect textarea {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--parchment);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.gl-reflect textarea::placeholder {
+  color: var(--muted);
+}
+.gl-reflect p {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 /* mono side-notes, in the app's label voice */
@@ -356,7 +393,7 @@
 }
 .gl-notes li::before {
   content: "—";
-  color: var(--brass);
+  color: var(--brass-text);
 }
 
 /* guided-mode chips */
@@ -405,7 +442,7 @@
   height: 34px;
   border-radius: 10px;
   background: var(--brass-soft);
-  color: var(--brass);
+  color: var(--brass-text);
   font-size: 16px;
 }
 .gl-fcard h3 {
@@ -468,7 +505,7 @@
   border: 1px solid var(--rule);
 }
 .gl-pitem i {
-  color: var(--brass);
+  color: var(--brass-text);
   font-style: normal;
   font-weight: 700;
 }
@@ -512,7 +549,7 @@
   text-underline-offset: 3px;
 }
 .gl-legal a:hover {
-  color: var(--brass);
+  color: var(--brass-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

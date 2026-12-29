@@ -108,11 +108,20 @@ export default function SupportPage() {
       </div>
 
       {/* account & data deletion */}
-      {accountApps.length > 0 && (
+      <h2 id="account" className="scroll-mt-24 text-2xl font-extrabold tracking-tight mt-14 mb-3">
+        Account &amp; data deletion
+      </h2>
+      {accountApps.length === 0 ? (
+        <p className="text-[var(--ink)]/80 max-w-2xl">
+          None of our apps has a Frozen Grape account to delete. To ask what we hold about you, or
+          to have it deleted, email{" "}
+          <a href="mailto:support@frozengrape.app" className="font-medium hover:underline">
+            support@frozengrape.app
+          </a>
+          .
+        </p>
+      ) : (
         <>
-          <h2 id="account" className="scroll-mt-24 text-2xl font-extrabold tracking-tight mt-14 mb-3">
-            Account &amp; data deletion
-          </h2>
           <p className="text-[var(--ink)]/80 max-w-2xl">
             You can delete your account and associated data at any time. These apps support
             accounts: {accountApps.map((a) => a.name).join(", ")}.

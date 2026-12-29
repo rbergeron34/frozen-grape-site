@@ -3,6 +3,7 @@
   --bs-sky-soft: #cdebf7;
   --bs-sky-pale: #e8f6fc;
   --bs-orange: #ff8243;
+  --bs-orange-text: #b0440d; /* orange dark enough to read as text on sky and cream */
   --bs-yellow: #fce883;
   --bs-pink: #ffc0cb;
   --bs-cream: #fffaf3;
@@ -24,9 +25,9 @@
     linear-gradient(180deg, var(--bs-sky-soft) 0%, var(--bs-sky-pale) 55%, var(--bs-cream) 100%);
 }
 .bs-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 70px; }
-.bs-kicker { color: #d95f1e; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+.bs-kicker { color: var(--bs-orange-text); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
 .bs h1 { margin-top: 16px; font-size: clamp(46px, 6.4vw, 78px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.02; }
-.bs h1 span { color: var(--bs-orange); }
+.bs h1 span { color: var(--bs-orange-text); }
 .bs-lede, .bs-copy { max-width: 600px; margin-top: 20px; color: #5d5344; font-size: 17px; line-height: 1.7; }
 .bs-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .bs-button {
@@ -41,7 +42,7 @@
 .bs-proof { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 32px; font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; }
 .bs-proof span::before { content: "☀"; margin-right: 7px; color: var(--bs-orange); }
 .bs-version { max-width: 600px; margin-top: 16px; color: #5d5344; font-size: 14px; line-height: 1.6; }
-.bs-version strong { color: #d95f1e; font-weight: 800; }
+.bs-version strong { color: var(--bs-orange-text); font-weight: 800; }
 .bs-night .bs-version { color: #aebacc; }
 .bs-hero-shot, .bs-shot {
   position: relative; aspect-ratio: 1206 / 2620;
@@ -85,7 +86,7 @@
 .bs-close p:not(.bs-kicker) { margin-top: 16px; color: #5d5344; }
 
 .bs-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; padding: 28px 24px; border-top: 1px solid rgba(44, 32, 19, 0.14); font-size: 13px; font-weight: 700; }
-.bs-links a:hover { color: var(--bs-orange); }
+.bs-links a:hover { color: var(--bs-orange-text); }
 
 @media (max-width: 800px) {
   .bs-hero { min-height: 0; padding-top: 125px; }

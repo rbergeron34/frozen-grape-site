@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getApp, smartAppBanner } from "@/lib/apps";
+import { shareTags } from "@/lib/share";
 import "./hoopsconnect.css";
 import { AppStoreBadge } from "../components/AppStoreBadge";
 import { navScene } from "../components/nav/navScene";
@@ -17,12 +18,11 @@ export const metadata: Metadata = {
     "A fresh slate of five quick basketball puzzles every day: Hoop Connections, Lineup, Journey, Crossover, and HoopGrid.",
   alternates: { canonical: "/hoopsconnect" },
   ...smartAppBanner("hoops-connect"),
-  openGraph: {
-    type: "website",
+  ...shareTags("hoops-connect", {
     url: "/hoopsconnect",
     title: "Hoops Slate — Five basketball puzzles. One slate.",
     description: "Five daily basketball puzzles, built for the group chat.",
-  },
+  }),
 };
 
 const games = [
@@ -85,8 +85,9 @@ export default function HoopsConnectPage() {
           <p className="hs-kicker">One fresh slate, every day</p>
           <h2>Made for the group chat.</h2>
           <p className="hs-copy">
-            Everyone plays the same hand-curated puzzles. Build wins-only streaks, grow your
-            career Box Score, and share emoji results without giving away an answer.
+            Everyone plays the same hand-curated puzzles. Build a daily streak by finishing any
+            of today&rsquo;s puzzles, win or lose. Grow your career Box Score, and share emoji
+            results without giving away an answer.
           </p>
           <div className="hs-shots">
             {shots.map(([src, alt], index) => (

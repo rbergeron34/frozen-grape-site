@@ -3,6 +3,7 @@
   --hs-paper: #f1eee5;
   --hs-ink: #14181e;
   --hs-orange: #d2742e;
+  --hs-orange-text: #a84f16; /* orange dark enough for small text on cream */
   --hs-gold: #e4ad42;
   margin-top: -1px;
   background: var(--hs-cream);
@@ -13,7 +14,7 @@
 .hs-wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
 .hs-hero { min-height: 820px; padding: 150px 0 88px; background: radial-gradient(circle at 78% 32%, rgba(210,116,46,.17), transparent 31%), var(--hs-cream); }
 .hs-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 70px; }
-.hs-kicker { color: var(--hs-orange); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.hs-kicker { color: var(--hs-orange-text); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
 .hs h1, .hs h2, .hs h3 { font-family: Georgia, "Times New Roman", serif; }
 .hs h1 { margin-top: 18px; font-size: clamp(68px, 10vw, 128px); font-weight: 900; letter-spacing: -.075em; line-height: .77; }
 .hs h1 span { color: var(--hs-orange); }
@@ -33,7 +34,7 @@
 .hs h2 { margin-top: 12px; max-width: 760px; font-size: clamp(40px, 6vw, 70px); font-weight: 900; letter-spacing: -.045em; line-height: 1; }
 .hs-games { margin-top: 46px; border-top: 2px solid var(--hs-ink); }
 .hs-games article { display: grid; grid-template-columns: 70px 1fr; gap: 16px; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(20,24,30,.22); }
-.hs-games article > span { color: var(--hs-orange); font-size: 13px; font-weight: 900; }
+.hs-games article > span { color: var(--hs-orange-text); font-size: 13px; font-weight: 900; }
 .hs-games h3 { font-size: 25px; font-weight: 900; }
 .hs-games p { margin-top: 4px; color: #666a6e; }
 .hs-gallery { padding: 100px 0 115px; color: #f4f1e8; background: var(--hs-ink); }
@@ -46,7 +47,7 @@
 .hs-close h2 { max-width: 720px; }
 .hs-close p:not(.hs-kicker) { margin-top: 16px; color: #61666a; }
 .hs-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; padding: 28px 24px; border-top: 1px solid rgba(20,24,30,.15); font-size: 13px; font-weight: 700; }
-.hs-links a:hover { color: var(--hs-orange); }
+.hs-links a:hover { color: var(--hs-orange-text); }
 
 @media (max-width: 800px) {
   .hs-hero { min-height: 0; padding-top: 125px; }

@@ -14,7 +14,6 @@
   --glass-bg: color-mix(in srgb, var(--n-bg, #fbfaff) 50%, transparent);
   --glass-rim: #ffffffb8;
   --glass-shadow: inset 0 1px 0 #ffffffeb, 0 1px 1px #31213d0a, 0 12px 30px #31213d12;
-  --glass-blur: blur(24px) saturate(1.8);
   position: fixed; top: 12px; left: 24px; right: 24px; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   /* Only the brand and the capsule take clicks; the gap between them doesn't block the page. */
@@ -28,18 +27,21 @@
 }
 .nav > * { pointer-events: auto; }
 
+/* Keep the blur values literal: with a var(), the build drops the unprefixed
+   backdrop-filter and Chrome shows no blur. */
+
 /* Pip stands on the page at the top and gains a glass chip once you scroll. */
 .brand { display: inline-flex; flex-shrink: 0; padding: 6px 16px 6px 10px; border: 1px solid transparent; border-radius: 999px; transition: background-color .4s, border-color .4s, box-shadow .4s; }
 .brand[data-scrolled="true"] {
   background: var(--glass-bg); border-color: var(--glass-rim); box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
 }
 .brand:focus-visible { outline: 2px solid var(--nav-ink); outline-offset: 2px; }
 
 .capsule {
   padding: 5px; border: 1px solid var(--glass-rim); border-radius: 999px;
   background: var(--glass-bg); box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
   transition: background-color .6s, border-color .6s, box-shadow .6s;
 }
 
@@ -56,7 +58,7 @@
 .track [data-gooey-svg] g { transition: fill .6s; }
 
 @media (max-width: 640px) {
-  .nav { left: 12px; right: 12px; }
+  .nav { left: 12px; right: 12px; --glass-bg: color-mix(in srgb, var(--n-bg, #fbfaff) 74%, transparent); }
   .link { padding: 7px 10px; font-size: 13px; }
 }
 @media (max-width: 440px) {

@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { APPS, getApp, smartAppBanner, upcomingLabel } from "@/lib/apps";
+import { shareTags } from "@/lib/share";
 import { AppScreen } from "../../components/showcase/screens";
 import { AppStoreBadge } from "../../components/AppStoreBadge";
 import { WatchFrame } from "../../components/WatchFrame";
@@ -24,7 +25,11 @@ export async function generateMetadata({
     description: app.description,
     alternates: { canonical: `/apps/${app.slug}` },
     ...smartAppBanner(app.slug),
-    openGraph: { title: `${app.name} · Frozen Grape`, description: app.description },
+    ...shareTags(app.slug, {
+      url: `/apps/${app.slug}`,
+      title: `${app.name} · Frozen Grape`,
+      description: app.description,
+    }),
   };
 }
 

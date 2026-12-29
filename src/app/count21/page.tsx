@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { smartAppBanner } from "@/lib/apps";
+import { shareTags } from "@/lib/share";
 import { AppStoreBadge } from "../components/AppStoreBadge";
 import {
   COMPLETE_INCLUDES, DISCLAIMER, FREE_INCLUDES, HILO, PLATFORMS, PRICE, PRIVACY_POINTS,
@@ -29,13 +30,12 @@ export const metadata: Metadata = {
     "A Hi-Lo card-counting trainer for iPhone and iPad: seven lessons, five drills and a practice table that explains every decision.",
   alternates: { canonical: "/count21" },
   ...smartAppBanner("count21"),
-  openGraph: {
-    type: "website",
+  ...shareTags("count21", {
     url: "/count21",
     title: "Count21 — Learn to count cards, one idea at a time",
     description:
       "Seven Hi-Lo lessons, five drills and a practice table that explains every decision. For iPhone and iPad.",
-  },
+  }),
 };
 
 const PATH = [

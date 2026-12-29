@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { getApp, smartAppBanner, upcomingLabel } from "@/lib/apps";
+import { shareTags } from "@/lib/share";
 import "./brighterstart.css";
 import { AppStoreBadge } from "../components/AppStoreBadge";
 import { navScene } from "../components/nav/navScene";
@@ -27,12 +28,11 @@ export const metadata: Metadata = {
     "The alarm that walks you into your morning: dismiss it into a short wake-up mission, then a guided routine. Private by design. The core alarm is free, forever.",
   alternates: { canonical: "/brighterstart" },
   ...smartAppBanner("brighterstart"),
-  openGraph: {
-    type: "website",
+  ...shareTags("brighterstart", {
     url: "/brighterstart",
     title: "BrighterStart — Wake up and actually get up.",
     description: "The alarm that walks you into your morning.",
-  },
+  }),
 };
 
 const steps = [

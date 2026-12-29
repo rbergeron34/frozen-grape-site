@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { getApp, smartAppBanner } from "@/lib/apps";
+import { shareTags } from "@/lib/share";
 import "./guidinglight.css";
+import { VerseCard } from "./VerseCard";
 import { AppStoreBadge } from "../components/AppStoreBadge";
 import { navScene } from "../components/nav/navScene";
 
 // The top nav takes on this page's palette.
-const NAV_SCENE = { bg: "#ece7df", ink: "#14130f", muted: "#7b7466", accent: "#c28a2c" };
+const NAV_SCENE = { bg: "#ece7df", ink: "#14130f", muted: "#676154", accent: "#c28a2c" };
 
 // Bespoke, app-branded landing page for Guiding Light. Everything factual here
 // (features, privacy claims, what's free) mirrors src/lib/apps.ts and
@@ -42,13 +44,12 @@ export const metadata: Metadata = {
     "A daily Bible journal for iPhone. A cited verse each morning, a short reflection at night, and a private journal encrypted on your device — with a companion that asks good questions instead of giving easy answers.",
   alternates: { canonical: "/guidinglight" },
   ...smartAppBanner(APP_SLUG),
-  openGraph: {
-    type: "website",
+  ...shareTags(APP_SLUG, {
     url: "/guidinglight",
     title: "Guiding Light — A daily verse, a private journal, a gentle companion",
     description:
       "A cited verse each morning, a short reflection at night, and a private journal encrypted on your device. Five offline translations, audio narration, and no streak guilt.",
-  },
+  }),
 };
 
 const SHOTS = [
@@ -170,15 +171,7 @@ export default function GuidingLightPage() {
             card stack. Tap Reflect and the same screen becomes a place to write back. In the
             evening, a short reflection closes the loop.
           </p>
-          <div className="gl-verse">
-            <p className="gl-verse-text">
-              &ldquo;Create in me a clean heart, O God, and renew a right spirit within me.&rdquo;
-            </p>
-            <div className="gl-verse-cite">
-              <span>Psalm 51:10 · BSB</span>
-              <span>Reflect →</span>
-            </div>
-          </div>
+          <VerseCard />
         </section>
 
         {/* ---------- reading ---------- */}
