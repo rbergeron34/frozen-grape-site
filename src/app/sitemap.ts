@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/hoopstrivia2/support",
     "/dailyproverb/support",
     "/kartfuffle/support",
+    "/glowcount/support",
+    "/ballaroundtheworld/support",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "monthly" as const,

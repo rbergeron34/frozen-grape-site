@@ -3,8 +3,9 @@
 // /apps/[id] detail pages, and the generated per-app legal pages
 // (/apps/[id]/privacy and /apps/[id]/terms).
 //
+// Order here is the order on the home page, and it follows potential.
 // `featured` (default true) controls the home showcase/grid; unfeatured apps
-// (Hoops Trivia) keep their detail + legal pages and stay listed on
+// (both Hoops Trivia entries) keep their detail + legal pages and stay listed on
 // Support/Legal so live App Store links never break.
 
 import type { Metadata } from "next";
@@ -115,63 +116,9 @@ export const NEUTRAL_ACCENT = "#7b4ae2";
 export const NEUTRAL_TINT = "rgba(123,74,226,.10)";
 
 export const APPS: AppEntry[] = [
-  {
-    slug: "guiding-light",
-    name: "Guiding Light",
-    shortName: "Guiding",
-    category: "Reflection",
-    status: "live",
-    tagline: "A daily verse, a private journal, a gentle companion",
-    description:
-      "A Bible journal with a daily cited verse, a private encrypted journal, and a companion that asks good questions.",
-    longDescription:
-      "Guiding Light is a daily Bible journal and reflection companion. Each morning brings a cited Scripture verse, and each evening a short reflection — with room to respond in a private, encrypted journal that never leaves your device unprotected. A gentle companion asks good questions and points to verified Scripture (never easy answers), while an on-device memory layer quietly surfaces recurring themes and answered prayers from your own writing. Five offline translations, audio narration, and no streak guilt — just begin again.",
-    icon: "/assets/apps/guiding-light/icon.png",
-    rating: 0,
-    ratingsCount: 0,
-    price: "Free",
-    ageRating: "4+",
-    size: "42.8 MB",
-    developer: APP_STORE_SELLER,
-    features: [
-      "A daily cited verse each morning, and a short evening reflection",
-      "Private journal, encrypted on your device and unlocked with Face ID",
-      "A gentle companion that asks questions and cites real Scripture",
-      "Themes and answered prayers, noticed on-device from your own writing",
-      "Guided modes: gratitude, prayer, sermon notes, SOAP, Examen, and more",
-      "Audio narration with read-along, cached for offline listening",
-      "Five offline translations — every verse shows its citation",
-    ],
-    appStoreUrl: "https://apps.apple.com/us/app/guiding-light-bible-journal/id6787506100",
-    privacyInfo: "Data not linked to you",
-    platforms: ["iPhone"],
-    usesAI: true,
-    aiNote: "Uses AI to assist with reflection prompts.",
-    subscription: {
-      name: "Guiding Light Plus",
-      period: "per month", // EDITABLE — confirm which plan to headline
-      price: "$4.99",
-      note: "Annual ($49.99/year), family ($79.99/year), and one-time lifetime ($99.99) options are also available. Journaling, your full history, the daily verse, and export are never paywalled.",
-    },
-    legal: { privacy: "/guidinglight/privacy", terms: "/guidinglight/terms" },
-    landingPath: "/guidinglight",
-    accent: "#C28A2C",
-    tint: "rgba(194,138,44,.12)",
-    iconBg: "#101010",
-    fallbackGlyph: "✦",
-    lead: "A daily verse, a private journal, and a gentle companion.",
-    screenHeadline: "A quiet daily rhythm.",
-    showcaseFeatures: [
-      { glyph: "✦", title: "Daily verse", desc: "Cited Scripture each morning, with room to respond." },
-      { glyph: "✎", title: "Private journal", desc: "Encrypted on your device, never sold, never mined." },
-      { glyph: "❍", title: "A gentle companion", desc: "Good questions — never easy answers." },
-    ],
-    screen: {
-      kind: "image",
-      src: "/assets/apps/guiding-light/screen-1.png",
-      alt: "Guiding Light's Today screen with a cited Psalm, a reading streak, and today's reading plan",
-    },
-  },
+  // ——— On the home page, in order of potential ———
+  // From the studio's 2026-12-14 grades. Ball Around the World is newer than
+  // those grades, so its place is a judgment call.
   {
     slug: "brighterstart",
     name: "BrighterStart",
@@ -231,6 +178,69 @@ export const APPS: AppEntry[] = [
       kind: "image",
       src: "/assets/apps/brighterstart/screen-1.png",
       alt: "BrighterStart's home screen with a 6:28 weekday alarm, wake-rhythm chart, and morning routine",
+    },
+  },
+  {
+    slug: "passphoto",
+    name: "PassPhoto", // EDITABLE — rebrand planned before release (headshot pivot)
+    shortName: "PassPhoto",
+    category: "Photography",
+    status: "coming-soon",
+    tagline: "Passport photos & headshots, entirely on your iPhone",
+    description:
+      "Compliant passport photos and clean professional headshots — captured, checked, and finished on-device.",
+    longDescription:
+      "PassPhoto turns your iPhone into a photo booth that knows the rules. Live camera coaching guides you into frame, an on-device compliance engine checks head size, background, and lighting against published requirements, and one tap renders a finished photo — a US passport or visa photo, a LinkedIn or résumé headshot, or a clean profile picture. Export digital sizes or a printable 4×6 sheet. It's a real photo of the real you: everything is processed on your iPhone, never uploaded, never synthesized.",
+    icon: "/assets/apps/passphoto/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "4+",
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Live camera coaching with auto-capture when you're framed right",
+      "Compliance checks: head size, background, lighting, and more",
+      "Styles for passport, US visa, LinkedIn, résumé, and profile photos",
+      "Background replacement — white, studio gray, or a soft gradient",
+      "Digital exports plus a printable 4×6 sheet with cut lines",
+      "Restyle any photo into another format without retaking it",
+      "100% on-device — photos are never uploaded",
+    ],
+    privacyInfo: "No data collected",
+    platforms: ["iPhone"],
+    inAppPurchases: [
+      { name: "PassPhoto Unlock", price: "$12.99" }, // EDITABLE — pre-release pricing
+    ],
+    privacyNotes: [
+      {
+        heading: "Your photos",
+        body: "Photos are captured, checked, and rendered entirely on your iPhone. The app contains no networking code at all — nothing you shoot or import is ever uploaded, and finished photos are saved to your photo library only when you ask.",
+      },
+      {
+        heading: "Camera",
+        body: "The camera is used only to take your photo, with live framing guidance computed on-device. Camera frames are analyzed in the moment and never stored or transmitted.",
+      },
+    ],
+    disclaimers: [
+      "PassPhoto checks photos against published government and platform guidelines, but final acceptance is always decided by the issuing authority. PassPhoto is an independent app and is not affiliated with any government agency.",
+    ],
+    legal: { privacy: "/apps/passphoto/privacy", terms: "/apps/passphoto/terms" },
+    accent: "#3B6FD4",
+    tint: "rgba(59,111,212,.12)",
+    iconBg: "#E4ECFA",
+    fallbackGlyph: "▣",
+    lead: "Passport photos done right, on-device.",
+    screenHeadline: "Frame. Check. Print.",
+    showcaseFeatures: [
+      { glyph: "◎", title: "Live coaching", desc: "Guided into frame, captured automatically." },
+      { glyph: "✓", title: "Compliance checks", desc: "Head size, background, lighting — verified." },
+      { glyph: "▣", title: "Never uploaded", desc: "Every pixel processed on your iPhone." },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/passphoto/screen-1.png",
+      alt: "PassPhoto style picker offering passport, visa, LinkedIn, résumé, and profile photo formats",
     },
   },
   {
@@ -402,63 +412,118 @@ export const APPS: AppEntry[] = [
     },
   },
   {
-    slug: "count21",
-    name: "Count21",
-    shortName: "Count21",
-    category: "Education",
-    status: "live",
-    tagline: "A clear idea. A little practice.",
+    slug: "ballaroundtheworld",
+    name: "Ball Around the World",
+    shortName: "Ball World",
+    category: "Games",
+    status: "coming-soon",
+    tagline: "A basketball dice board game.",
     description:
-      "A Hi-Lo card-counting trainer for iPhone and iPad — short lessons, focused drills, and a practice table that explains your decisions.",
+      "A basketball dice board game for iPhone. Roll around 60 courts, build each one, get your ball signed and hop to the next place. Free, with no ads.",
     longDescription:
-      "Count21 teaches blackjack card counting one skill at a time. Seven lessons take you from why counting works through Hi-Lo values, running and true count, basic strategy, deviations and betting concepts — each ending in a ten-question check. Five self-paced drills build fast recall, and a six-deck practice table reviews every decision, separating decision accuracy from whether you won the hand. Inspect the shoe, replay any shuffle seed, and export your hand history. Count21 is an educational simulation: no real-money play, no live-game tracking.",
-    icon: "/assets/apps/count21/icon.png",
+      "Take one small basketball around the world, one court at a time. Roll the dice and hop around the court as Rookie, land on coins, card packs and sneakers, and spend your coins to build the court up. When it's finished, the Local who runs it signs your ball and you're off to the next place. There are three trips, 20 places on each and 60 courts in all, from a frozen lake to a hot-air balloon. Chance decides everything, and the odds are in the game.",
+    icon: "/assets/apps/ballaroundtheworld/icon.png",
     rating: 0,
     ratingsCount: 0,
     price: "Free",
-    ageRating: "18+",
-    size: "3.7 MB",
+    ageRating: "—",
+    size: "—",
     developer: APP_STORE_SELLER,
     features: [
-      "Seven Hi-Lo lessons, each ending in a ten-question check",
-      "Five drills: card values, running count, true count, basic strategy, deviations",
-      "Six-deck practice table (S17, DAS, late surrender) with a review of every decision",
-      "Count checks after each hand and optional strategy hints",
-      "Shoe inspection, reproducible shuffle seeds and CSV hand-history export",
-      "Accuracy, pace and practice-day tracking — all on your device",
-      "Dedicated iPhone and iPad layouts, light and dark appearance",
+      "Three trips around the world, 20 places and 60 courts",
+      "Five things to build on every court, each with three upgrades",
+      "60 Locals to meet, with 360 cards to collect",
+      "Quick hoop games of luck, and Rim Drop every 48 hours",
+      "The odds shown in the game",
+      "Play without a connection; follows Reduce Motion",
     ],
-    appStoreUrl: "https://apps.apple.com/us/app/count21-blackjack-practice/id6815519440",
     privacyInfo: "No data collected",
-    platforms: ["iPhone", "iPad"],
-    inAppPurchases: [{ name: "Count21 Complete (one-time)", price: "$14.99" }],
-    privacyNotes: [
-      {
-        heading: "Practice data",
-        body: "Lesson progress, drill results, hand history and preferences are stored only on your device. There is no Count21 account or cloud sync. Settings › Delete practice data removes them.",
-      },
+    platforms: ["iPhone"],
+    inAppPurchases: [
+      { name: "60 Rolls", price: "$0.99" },
+      { name: "340 Rolls", price: "$4.99" },
+      { name: "800 Rolls", price: "$9.99" },
     ],
+    legal: { privacy: "/ballaroundtheworld/privacy", terms: "/ballaroundtheworld/terms" },
+    legalEffectiveDate: "December 29, 2026",
+    landingPath: "/ballaroundtheworld",
     disclaimers: [
-      "Count21 is an educational simulation. It does not offer real-money gambling, track live games, or guarantee results. All practice cards are generated within the app.",
+      "Ball Around the World is a game of chance played for fun. It has no betting, and no cash or prizes with real value. It is not affiliated with or endorsed by any sports league, team, player or place.",
     ],
-    legal: { privacy: "/count21/privacy", terms: "/apps/count21/terms" },
-    legalEffectiveDate: "September 22, 2026",
-    landingPath: "/count21",
-    accent: "#895600",
-    tint: "rgba(237,181,76,.16)",
-    iconBg: "#EDB54C",
-    fallbackGlyph: "♠",
-    lead: "Learn to count cards, one idea at a time.",
-    screenHeadline: "Learn the method.",
+    accent: "#114FA0",
+    tint: "rgba(17,79,160,.12)",
+    iconBg: "#8FC4F5",
+    fallbackGlyph: "🏀",
+    lead: "Take your ball around the world.",
+    screenHeadline: "Roll, build, move on.",
     showcaseFeatures: [
-      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations." },
-      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it." },
-      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly." },
+      { glyph: "⚄", title: "Roll and hop", desc: "Land on it to grab it." },
+      { glyph: "⌂", title: "Build the court", desc: "Five things, three upgrades each." },
+      { glyph: "✎", title: "Get it signed", desc: "Then it's on to the next place." },
     ],
     screen: {
       kind: "image",
-      src: "/assets/apps/count21/screen-1.png",
-      alt: "Count21 Learn screen showing three of seven Hi-Lo lessons complete and the True count lesson up next",
+      src: "/assets/apps/ballaroundtheworld/screen-1.jpg",
+      alt: "Ball Around the World: Rookie the basketball landing on coins and a shield on an arcade floor court",
+    },
+  },
+  {
+    slug: "kartfuffle",
+    name: "Kartfuffle",
+    shortName: "Kartfuffle",
+    category: "Games",
+    status: "coming-soon",
+    tagline: "Race the people next to you",
+    description:
+      "Kart racing for two to four people on nearby iPhones, with a secret mission for everyone and a 48-race story to play alone.",
+    longDescription:
+      "Kartfuffle puts two to four nearby iPhones in the same kart race. One person hosts, everyone else taps Join, and there's no internet or account needed. Every racer gets a secret mission, and after the podium one of them is shown on every screen. On your own, race the computer in six worlds or play the 48-race story of Nell and the League of Terrible Inventions.",
+    icon: "/assets/apps/kartfuffle/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "9+", // App Store Connect's result, 2026-12-29 (12+ in Vietnam)
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Two to four people race on nearby iPhones, with no internet or accounts",
+      "A secret mission for every racer, worth bonus points",
+      "Quick Race in six worlds: Island, Mountain, Space, River, Snow and Reef",
+      "A 48-race story across 14 worlds, with short animated films",
+      "Four inventors to drive as, all at the same speed",
+      "Paint, numbers, stickers, gear and suits for your kart",
+      "No ads, chat, strangers or tracking",
+    ],
+    privacyInfo: "No data collected",
+    platforms: ["iPhone"],
+    // The two one-time purchases are left out until launch, so no price shows on the site.
+    // At launch add inAppPurchases: "Kartfuffle Party Pass" and "Kartfuffle Full Game", with their prices.
+    privacyNotes: [
+      {
+        heading: "Local Network",
+        body: "With your permission, Kartfuffle uses the local network to find and talk to iPhones in the same race. Your player name, driver, kart look and kart position go only to the phones in that race, and never to us.",
+      },
+    ],
+    legal: { privacy: "/kartfuffle/privacy", terms: "/kartfuffle/terms" },
+    landingPath: "/kartfuffle",
+    legalEffectiveDate: "December 29, 2026",
+    accent: "#0F6E6A",
+    tint: "rgba(15,110,106,.12)",
+    iconBg: "#17A9A6",
+    fallbackGlyph: "⚑",
+    lead: "Race the people next to you.",
+    screenHeadline: "Everyone has a secret.",
+    showcaseFeatures: [
+      { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet." },
+      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end." },
+      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas." },
+    ],
+    screen: {
+      kind: "image",
+      // An upright cut from a landscape capture of a real Island race, December 29, 2026.
+      // The whole landscape picture is screen-1.webp.
+      src: "/assets/apps/kartfuffle/screen-phone.webp",
+      alt: "Karts racing round a dirt bend on Kartfuffle's Island, with palm trees and cliffs ahead",
     },
   },
   {
@@ -520,17 +585,19 @@ export const APPS: AppEntry[] = [
     },
   },
   {
-    slug: "passphoto",
-    name: "PassPhoto", // EDITABLE — rebrand planned before release (headshot pivot)
-    shortName: "PassPhoto",
-    category: "Photography",
+    // Copy mirrors release/website-content/landing.md in the Glowcount app repo
+    // ("Population Puzzle (Idea)"); prices mirror release/iap/.
+    slug: "glowcount",
+    name: "Glowcount",
+    shortName: "Glowcount",
+    category: "Games",
     status: "coming-soon",
-    tagline: "Passport photos & headshots, entirely on your iPhone",
+    tagline: "Paint where the people live.",
     description:
-      "Compliant passport photos and clean professional headshots — captured, checked, and finished on-device.",
+      "A daily geography puzzle: paint where half of a country's people live, on as little land as you can, then watch the lights come on.",
     longDescription:
-      "PassPhoto turns your iPhone into a photo booth that knows the rules. Live camera coaching guides you into frame, an on-device compliance engine checks head size, background, and lighting against published requirements, and one tap renders a finished photo — a US passport or visa photo, a LinkedIn or résumé headshot, or a clean profile picture. Export digital sizes or a printable 4×6 sheet. It's a real photo of the real you: everything is processed on your iPhone, never uploaded, never synthesized.",
-    icon: "/assets/apps/passphoto/icon.png",
+      "Everyone in a country is hiding as fireflies. Paint where half of them live, on as little land as you can, then lock it in and watch the lights come on. A few cities hold a surprising share of a country, and Glowcount shows you exactly how little land they need. Three puzzles every night (World, Your country and Wildcard), one streak, a spoiler-free card to share your night, and Glowcount Plus for every night since launch, unlimited fresh puzzles and Pick a place.",
+    icon: "/assets/apps/glowcount/icon.png",
     rating: 0,
     ratingsCount: 0,
     price: "Free",
@@ -538,57 +605,178 @@ export const APPS: AppEntry[] = [
     size: "—",
     developer: APP_STORE_SELLER,
     features: [
-      "Live camera coaching with auto-capture when you're framed right",
-      "Compliance checks: head size, background, lighting, and more",
-      "Styles for passport, US visa, LinkedIn, résumé, and profile photos",
-      "Background replacement — white, studio gray, or a soft gradient",
-      "Digital exports plus a printable 4×6 sheet with cut lines",
-      "Restyle any photo into another format without retaking it",
-      "100% on-device — photos are never uploaded",
+      "Three puzzles every night: World, Your country and Wildcard",
+      "New puzzles at midnight, wherever you are",
+      "One streak, kept by any puzzle finished on its night",
+      "The last 7 nights are free to catch up",
+      "A spoiler-free card to share your night",
+      "A Home Screen widget and an optional nightly reminder",
+      "Glowcount Plus: every night since launch, unlimited fresh puzzles and Pick a place",
     ],
-    privacyInfo: "No data collected",
+    privacyInfo: "Data not linked to you",
     platforms: ["iPhone"],
     inAppPurchases: [
-      { name: "PassPhoto Unlock", price: "$12.99" }, // EDITABLE — pre-release pricing
+      { name: "Glowcount Plus, monthly", price: "$4.99" },
+      { name: "Glowcount Plus, yearly", price: "$24.99" },
+      { name: "Glowcount Plus, lifetime", price: "$49.99" },
     ],
-    privacyNotes: [
-      {
-        heading: "Your photos",
-        body: "Photos are captured, checked, and rendered entirely on your iPhone. The app contains no networking code at all — nothing you shoot or import is ever uploaded, and finished photos are saved to your photo library only when you ask.",
-      },
-      {
-        heading: "Camera",
-        body: "The camera is used only to take your photo, with live framing guidance computed on-device. Camera frames are analyzed in the moment and never stored or transmitted.",
-      },
-    ],
+    subscription: {
+      name: "Glowcount Plus",
+      period: "per month",
+      price: "$4.99",
+      note: "A yearly plan ($24.99 per year, with a 1-week free trial) and a one-time lifetime purchase ($49.99) are also available. The three nightly puzzles, the last 7 nights, the streak, sharing, the widget and the reminder stay free.",
+    },
+    gameCenter: true,
     disclaimers: [
-      "PassPhoto checks photos against published government and platform guidelines, but final acceptance is always decided by the issuing authority. PassPhoto is an independent app and is not affiliated with any government agency.",
+      "Glowcount's population figures are estimates from a global model (GHS-POP R2023A, European Commission Joint Research Centre), not a headcount. Answers are a good picture, not a census.",
+      "Borders and place names come from Natural Earth. Their appearance in Glowcount isn't a statement about any border or territory, and Glowcount leaves out countries whose borders are disputed or legally sensitive.",
     ],
-    legal: { privacy: "/apps/passphoto/privacy", terms: "/apps/passphoto/terms" },
-    accent: "#3B6FD4",
-    tint: "rgba(59,111,212,.12)",
-    iconBg: "#E4ECFA",
-    fallbackGlyph: "▣",
-    lead: "Passport photos done right, on-device.",
-    screenHeadline: "Frame. Check. Print.",
+    legal: { privacy: "/glowcount/privacy", terms: "/glowcount/terms" },
+    legalEffectiveDate: "October 22, 2026", // same as EFFECTIVE_DATE in src/app/glowcount/content.ts
+    landingPath: "/glowcount",
+    accent: "#436838",
+    tint: "rgba(170,235,70,.16)",
+    iconBg: "#06110f",
+    fallbackGlyph: "✦",
+    lead: "A daily geography puzzle about where people live.",
+    screenHeadline: "Watch the lights come on.",
     showcaseFeatures: [
-      { glyph: "◎", title: "Live coaching", desc: "Guided into frame, captured automatically." },
-      { glyph: "✓", title: "Compliance checks", desc: "Head size, background, lighting — verified." },
-      { glyph: "▣", title: "Never uploaded", desc: "Every pixel processed on your iPhone." },
+      { glyph: "◐", title: "Three puzzles every night", desc: "World, Your country and Wildcard." },
+      { glyph: "✦", title: "One streak", desc: "Kept by any puzzle finished on its night." },
+      { glyph: "◎", title: "Real data", desc: "A model of where people live, honestly labeled." },
     ],
     screen: {
       kind: "image",
-      src: "/assets/apps/passphoto/screen-1.png",
-      alt: "PassPhoto style picker offering passport, visa, LinkedIn, résumé, and profile photo formats",
+      src: "/assets/apps/glowcount/screen-1.png",
+      alt: "Glowcount's reveal for Egypt: fireflies light up along the Nile, half of Egypt fits on just 0.74% of the land, and the score is 45",
+    },
+  },
+  {
+    slug: "guiding-light",
+    name: "Guiding Light",
+    shortName: "Guiding",
+    category: "Reflection",
+    status: "live",
+    tagline: "A daily verse, a private journal, a gentle companion",
+    description:
+      "A Bible journal with a daily cited verse, a private encrypted journal, and a companion that asks good questions.",
+    longDescription:
+      "Guiding Light is a daily Bible journal and reflection companion. Each morning brings a cited Scripture verse, and each evening a short reflection — with room to respond in a private, encrypted journal that never leaves your device unprotected. A gentle companion asks good questions and points to verified Scripture (never easy answers), while an on-device memory layer quietly surfaces recurring themes and answered prayers from your own writing. Five offline translations, audio narration, and no streak guilt — just begin again.",
+    icon: "/assets/apps/guiding-light/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "4+",
+    size: "42.8 MB",
+    developer: APP_STORE_SELLER,
+    features: [
+      "A daily cited verse each morning, and a short evening reflection",
+      "Private journal, encrypted on your device and unlocked with Face ID",
+      "A gentle companion that asks questions and cites real Scripture",
+      "Themes and answered prayers, noticed on-device from your own writing",
+      "Guided modes: gratitude, prayer, sermon notes, SOAP, Examen, and more",
+      "Audio narration with read-along, cached for offline listening",
+      "Five offline translations — every verse shows its citation",
+    ],
+    appStoreUrl: "https://apps.apple.com/us/app/guiding-light-bible-journal/id6787506100",
+    privacyInfo: "Data not linked to you",
+    platforms: ["iPhone"],
+    usesAI: true,
+    aiNote: "Uses AI to assist with reflection prompts.",
+    subscription: {
+      name: "Guiding Light Plus",
+      period: "per month", // EDITABLE — confirm which plan to headline
+      price: "$4.99",
+      note: "Annual ($49.99/year), family ($79.99/year), and one-time lifetime ($99.99) options are also available. Journaling, your full history, the daily verse, and export are never paywalled.",
+    },
+    legal: { privacy: "/guidinglight/privacy", terms: "/guidinglight/terms" },
+    landingPath: "/guidinglight",
+    accent: "#C28A2C",
+    tint: "rgba(194,138,44,.12)",
+    iconBg: "#101010",
+    fallbackGlyph: "✦",
+    lead: "A daily verse, a private journal, and a gentle companion.",
+    screenHeadline: "A quiet daily rhythm.",
+    showcaseFeatures: [
+      { glyph: "✦", title: "Daily verse", desc: "Cited Scripture each morning, with room to respond." },
+      { glyph: "✎", title: "Private journal", desc: "Encrypted on your device, never sold, never mined." },
+      { glyph: "❍", title: "A gentle companion", desc: "Good questions — never easy answers." },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/guiding-light/screen-1.png",
+      alt: "Guiding Light's Today screen with a cited Psalm, a reading streak, and today's reading plan",
+    },
+  },
+  {
+    slug: "count21",
+    name: "Count21",
+    shortName: "Count21",
+    category: "Education",
+    status: "live",
+    tagline: "A clear idea. A little practice.",
+    description:
+      "A Hi-Lo card-counting trainer for iPhone and iPad — short lessons, focused drills, and a practice table that explains your decisions.",
+    longDescription:
+      "Count21 teaches blackjack card counting one skill at a time. Seven lessons take you from why counting works through Hi-Lo values, running and true count, basic strategy, deviations and betting concepts — each ending in a ten-question check. Five self-paced drills build fast recall, and a six-deck practice table reviews every decision, separating decision accuracy from whether you won the hand. Inspect the shoe, replay any shuffle seed, and export your hand history. Count21 is an educational simulation: no real-money play, no live-game tracking.",
+    icon: "/assets/apps/count21/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "18+",
+    size: "3.7 MB",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Seven Hi-Lo lessons, each ending in a ten-question check",
+      "Five drills: card values, running count, true count, basic strategy, deviations",
+      "Six-deck practice table (S17, DAS, late surrender) with a review of every decision",
+      "Count checks after each hand and optional strategy hints",
+      "Shoe inspection, reproducible shuffle seeds and CSV hand-history export",
+      "Accuracy, pace and practice-day tracking — all on your device",
+      "Dedicated iPhone and iPad layouts, light and dark appearance",
+    ],
+    appStoreUrl: "https://apps.apple.com/us/app/count21-blackjack-practice/id6815519440",
+    privacyInfo: "No data collected",
+    platforms: ["iPhone", "iPad"],
+    inAppPurchases: [{ name: "Count21 Complete (one-time)", price: "$14.99" }],
+    privacyNotes: [
+      {
+        heading: "Practice data",
+        body: "Lesson progress, drill results, hand history and preferences are stored only on your device. There is no Count21 account or cloud sync. Settings › Delete practice data removes them.",
+      },
+    ],
+    disclaimers: [
+      "Count21 is an educational simulation. It does not offer real-money gambling, track live games, or guarantee results. All practice cards are generated within the app.",
+    ],
+    legal: { privacy: "/count21/privacy", terms: "/apps/count21/terms" },
+    legalEffectiveDate: "September 22, 2026",
+    landingPath: "/count21",
+    accent: "#895600",
+    tint: "rgba(237,181,76,.16)",
+    iconBg: "#EDB54C",
+    fallbackGlyph: "♠",
+    lead: "Learn to count cards, one idea at a time.",
+    screenHeadline: "Learn the method.",
+    showcaseFeatures: [
+      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations." },
+      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it." },
+      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly." },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/count21/screen-1.png",
+      alt: "Count21 Learn screen showing three of seven Hi-Lo lessons complete and the True count lesson up next",
     },
   },
 
+  // ——— Not on the home page; detail and legal pages stay up ———
   {
     slug: "hoopstrivia2",
     name: "Hoops Trivia 2.0",
     shortName: "Hoops 2.0",
     category: "Games",
     status: "coming-soon",
+    featured: false, // Ball Around the World took its place on the home page (Ryan, 2026-12-29)
     tagline: "Know the game. Build your court.",
     description:
       "A new basketball board game: roll through the neighborhood, answer trivia, build your court and put together your team. Coming soon for iPhone and iPad.",
@@ -634,69 +822,6 @@ export const APPS: AppEntry[] = [
       alt: "Hoops Trivia 2.0 development build showing two orange dice, the basketball mascot and a neighborhood board around a home court",
     },
   },
-
-  {
-    slug: "kartfuffle",
-    name: "Kartfuffle",
-    shortName: "Kartfuffle",
-    category: "Games",
-    status: "coming-soon",
-    featured: false, // switch on at launch: needs a scene in scenes.ts and an orbit position
-    tagline: "Race the people next to you",
-    description:
-      "Kart racing for two to four people on nearby iPhones, with a secret mission for everyone and a 48-race story to play alone.",
-    longDescription:
-      "Kartfuffle puts two to four nearby iPhones in the same kart race. One person hosts, everyone else taps Join, and there's no internet or account needed. Every racer gets a secret mission, and after the podium one of them is shown on every screen. On your own, race the computer in six worlds or play the 48-race story of Nell and the League of Terrible Inventions.",
-    icon: "/assets/apps/kartfuffle/icon.png",
-    rating: 0,
-    ratingsCount: 0,
-    price: "Free",
-    ageRating: "9+", // App Store Connect's result, 2026-12-29 (12+ in Vietnam)
-    size: "—",
-    developer: APP_STORE_SELLER,
-    features: [
-      "Two to four people race on nearby iPhones, with no internet or accounts",
-      "A secret mission for every racer, worth bonus points",
-      "Quick Race in six worlds: Island, Mountain, Space, River, Snow and Reef",
-      "A 48-race story across 14 worlds, with short animated films",
-      "Four inventors to drive as, all at the same speed",
-      "Paint, numbers, stickers, gear and suits for your kart",
-      "No ads, chat, strangers or tracking",
-    ],
-    privacyInfo: "No data collected",
-    platforms: ["iPhone"],
-    // The two one-time purchases are left out until launch, so no price shows on the site.
-    // At launch add inAppPurchases: "Kartfuffle Party Pass" and "Kartfuffle Full Game", with their prices.
-    privacyNotes: [
-      {
-        heading: "Local Network",
-        body: "With your permission, Kartfuffle uses the local network to find and talk to iPhones in the same race. Your player name, driver, kart look and kart position go only to the phones in that race, and never to us.",
-      },
-    ],
-    legal: { privacy: "/kartfuffle/privacy", terms: "/kartfuffle/terms" },
-    landingPath: "/kartfuffle",
-    legalEffectiveDate: "December 29, 2026",
-    accent: "#0F6E6A",
-    tint: "rgba(15,110,106,.12)",
-    iconBg: "#17A9A6",
-    fallbackGlyph: "⚑",
-    lead: "Race the people next to you.",
-    screenHeadline: "Everyone has a secret.",
-    showcaseFeatures: [
-      { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet." },
-      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end." },
-      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas." },
-    ],
-    screen: {
-      kind: "image",
-      // A Simulator capture of a real Island race, December 29, 2026.
-      // It is landscape, so the portrait phone on /apps/kartfuffle crops to the middle.
-      src: "/assets/apps/kartfuffle/screen-1.webp",
-      alt: "Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them",
-    },
-  },
-
-  // ——— Live but no longer featured on the home page ———
   {
     slug: "hoops-trivia",
     name: "Hoops Trivia",

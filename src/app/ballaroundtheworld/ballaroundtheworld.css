@@ -1,0 +1,90 @@
+/* Ball Around the World landing page. Scoped under .batw. Colours from the game's Palette.cs. */
+.batw {
+  --sky: #8fc4f5;
+  --ivory: #fff0d2;
+  --cobalt: #114fa0;
+  --navy: #123a78;
+  --gold: #f7ae1b;
+  --burnt: #b84600;
+  --ink: #1b2f52;
+  background: #fffaf0;
+  color: var(--ink);
+  margin-top: -1px;
+  overflow: hidden;
+}
+.batw-wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+.batw h1, .batw h2, .batw h3 { font-family: var(--font-batw), "Barlow Condensed", Impact, sans-serif; font-weight: 900; color: var(--navy); text-wrap: balance; }
+.batw h1 { font-size: clamp(52px, 8vw, 96px); line-height: 0.94; letter-spacing: -0.01em; }
+.batw h2 { font-size: clamp(36px, 5vw, 58px); line-height: 1; }
+.batw h3 { font-size: 30px; line-height: 1.05; margin-top: 26px; }
+.batw-body { margin-top: 14px; font-size: 18px; line-height: 1.6; max-width: 48ch; }
+.batw-section { padding-block: 88px; }
+
+/* hero */
+.batw-hero { padding-block: 128px 0; background: linear-gradient(180deg, var(--sky) 0%, #cfe6fa 62%, #fffaf0 100%); }
+.batw-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+.batw-brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; color: var(--navy); font-size: 18px; }
+.batw-brand img { border-radius: 13px; }
+.batw-brand em { font-style: normal; font-weight: 700; font-size: 14px; background: var(--navy); color: #fff; border-radius: 999px; padding: 6px 13px; }
+.batw-lede { margin-top: 22px; font-size: 20px; line-height: 1.55; max-width: 40ch; }
+.batw-ctas { margin-top: 28px; }
+.batw-btn {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 16px;
+  background: var(--cobalt); color: #fff; font-weight: 800; font-size: 18px; box-shadow: 0 5px 0 #0b3a78; transition: transform 0.12s, box-shadow 0.12s;
+}
+.batw-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #0b3a78; }
+.batw-fine { margin-top: 18px; font-size: 15px; }
+
+.batw-phone {
+  position: relative; width: 100%; max-width: 270px; aspect-ratio: 1320 / 2868; border-radius: 40px; overflow: hidden;
+  border: 7px solid #17233b; background: #17233b; box-shadow: 0 26px 50px rgba(18, 58, 120, 0.28);
+}
+.batw-phone img { object-fit: cover; }
+.batw-phone-lg { max-width: 330px; margin-inline: auto; }
+
+/* the trip: courts on one long road */
+.batw-trip { padding-block: 88px 76px; }
+.batw-route {
+  position: relative; display: flex; gap: 34px; margin-top: 40px; padding: 6px max(24px, calc((100vw - 1032px) / 2)) 14px;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin;
+}
+.batw-route li { position: relative; flex: 0 0 190px; scroll-snap-align: center; text-align: center; }
+.batw-route li + li::before {
+  content: ""; position: absolute; z-index: 0; top: 95px; right: calc(100% - 12px); width: 58px;
+  border-top: 7px dotted var(--gold);
+}
+.batw-route img { position: relative; z-index: 1; width: 190px; height: 190px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 12px 26px rgba(18, 58, 120, 0.22); }
+.batw-route strong { display: block; margin-top: 16px; font-size: 18px; color: var(--navy); }
+.batw-route span { font-size: 16px; }
+
+/* how it plays */
+.batw-steps { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.batw-steps p { margin-top: 8px; font-size: 17px; line-height: 1.55; max-width: 32ch; }
+
+/* locals */
+.batw-locals { background: var(--cobalt); color: #eaf2ff; }
+.batw-locals h2 { color: #fff; }
+.batw-locals-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
+.batw-locals img { width: min(100%, 320px); height: auto; margin: 44px auto -8px; }
+
+/* fair play and prices */
+.batw-fair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.batw-prices { margin-top: 22px; max-width: 340px; }
+.batw-prices li { display: flex; justify-content: space-between; padding: 12px 2px; border-bottom: 2px solid #f0dfba; font-size: 17px; }
+.batw-prices strong { color: var(--burnt); }
+
+.batw-links { display: flex; flex-wrap: wrap; gap: 26px; padding-top: 34px; border-top: 2px solid #f0dfba; font-weight: 700; color: var(--cobalt); }
+.batw-links a { padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
+.batw-small { padding-block: 18px 72px; font-size: 15px; }
+
+@media (max-width: 880px) {
+  .batw-hero { padding-top: 104px; }
+  .batw-hero-grid, .batw-steps, .batw-fair, .batw-locals-grid { grid-template-columns: minmax(0, 1fr); }
+  .batw-section { padding-block: 64px; }
+  .batw-trip { padding-block: 64px 40px; }
+  .batw-hero .batw-phone { max-width: 270px; }
+  .batw-steps { gap: 52px; }
+  .batw-steps article { display: grid; justify-items: center; text-align: center; }
+  .batw-locals-grid { gap: 0; padding-top: 56px; }
+  .batw-locals img { order: 2; max-width: 230px; margin-top: 26px; }
+}

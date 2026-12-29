@@ -49,9 +49,17 @@ export const SCENES: Record<string, ShowcaseScene> = {
     background: "#eaf1fa", glow: "#bdd5f2", ink: "#273951", muted: "#52657e",
     accent: "#365f99", surface: "#f8fcffbb", border: "#365f9926", buttonInk: "#ffffff", activity: "portrait",
   },
-  hoopstrivia2: {
-    background: "#fff3da", glow: "#ffce96", ink: "#101820", muted: "#626052",
-    accent: "#1152b8", surface: "#fffaf0bb", border: "#1152b826", buttonInk: "#ffffff", activity: "basketball",
+  ballaroundtheworld: {
+    background: "#dfeefc", glow: "#a4d0f7", ink: "#0f2f63", muted: "#3f5a83",
+    accent: "#114fa0", surface: "#f7fbffbb", border: "#114fa026", buttonInk: "#ffffff", activity: "basketball",
+  },
+  kartfuffle: {
+    background: "#e4f4ef", glow: "#a8ddd4", ink: "#143331", muted: "#48655f",
+    accent: "#0f6e6a", surface: "#f8fffcbb", border: "#0f6e6a26", buttonInk: "#ffffff",
+  },
+  glowcount: {
+    background: "#0a1714", glow: "#28463c", ink: "#f6f1df", muted: "#cdc7b0",
+    accent: "#d8ff6e", surface: "#ffffff0a", border: "#d8ff6e26", buttonInk: "#1c2810",
   },
 };
 
@@ -78,4 +86,6 @@ export const ORBITS = [
   { x: 0.76, y: 0.83, size: 95, angle: 15 },
   { x: 0.61, y: 0.90, size: 61, angle: -8 },
   { x: 0.39, y: 0.91, size: 67, angle: 9 },
+  { x: 0.17, y: 0.44, size: 64, angle: 11 },
+  { x: 0.83, y: 0.43, size: 68, angle: -9 },
 ];
