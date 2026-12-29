@@ -458,12 +458,12 @@ export const APPS: AppEntry[] = [
     name: "BrighterStart",
     shortName: "BrighterStart",
     category: "Productivity",
-    status: "live", // the original 1.0 listing; the all-new 2.0 shown here replaces it when it ships
+    status: "live",
     tagline: "The alarm that walks you into your day",
     description:
       "A wake-up app that doesn't stop at the alarm — dismissing it walks you straight into a guided morning routine.",
     longDescription:
-      "BrighterStart is a wake-up app that doesn't stop at the alarm. Its alarm rings with Clock-level reliability — through silent mode and Focus — and clearing it takes a small mission: solve the math, take the steps, or prove you're up with a live photo checked entirely on your device. The moment you're up, BrighterStart walks you into a guided, one-step-at-a-time morning routine, mirrored to your Lock Screen and Dynamic Island. Built for anyone who wins the alarm and still loses the morning.",
+      "BrighterStart is a wake-up app that doesn't stop at the alarm. Its alarm rings with Clock-level reliability — through silent mode and Focus — and turning it off starts your morning. After a quick wake-up task, BrighterStart walks you through a guided routine, one step at a time, mirrored to your Lock Screen and Dynamic Island. Built for anyone who wins the alarm and still loses the morning.",
     icon: "/assets/apps/brighterstart/icon.png",
     rating: 5.0,
     ratingsCount: 1,
@@ -473,22 +473,34 @@ export const APPS: AppEntry[] = [
     developer: APP_STORE_SELLER,
     features: [
       "A reliable alarm that breaks through silent mode and Focus",
-      "Dismissal missions: math, steps, or a live 'prove you're up' photo",
-      "Dismiss → a guided, timed morning routine, one step at a time",
+      "Turn off the alarm and a guided, timed routine starts, one step at a time",
       "Routine timeline on the Lock Screen and Dynamic Island",
-      "A wake-up check that re-rings until you're actually up",
+      "A wake-up check that rings again, for up to 45 minutes, if you fall back asleep",
       "Wake-rhythm trends and a gentle wake-earlier goal",
       "Guilt-free streaks — skip days don't break them",
     ],
     appStoreUrl: "https://apps.apple.com/us/app/brighterstart/id6745766308",
+    // 2.0 went to App Review on 2026-12-23 and releases by itself once approved.
+    // Remove this block that day, and update size, rating and ratingsCount.
     upcoming: {
       version: "2.0",
-      notes: "The all-new BrighterStart: a reliable alarm, wake-up missions, and a guided morning routine that starts the moment you're up.",
+      notes: "The all-new BrighterStart: a reliable alarm, a quick wake-up task, and a guided morning routine that starts the moment you're up.",
       today: "Version 1.0 on the App Store is the original BrighterStart routines app.",
     },
     privacyInfo: "No data collected",
     platforms: ["iPhone", "iPad"],
-    // Privacy specifics (HealthKit, Screen Time blocker, camera/motion, iCloud)
+    inAppPurchases: [
+      { name: "BrighterStart Yearly", price: "$39.99" },
+      { name: "BrighterStart Monthly", price: "$9.99" },
+      { name: "BrighterStart Lifetime", price: "$49.99" },
+    ],
+    subscription: {
+      name: "BrighterStart Yearly",
+      period: "per year",
+      price: "$39.99",
+      note: "Starts with a 14-day free trial. A monthly plan ($9.99/month) and a one-time Lifetime purchase ($49.99) are also available.",
+    },
+    // Privacy specifics (HealthKit, Screen Time blocker, camera/motion)
     // live in the bespoke policy at /brighterstart/privacy.
     disclaimers: [
       "BrighterStart is a wellness and productivity tool, not a medical device or mental-health treatment. It does not diagnose, treat, or cure ADHD, insomnia, or any other condition, and it is not a substitute for advice from a qualified healthcare professional.",
@@ -497,21 +509,21 @@ export const APPS: AppEntry[] = [
     ],
     legal: { privacy: "/brighterstart/privacy", terms: "/brighterstart/terms" },
     landingPath: "/brighterstart",
-    accent: "#FF8A3D",
-    tint: "rgba(255,138,61,.12)",
-    iconBg: "#FFE9DA",
+    accent: "#AC471C",
+    tint: "rgba(238,115,59,.1)",
+    iconBg: "#E1F3FF",
     fallbackGlyph: "☀",
     lead: "The alarm that walks you into your day.",
     screenHeadline: "Wake up — then keep going.",
     showcaseFeatures: [
       { glyph: "◔", title: "An alarm that means it", desc: "Rings through silent mode and Focus." },
-      { glyph: "✓", title: "Prove you're up", desc: "Math, steps, or a live photo — no snooze spiral." },
+      { glyph: "✓", title: "One thing at a time", desc: "A single step fills the screen, with its own timer." },
       { glyph: "▷", title: "Straight into a routine", desc: "Dismissing the alarm starts your morning." },
     ],
     screen: {
       kind: "image",
-      src: "/assets/apps/brighterstart/screen-1.png",
-      alt: "BrighterStart's home screen with a 6:28 weekday alarm, wake-rhythm chart, and morning routine",
+      src: "/assets/apps/brighterstart/home-2-0.png",
+      alt: "BrighterStart Home showing the next wake time, 6:30, above a paper sun",
     },
   },
   {

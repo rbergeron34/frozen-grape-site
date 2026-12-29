@@ -26,8 +26,8 @@ export const SCENES: Record<string, ShowcaseScene> = {
     accent: "#8b641e", surface: "#fffdf7bb", border: "#8b641e26", buttonInk: "#ffffff", detail: "verse", activity: "journal",
   },
   brighterstart: {
-    background: "#fff0e6", glow: "#ffc091", ink: "#482c26", muted: "#79574c",
-    accent: "#ac471c", surface: "#fffaf5bb", border: "#ac471c26", buttonInk: "#ffffff", activity: "waking",
+    background: "#e2f4ff", glow: "#87cdf9", ink: "#102f49", muted: "#385870",
+    accent: "#ac471c", surface: "#fafcffbb", border: "#102f4926", buttonInk: "#ffffff", activity: "waking",
   },
   "daily-proverb": {
     background: "#eaf0e6", glow: "#c7d9b8", ink: "#293e2c", muted: "#53664f",
