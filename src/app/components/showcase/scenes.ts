@@ -77,15 +77,16 @@ export function sceneStyle(scene: ShowcaseScene): CSSProperties {
 }
 
 // Relative to the stage; destinations are measured from the real phone grid.
+// The bottom pair stays outside x 0.30–0.70, clear of the button and scroll hint.
 export const ORBITS = [
   { x: 0.13, y: 0.27, size: 91, angle: -14 },
   { x: 0.86, y: 0.25, size: 102, angle: 13 },
   { x: 0.075, y: 0.60, size: 73, angle: -10 },
   { x: 0.925, y: 0.59, size: 83, angle: 12 },
-  { x: 0.25, y: 0.84, size: 87, angle: -12 },
-  { x: 0.76, y: 0.83, size: 95, angle: 15 },
-  { x: 0.61, y: 0.90, size: 61, angle: -8 },
-  { x: 0.39, y: 0.91, size: 67, angle: 9 },
+  { x: 0.15, y: 0.80, size: 87, angle: -12 },
+  { x: 0.85, y: 0.79, size: 95, angle: 15 },
+  { x: 0.70, y: 0.90, size: 61, angle: -8 },
+  { x: 0.30, y: 0.90, size: 67, angle: 9 },
   { x: 0.17, y: 0.44, size: 64, angle: 11 },
   { x: 0.83, y: 0.43, size: 68, angle: -9 },
 ];
