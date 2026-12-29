@@ -667,13 +667,13 @@ export const APPS: AppEntry[] = [
       "Cropped, straightened and resized only, never edited",
       "A digital file for renewing online",
       "A 4×6 sheet with two exact 2×2 inch photos and a ruler to check the print",
-      "Free to check a photo. Pay once to save or print, with no subscription",
+      "Free to check a photo. $7.99 once to save or print, with no subscription",
       "Photos are never uploaded",
     ],
     privacyInfo: "No data collected",
     platforms: ["iPhone"],
-    // The one-time purchase is left out until its price is final, so no price shows on the site.
-    // At launch add inAppPurchases with the name and price from App Store Connect.
+    // $7.99 is Ryan's pick of 2026-12-29. Set the same price in App Store Connect before launch.
+    inAppPurchases: [{ name: "PassPhoto Unlock (one-time)", price: "$7.99" }],
     privacyNotes: [
       {
         heading: "Your photos",
