@@ -24,6 +24,7 @@ export function useShowcaseState(root: RefObject<HTMLDivElement | null>): Showca
     const world = element.querySelector<HTMLElement>("[data-stage-world]")!;
     const phone = element.querySelector<HTMLElement>("[data-phone-rig]")!;
     const chapters = Array.from(element.querySelectorAll<HTMLElement>("[data-chapter]"));
+    const headings = Array.from(element.querySelectorAll<HTMLElement>("[data-chapter-heading]"));
     const orbits = Array.from(element.querySelectorAll<HTMLElement>("[data-orbit]"));
     const tiles = Array.from(element.querySelectorAll<HTMLElement>("[data-grid-icon]"));
     let frame = 0;
@@ -55,18 +56,25 @@ export function useShowcaseState(root: RefObject<HTMLDivElement | null>): Showca
         height = world.clientHeight;
         phoneWidth = phone.offsetWidth;
         phoneHeight = phone.offsetHeight;
-        const phoneRect = phone.getBoundingClientRect();
-        const measuredScale = phoneRect.width / phoneWidth;
-        // Normalize the measured grid once per resize. The rig only translates
-        // and scales, so icon flights need no per-frame child layout reads.
+        // Measure the grid once per resize, so icon flights need no per-frame
+        // child layout reads. Offsets ignore transforms: the phone may be
+        // turned sideways when this runs.
         destinations = tiles.map((tile) => {
-          const rect = tile.getBoundingClientRect();
-          return {
-            x: (rect.left + rect.width / 2 - phoneRect.left) / measuredScale - phoneWidth / 2,
-            y: (rect.top + rect.height / 2 - phoneRect.top) / measuredScale - phoneHeight / 2,
-            size: tile.offsetWidth,
-          };
+          let x = tile.offsetWidth / 2 - phoneWidth / 2;
+          let y = tile.offsetHeight / 2 - phoneHeight / 2;
+          for (let node: HTMLElement | null = tile; node && node !== phone; node = node.offsetParent as HTMLElement | null) {
+            x += node.offsetLeft + (node === tile ? 0 : node.clientLeft);
+            y += node.offsetTop + (node === tile ? 0 : node.clientTop);
+          }
+          return { x, y, size: tile.offsetWidth };
         });
+        // A sideways phone has to fit between the window edge and the copy.
+        const center = world.getBoundingClientRect().left + width * 0.28;
+        const room = headings[0].getBoundingClientRect().left - 36;
+        const turnedScale = Math.min(1, (room - 20) / phoneHeight);
+        const half = (phoneHeight * turnedScale) / 2;
+        element.style.setProperty("--turned-scale", String(turnedScale));
+        element.style.setProperty("--turned-x", `${Math.min(Math.max(center, 20 + half), room - half) - center}px`);
         needsMeasure = false;
       }
       const localScroll = -element.getBoundingClientRect().top;

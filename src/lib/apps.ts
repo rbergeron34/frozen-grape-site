@@ -12,7 +12,8 @@ import type { Metadata } from "next";
 import { APP_STORE_SELLER } from "./studio";
 
 export type ScreenKind =
-  | { kind: "image"; src: string; alt: string }
+  /** landscape: the app only runs sideways, so the phone turns to match. */
+  | { kind: "image"; src: string; alt: string; landscape?: boolean }
   | { kind: "mock"; component: MockComponent };
 
 // Every featured app uses a capture from its current build. This mock remains
@@ -171,10 +172,9 @@ export const APPS: AppEntry[] = [
     ],
     screen: {
       kind: "image",
-      // An upright cut from a landscape capture of a real Island race, December 29, 2026.
-      // The whole landscape picture is screen-1.webp.
-      src: "/assets/apps/kartfuffle/screen-phone.webp",
-      alt: "Karts racing round a dirt bend on Kartfuffle's Island, with palm trees and cliffs ahead",
+      src: "/assets/apps/kartfuffle/screen-1.webp",
+      alt: "Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them",
+      landscape: true, // the game is locked to landscape
     },
   },
   {

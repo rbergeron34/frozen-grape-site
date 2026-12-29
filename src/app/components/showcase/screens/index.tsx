@@ -30,6 +30,10 @@ const MOCKS: Record<MockComponent, () => React.JSX.Element> = {
   HoopsMock,
 };
 
+export function isLandscape(app: AppEntry | undefined): boolean {
+  return app?.screen.kind === "image" && app.screen.landscape === true;
+}
+
 export function AppScreen({ app, eager = false }: { app: AppEntry; eager?: boolean }) {
   if (app.screen.kind === "image") {
     return (
@@ -38,7 +42,7 @@ export function AppScreen({ app, eager = false }: { app: AppEntry; eager?: boole
         alt={app.screen.alt}
         fill
         loading={eager ? "eager" : "lazy"}
-        sizes="(max-width: 900px) 248px, 352px"
+        sizes={isLandscape(app) ? "(max-width: 900px) 440px, 724px" : "(max-width: 900px) 248px, 352px"}
         className="object-cover"
       />
     );

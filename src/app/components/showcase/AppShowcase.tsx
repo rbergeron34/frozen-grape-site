@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FEATURED_APPS, upcomingLabel } from "@/lib/apps";
 import { PhoneStage } from "./PhoneStage";
-import { AppScreen } from "./screens";
+import { AppScreen, isLandscape } from "./screens";
 import { AppCta } from "./AppCta";
 import { AppStoreBadge } from "../AppStoreBadge";
 import { SceneDetails } from "./SceneDetails";
@@ -74,7 +74,7 @@ export function AppShowcase() {
         return (
           <section key={app.slug} id={`app-${app.slug}`} className={styles.chapter} data-chapter aria-labelledby={`title-${app.slug}`} style={sceneStyle(scene)}>
             <div className={styles.chapterInner}>
-              <div className={styles.chapterHeading}>
+              <div className={styles.chapterHeading} data-chapter-heading>
                 <div className={styles.chapterEyebrow}><span>{String(index + 1).padStart(2, "0")} / {String(FEATURED_APPS.length).padStart(2, "0")}</span><i />{app.category}</div>
                 <div className={styles.appIdentity}>
                   <Image src={app.icon} alt="" width={56} height={56} sizes="(max-width: 900px) 48px, 56px" />
@@ -87,7 +87,7 @@ export function AppShowcase() {
                 <h2 id={`title-${app.slug}`}>{app.screenHeadline}</h2>
                 <p className={styles.lead}>{app.lead}</p>
               </div>
-              <div className={styles.inlineVisual}>
+              <div className={styles.inlineVisual} data-landscape={isLandscape(app)}>
                 <div className={styles.inlinePhone}><div className={styles.inlineScreen}><AppScreen app={app} /></div><SceneDetails kind={scene.detail} watch={app.watchScreen} /></div>
                 <PipActivity activity={scene.activity} inline />
               </div>

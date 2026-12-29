@@ -53,9 +53,9 @@
 .assemblyCaption strong { display: block; font-size: clamp(20px, 2.3vw, 32px); line-height: 1.25; font-weight: 500; letter-spacing: -.04em; margin-top: 14px; max-width: 13ch; }
 
 .phoneRig { position: absolute; width: auto; height: min(680px, calc(100svh - 166px)); aspect-ratio: 352 / 724; left: 28%; top: calc(50% + 36px); transform: translate(-50%, -50%) translate(var(--phone-x), var(--phone-y)) scale(var(--phone-scale)); opacity: var(--phone-opacity); will-change: transform, opacity; }
-.phoneShadow { position: absolute; width: 110%; height: 20px; left: -5%; bottom: -35px; background: #10151f38; filter: blur(18px); border-radius: 50%; }
-.phoneBody { position: absolute; inset: 0; border-radius: 15% / 7.3%; padding: 3%; background: linear-gradient(135deg, #747574, #252727 28%, #3f4140 62%, #757774); box-shadow: 0 35px 65px -25px #1b162d66, 0 3px 6px #00000033, inset 0 0 0 1px #ffffff66; }
-.phoneScreen { position: relative; width: 100%; height: 100%; border-radius: 13% / 6.3%; overflow: hidden; background: #eeeaf4; border: 2px solid #111615; }
+.phoneShadow { position: absolute; width: 110%; height: 20px; left: 50%; bottom: -35px; transform: translateX(-50%); transition: width .6s, left .6s, bottom .6s; background: #10151f38; filter: blur(18px); border-radius: 50%; }
+.phoneBody { position: absolute; inset: 0; border-radius: 15% / 7.3%; padding: 3%; background: linear-gradient(135deg, #747574, #252727 28%, #3f4140 62%, #757774); box-shadow: 0 35px 65px -25px #1b162d66, 0 3px 6px #00000033, inset 0 0 0 1px #ffffff66; transition: transform .6s cubic-bezier(.3, .8, .3, 1), box-shadow .6s; }
+.phoneScreen { position: relative; container-type: size; width: 100%; height: 100%; border-radius: 13% / 6.3%; overflow: hidden; background: #eeeaf4; border: 2px solid #111615; }
 .volumeButton, .powerButton { position: absolute; width: 3px; border-radius: 2px; background: #393b3a; top: 26%; }
 .volumeButton { left: -2px; height: 12%; }
 .powerButton { right: -2px; height: 9%; top: 32%; }
@@ -81,6 +81,13 @@
 .openingIcon > span { color: var(--scene-ink); font-size: clamp(18px, 2.4svh, 26px); font-weight: 700; letter-spacing: -.025em; }
 .screenLayer { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
 .screenLayer[data-active="true"] { opacity: var(--open); visibility: visible; transform: scale(calc(.96 + var(--open) * .04)); }
+
+/* Apps that only run sideways: the phone turns, and their screen turns back so
+   it reads the right way up. --turned-* are measured in useShowcaseState. */
+.phoneRig[data-landscape="true"] .phoneBody { transform: translateX(var(--turned-x)) rotate(-90deg) scale(var(--turned-scale)); box-shadow: -35px 0 65px -25px #1b162d66, -3px 0 6px #00000033, inset 0 0 0 1px #ffffff66; }
+.phoneRig[data-landscape="true"] .phoneShadow { width: calc(212% * var(--turned-scale)); left: calc(50% + var(--turned-x)); bottom: calc(50% - 24.3% * var(--turned-scale) - 35px); }
+.openingIcon[data-landscape="true"], .screenLayer[data-landscape="true"] { inset: auto; left: 50%; top: 50%; width: 100cqh; height: 100cqw; translate: -50% -50%; rotate: 90deg; }
+.openingIcon[data-landscape="true"] img { width: auto; height: 48%; }
 
 .appsAnchor { position: relative; scroll-margin-top: 0; }
 .chapter { position: relative; z-index: 3; min-height: 110svh; display: flex; align-items: center; pointer-events: none; scroll-margin-top: 0; color: var(--scene-ink); }
@@ -228,6 +235,9 @@
   .inlinePhone { width: min(248px, 70vw); aspect-ratio: 352 / 724; position: relative; border-radius: 15% / 7.3%; padding: 8px; background: linear-gradient(135deg, #777974, #252727 30%, #4b4e48 70%, #71746d); box-shadow: 0 22px 35px -12px #14171b4d, inset 0 0 0 1px #ffffff99; }
   .inlineScreen { position: absolute; inset: 8px; border-radius: 13% / 6.3%; overflow: hidden; background: var(--scene-bg); border: 2px solid #151916; }
   .inlinePhone .detail { right: -29px; bottom: 10%; transform-origin: right bottom; opacity: 1; transform: scale(.70); }
+  .inlineVisual[data-landscape="true"] { padding: 0; }
+  .inlineVisual[data-landscape="true"] .inlinePhone { width: min(440px, 100%); aspect-ratio: 724 / 352; border-radius: 7.3% / 15%; }
+  .inlineVisual[data-landscape="true"] .inlineScreen { border-radius: 6.3% / 13%; }
   .chapterInfo { max-width: 420px; text-align: left; }
   .feature { padding: 17px 0; }
   .feature h3 { font-size: 14px; }
