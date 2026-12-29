@@ -140,7 +140,7 @@ const QA: { q: string; a: ReactNode }[] = [
     a: (
         <>
           <p>
-            The Full Game works with Apple&rsquo;s Family Sharing, so one purchase can cover your family
+            Both purchases work with Apple&rsquo;s Family Sharing, so one purchase can cover your family
             group. Purchase sharing has to be turned on in your Apple family settings.
           </p>
         </>

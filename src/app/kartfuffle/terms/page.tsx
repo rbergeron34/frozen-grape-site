@@ -61,7 +61,7 @@ export default function KartfuffleTermsPage() {
             Apple takes the payment through your Apple Account.
           </li>
           <li>
-            Purchases belong to your Apple Account. The Full Game can also be shared through
+            Purchases belong to your Apple Account. Both can also be shared through
             Apple&rsquo;s Family Sharing. On a new iPhone, tap the gear on the home screen, then FULL
             GAME, then RESTORE.
           </li>
