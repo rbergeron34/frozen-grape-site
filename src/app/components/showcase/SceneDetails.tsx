@@ -1,4 +1,3 @@
-import { PlayingCard } from "../../count21/PlayingCard";
 import type { AppEntry } from "@/lib/apps";
 import { WatchFrame } from "../WatchFrame";
 import type { ShowcaseScene } from "./scenes";
@@ -32,13 +31,6 @@ export function SceneDetails({ kind, watch, away = false }: { kind: ShowcaseScen
       {kind === "watch" && watch && (
         <div className={styles.watchDetail}>
           <WatchFrame src={watch.src} alt="" sizes="170px" />
-        </div>
-      )}
-      {kind === "cards" && (
-        <div className={styles.cardFan}>
-          <PlayingCard rank="K" suit="♠" size={100} className={styles.playingCard} />
-          <PlayingCard rank="5" suit="♥" size={100} className={styles.playingCard} />
-          <PlayingCard rank="9" suit="♦" size={100} className={styles.playingCard} />
         </div>
       )}
     </div>

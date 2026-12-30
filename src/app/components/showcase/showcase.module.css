@@ -162,7 +162,6 @@
 
 .detail { position: absolute; right: -72px; bottom: 12%; z-index: 8; width: 224px; opacity: var(--detail); transform: translate(calc((1 - var(--detail)) * -45px), calc((1 - var(--detail)) * 20px)) rotate(calc((1 - var(--detail)) * -8deg)) scale(var(--detail-scale, 1)); transform-origin: left bottom; pointer-events: none; }
 .detail[data-away="true"] { opacity: 0 !important; transition: opacity .3s; }
-@media (min-width: 1101px) and (max-width: 1439px) { .detail:has(.cardFan) { right: -46px; } }
 @media (min-width: 1440px) { .detail:has(.verseCard) { right: -96px; } }
 .detailEyebrow { font-size: 8px; text-transform: uppercase; letter-spacing: .13em; font-weight: 600; }
 .verseCard { position: relative; background: #fffcf5f5; border: 1px solid #d8c69d77; padding: 23px 25px; border-radius: 6px 18px 18px 18px; box-shadow: 0 22px 45px -10px #58412238, 0 2px 3px #58412208; color: #514331; transform: rotate(-5deg); }
@@ -181,11 +180,6 @@
 .heartLine { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--detail)); }
 .heartCaption { display: flex; flex-direction: column; font-size: 9px; color: #91a581; gap: 2px; margin-top: 8px; }
 .heartCaption > span:first-child { color: #d3dfc5; font-weight: 600; }
-.cardFan { position: relative; height: 190px; width: 235px; }
-.playingCard { position: absolute !important; left: 65px; top: 0; transform-origin: 50% 125%; }
-.playingCard:nth-child(1) { transform: translateX(calc(-42px * var(--detail))) rotate(calc(-22deg * var(--detail))); }
-.playingCard:nth-child(2) { transform: translateY(calc(-12px * var(--detail))) rotate(calc(-2deg * var(--detail))); }
-.playingCard:nth-child(3) { transform: translateX(calc(42px * var(--detail))) rotate(calc(20deg * var(--detail))); }
 .outro { position: relative; z-index: 3; height: clamp(90px, 16svh, 160px); pointer-events: none; }
 .outro::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent, #f7f8fa); }
 

@@ -182,9 +182,9 @@ const CATALOG: AppEntry[] = [
     lead: "Race the people next to you.",
     screenHeadline: "Everyone has a secret.",
     showcaseFeatures: [
-      { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet." },
-      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end.", still: "secret-mission.webp" },
-      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas.", still: "story-map.webp" },
+      { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet.", clip: "race" },
+      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end.", clip: "mission" },
+      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas.", clip: "story" },
     ],
     screen: {
       kind: "image",
@@ -250,9 +250,9 @@ const CATALOG: AppEntry[] = [
     lead: "A daily geography puzzle about where people live.",
     screenHeadline: "Watch the lights come on.",
     showcaseFeatures: [
-      { glyph: "◐", title: "Three puzzles every night", desc: "World, Your country and Wildcard.", still: "screen-3.png" },
-      { glyph: "✦", title: "One streak", desc: "Kept by any puzzle finished on its night.", still: "screen-2.png" },
-      { glyph: "◎", title: "Real data", desc: "A model of where people live, honestly labeled.", still: "screen-1.png" },
+      { glyph: "◐", title: "Three puzzles every night", desc: "World, Your country and Wildcard.", clip: "paint" },
+      { glyph: "✦", title: "One streak", desc: "Kept by any puzzle finished on its night.", clip: "streak" },
+      { glyph: "◎", title: "Real data", desc: "A model of where people live, honestly labeled.", clip: "lights" },
     ],
     screen: {
       kind: "image",
@@ -394,8 +394,8 @@ const CATALOG: AppEntry[] = [
     screenHeadline: "Stay in your zone.",
     showcaseFeatures: [
       { glyph: "∿", title: "Your zone, live", desc: "Your heart rate against your training band.", clip: "zone" },
-      { glyph: "◉", title: "Seven coaches", desc: "Elise is free. Premium adds six more." },
-      { glyph: "▤", title: "A plan for your goal", desc: "From learning to run to the marathon.", still: "screen-2.png" },
+      { glyph: "◉", title: "Seven coaches", desc: "Elise is free. Premium adds six more.", clip: "coaches" },
+      { glyph: "▤", title: "A plan for your goal", desc: "From learning to run to the marathon.", clip: "plan" },
     ],
     // Runners watch the wrist, not the phone: the run itself is shown on the
     // watch, and the phone shows the day's plan.
@@ -459,9 +459,9 @@ const CATALOG: AppEntry[] = [
     lead: "Learn to count cards, one idea at a time.",
     screenHeadline: "Learn the method.",
     showcaseFeatures: [
-      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations.", still: "screen-2.png" },
-      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it.", still: "screen-3.png" },
-      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly.", still: "screen-4.png" },
+      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations.", clip: "lesson" },
+      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it.", clip: "drill" },
+      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly.", clip: "table" },
     ],
     screen: {
       kind: "image",
@@ -648,9 +648,9 @@ const CATALOG: AppEntry[] = [
     lead: "Six daily basketball puzzles, one slate.",
     screenHeadline: "One slate a day.",
     showcaseFeatures: [
-      { glyph: "◎", title: "Six daily games", desc: "Now with Box Out, a crossword of player names." },
-      { glyph: "≡", title: "Hand-curated", desc: "Every slate checked against the record books.", still: "box-out-1-1.png" },
-      { glyph: "↗", title: "Challenge friends", desc: "Send a score link and compare the week.", still: "final-1-1.png" },
+      { glyph: "◎", title: "Six daily games", desc: "Now with Box Out, a crossword of player names.", clip: "crossword" },
+      { glyph: "≡", title: "Hand-curated", desc: "Every slate checked against the record books.", clip: "connections" },
+      { glyph: "↗", title: "Challenge friends", desc: "Send a score link and compare the week.", clip: "friends" },
     ],
     screen: {
       kind: "image",
@@ -787,9 +787,9 @@ const CATALOG: AppEntry[] = [
     lead: "One proverb a day, beautifully set.",
     screenHeadline: "A small daily pause.",
     showcaseFeatures: [
-      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one idea at a time.", still: "screen-2.png" },
-      { glyph: "✎", title: "Journal & favorites", desc: "Keep what resonates, privately." },
-      { glyph: "—", title: "No feeds", desc: "Just a moment to think." },
+      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one idea at a time.", clip: "verse" },
+      { glyph: "✎", title: "Journal & favorites", desc: "Keep what resonates, privately.", clip: "favorite" },
+      { glyph: "—", title: "No feeds", desc: "Just a moment to think.", clip: "reflect" },
     ],
     screen: {
       kind: "image",

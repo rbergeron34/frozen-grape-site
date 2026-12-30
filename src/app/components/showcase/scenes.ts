@@ -10,7 +10,7 @@ export interface ShowcaseScene {
   surface: string;
   border: string;
   buttonInk: string;
-  detail?: "verse" | "heart" | "cards" | "watch";
+  detail?: "verse" | "heart" | "watch";
   activity?: PipActivityKind;
 }
 
@@ -39,7 +39,7 @@ export const SCENES: Record<string, ShowcaseScene> = {
   },
   count21: {
     background: "#f4efdf", glow: "#ebcd85", ink: "#3d3220", muted: "#6e6046",
-    accent: "#885b0d", surface: "#fffdf6bb", border: "#885b0d26", buttonInk: "#ffffff", detail: "cards", activity: "cards",
+    accent: "#885b0d", surface: "#fffdf6bb", border: "#885b0d26", buttonInk: "#ffffff", activity: "cards",
   },
   "hoops-connect": {
     background: "#faf0e8", glow: "#ecc3a4", ink: "#422d23", muted: "#795c4c",
