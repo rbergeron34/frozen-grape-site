@@ -4,34 +4,75 @@ import { useEffect, useState, type RefObject } from "react";
 import { ORBITS } from "./scenes";
 
 export interface ShowcaseState {
+  /** The app in the big phone, or -1. Always -1 where each app has its own phone. */
   activeIndex: number;
+  /** The app whose own phone was reached last (small windows), or -1. */
+  inlineIndex: number;
+  /** Which feature is up, for every app. Ones scrolled past keep their last. */
+  beats: number[];
+  /** The active app has opened far enough to watch. */
+  open: boolean;
+  /** Features step with the scroll. False before hydration and for reduced motion. */
+  reel: boolean;
   showNavigation: boolean;
   heroVisible: boolean;
+}
+
+const INITIAL: ShowcaseState = {
+  activeIndex: -1, inlineIndex: -1, beats: [], open: false, reel: false, showNavigation: false, heroVisible: true,
+};
+
+// These three match the media queries in showcase.module.css.
+const STAGE = "(min-width: 901px) and (prefers-reduced-motion: no-preference)";
+const STILL = "(prefers-reduced-motion: reduce), (max-width: 900px) and (max-height: 520px)";
+const REDUCED = "(prefers-reduced-motion: reduce)";
+
+/** The element whose scroll steps an app's features, and the height that stays pinned. */
+function trackOf(chapter: HTMLElement) {
+  const inline = !window.matchMedia(STAGE).matches;
+  const track = inline ? chapter.querySelector<HTMLElement>("[data-beats]")! : chapter;
+  return { track, pinned: chapter.querySelector<HTMLElement>(inline ? "[data-beats-pin]" : "[data-chapter-inner]")!.offsetHeight };
+}
+
+/** Scrolls to the middle of one feature's stretch. */
+export function scrollToBeat(chapter: HTMLElement, beat: number, count: number) {
+  const { track, pinned } = trackOf(chapter);
+  const top = track.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top: top + ((beat + 0.4) / count) * (track.offsetHeight - pinned), behavior: "smooth" });
 }
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const smooth = (value: number) => { const t = clamp(value); return t * t * (3 - 2 * t); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/**
+ * What an app's phone loads. The one before the current app stays whole while it
+ * leaves the screen; the one after gets its first feature ready.
+ */
+export function loadFor(index: number, current: number): "all" | "first" | "none" {
+  if (current >= 0 && (index === current || index === current - 1)) return "all";
+  return index === current + 1 ? "first" : "none";
+}
+
 export function useShowcaseState(root: RefObject<HTMLDivElement | null>): ShowcaseState {
-  const [state, setState] = useState<ShowcaseState>({ activeIndex: -1, showNavigation: false, heroVisible: true });
+  const [state, setState] = useState<ShowcaseState>(INITIAL);
 
   useEffect(() => {
     const element = root.current;
     if (!element) return;
-    const desktop = window.matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia(STAGE);
+    const reduced = window.matchMedia(REDUCED);
+    const still = window.matchMedia(STILL);
     const world = element.querySelector<HTMLElement>("[data-stage-world]")!;
     const phone = element.querySelector<HTMLElement>("[data-phone-rig]")!;
     const chapters = Array.from(element.querySelectorAll<HTMLElement>("[data-chapter]"));
+    const bars = chapters.map((chapter) => Array.from(chapter.querySelectorAll<HTMLElement>("[data-beat]")));
     const headings = Array.from(element.querySelectorAll<HTMLElement>("[data-chapter-heading]"));
     const orbits = Array.from(element.querySelectorAll<HTMLElement>("[data-orbit]"));
     const tiles = Array.from(element.querySelectorAll<HTMLElement>("[data-grid-icon]"));
     let frame = 0;
     let needsMeasure = true;
-    let previousIndex = -2;
-    let previousNavigation = false;
-    let previousHeroVisible = true;
+    let previous = INITIAL;
     let disposed = false;
     let width = 0;
     let height = 0;
@@ -39,18 +80,40 @@ export function useShowcaseState(root: RefObject<HTMLDivElement | null>): Showca
     let phoneHeight = 0;
     let destinations: { x: number; y: number; size: number }[] = [];
 
-    const commit = (activeIndex: number, showNavigation: boolean, heroVisible: boolean) => {
-      if (previousIndex !== activeIndex || previousNavigation !== showNavigation || previousHeroVisible !== heroVisible) {
-        previousIndex = activeIndex;
-        previousNavigation = showNavigation;
-        previousHeroVisible = heroVisible;
-        setState({ activeIndex, showNavigation, heroVisible });
-      }
+    const commit = (next: ShowcaseState) => {
+      const changed = (Object.keys(next) as (keyof ShowcaseState)[]).some((key) =>
+        key === "beats" ? next.beats.join() !== previous.beats.join() : next[key] !== previous[key]);
+      if (!changed) return;
+      previous = next;
+      setState(next);
+    };
+
+    // How far through its features each app is, from how far its pinned part
+    // has traveled. Also fills the line beside the feature that's up.
+    const stepBeats = (tracks: DOMRect[], pinned: number) => tracks.map((track, index) => {
+      const count = bars[index].length;
+      const position = clamp(-track.top / Math.max(1, track.height - pinned)) * count;
+      const beat = Math.min(count - 1, Math.floor(position));
+      bars[index].forEach((bar, i) => bar.style.setProperty("--beat-progress", String(clamp(position - i))));
+      return beat;
+    });
+
+    const updateInline = () => {
+      if (still.matches) { commit(INITIAL); return; }
+      const tracks = chapters.map((chapter) => chapter.querySelector("[data-beats]")!.getBoundingClientRect());
+      const pinned = chapters[0].querySelector<HTMLElement>("[data-beats-pin]")!.offsetHeight;
+      const middle = window.innerHeight / 2;
+      commit({
+        ...INITIAL,
+        reel: true,
+        inlineIndex: tracks.filter((track) => track.top < middle).length - 1,
+        beats: stepBeats(tracks, pinned),
+      });
     };
 
     const update = () => {
       frame = 0;
-      if (!desktop.matches) { element.setAttribute("data-pip-ready", "false"); element.setAttribute("data-grid-ready", "false"); commit(-1, false, true); return; }
+      if (!desktop.matches) { element.setAttribute("data-pip-ready", "false"); element.setAttribute("data-grid-ready", "false"); updateInline(); return; }
       if (needsMeasure) {
         width = world.clientWidth;
         height = world.clientHeight;
@@ -90,8 +153,16 @@ export function useShowcaseState(root: RefObject<HTMLDivElement | null>): Showca
       const lastBottom = rects[rects.length - 1].bottom;
       const exit = smooth((height * 0.76 - lastBottom) / (height * 0.56));
       const showNavigation = activeIndex >= 0 && exit < 0.9;
-      commit(exit >= 0.9 ? -1 : activeIndex, showNavigation, intro < 0.62);
       const open = activeIndex < 0 ? 0 : smooth((height * 0.6 - rects[activeIndex].top) / (height * 0.3));
+      commit({
+        activeIndex: exit >= 0.9 ? -1 : activeIndex,
+        inlineIndex: -1,
+        beats: stepBeats(rects, height),
+        open: open > 0.7,
+        reel: true,
+        showNavigation,
+        heroVisible: intro < 0.62,
+      });
       const detail = activeIndex < 0 ? 0 : smooth((height * 0.46 - rects[activeIndex].top) / (height * 0.26));
       const activeRect = rects[activeIndex];
       // Pip leaves before the next app takes over. Both directions and anchor
@@ -156,6 +227,7 @@ export function useShowcaseState(root: RefObject<HTMLDivElement | null>): Showca
     window.addEventListener("resize", measure, { passive: true });
     window.addEventListener("hashchange", schedule);
     desktop.addEventListener("change", configure);
+    still.addEventListener("change", configure);
     reduced.addEventListener("change", configure);
     void document.fonts.ready.then(measure);
     return () => {
@@ -167,6 +239,7 @@ export function useShowcaseState(root: RefObject<HTMLDivElement | null>): Showca
       window.removeEventListener("resize", measure);
       window.removeEventListener("hashchange", schedule);
       desktop.removeEventListener("change", configure);
+      still.removeEventListener("change", configure);
       reduced.removeEventListener("change", configure);
     };
   }, [root]);

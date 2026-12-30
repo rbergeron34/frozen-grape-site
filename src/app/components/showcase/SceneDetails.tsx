@@ -4,10 +4,11 @@ import { WatchFrame } from "../WatchFrame";
 import type { ShowcaseScene } from "./scenes";
 import styles from "./showcase.module.css";
 
-export function SceneDetails({ kind, watch }: { kind: ShowcaseScene["detail"]; watch?: AppEntry["watchScreen"] }) {
+/** A prop beside the phone. It steps `away` so it never covers the later features. */
+export function SceneDetails({ kind, watch, away = false }: { kind: ShowcaseScene["detail"]; watch?: AppEntry["watchScreen"]; away?: boolean }) {
   if (!kind || (kind === "watch" && !watch)) return null;
   return (
-    <div className={styles.detail} aria-hidden="true">
+    <div className={styles.detail} data-away={away} aria-hidden="true">
       {kind === "verse" && (
         <div className={styles.verseCard}>
           <span className={styles.detailEyebrow}>A moment to reflect</span>

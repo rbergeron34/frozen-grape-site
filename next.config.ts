@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { HIDDEN_APPS } from "./src/lib/apps";
 
 const nextConfig: NextConfig = {
   images: {
@@ -13,6 +14,12 @@ const nextConfig: NextConfig = {
   // Daily Wisdom was renamed Daily Proverb; keep old links working.
   async redirects() {
     return [
+      // Apps marked `hidden` in src/lib/apps.ts. Temporary, so their page can come back.
+      ...HIDDEN_APPS.map((app) => ({
+        source: `/apps/${app.slug}`,
+        destination: "/",
+        permanent: false,
+      })),
       {
         source: "/apps/daily-wisdom/:path*",
         destination: "/apps/daily-proverb/:path*",

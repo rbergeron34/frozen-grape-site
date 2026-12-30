@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { FEATURED_APPS } from "@/lib/apps";
-import { AppScreen, isLandscape } from "./screens";
+import { AppReel } from "./AppReel";
+import { isLandscape } from "./screens";
 import { SceneDetails } from "./SceneDetails";
 import { PipActivity } from "./PipActivity";
 import { sceneFor } from "./scenes";
-import type { ShowcaseState } from "./useShowcaseState";
+import { loadFor, type ShowcaseState } from "./useShowcaseState";
 import styles from "./showcase.module.css";
 
 export function PhoneStage({ state }: { state: ShowcaseState }) {
@@ -41,13 +42,19 @@ export function PhoneStage({ state }: { state: ShowcaseState }) {
           )}
           {FEATURED_APPS.map((app, index) => (
             <div className={styles.screenLayer} data-screen-layer data-active={index === state.activeIndex} data-landscape={isLandscape(app)} key={app.slug}>
-              <AppScreen app={app} eager={index === state.activeIndex} />
+              <AppReel
+                app={app}
+                reel={state.reel}
+                beat={state.beats[index] ?? 0}
+                playing={index === state.activeIndex && state.open}
+                load={loadFor(index, state.activeIndex)}
+              />
             </div>
           ))}
           <div className={styles.glassReflection} />
         </div>
       </div>
-      <SceneDetails kind={active ? sceneFor(active.slug).detail : undefined} watch={active?.watchScreen} />
+      <SceneDetails kind={active ? sceneFor(active.slug).detail : undefined} watch={active?.watchScreen} away={(state.beats[state.activeIndex] ?? 0) > 0} />
       {FEATURED_APPS.map((app, index) => (
         <PipActivity
           key={app.slug}

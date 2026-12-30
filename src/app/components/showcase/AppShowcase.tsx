@@ -5,14 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { FEATURED_APPS, upcomingLabel } from "@/lib/apps";
 import { PhoneStage } from "./PhoneStage";
-import { AppScreen, isLandscape } from "./screens";
+import { AppReel } from "./AppReel";
+import { isLandscape } from "./screens";
 import { AppCta } from "./AppCta";
 import { AppStoreBadge } from "../AppStoreBadge";
 import { SceneDetails } from "./SceneDetails";
 import { PipActivity } from "./PipActivity";
 import { Pip } from "../brand/Pip";
 import { ORBITS, sceneFor, sceneStyle, STUDIO_SCENE } from "./scenes";
-import { useShowcaseState } from "./useShowcaseState";
+import { loadFor, scrollToBeat, useShowcaseState } from "./useShowcaseState";
 import styles from "./showcase.module.css";
 
 const NUMBER_WORDS = ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE"];
@@ -71,9 +72,10 @@ export function AppShowcase() {
       <div id="apps" className={styles.appsAnchor} />
       {FEATURED_APPS.map((app, index) => {
         const scene = sceneFor(app.slug);
+        const beat = state.beats[index] ?? 0;
         return (
-          <section key={app.slug} id={`app-${app.slug}`} className={styles.chapter} data-chapter aria-labelledby={`title-${app.slug}`} style={sceneStyle(scene)}>
-            <div className={styles.chapterInner}>
+          <section key={app.slug} id={`app-${app.slug}`} className={styles.chapter} data-chapter aria-labelledby={`title-${app.slug}`} style={{ ...sceneStyle(scene), "--beat-count": app.showcaseFeatures.length } as CSSProperties}>
+            <div className={styles.chapterInner} data-chapter-inner>
               <div className={styles.chapterHeading} data-chapter-heading>
                 <div className={styles.chapterEyebrow}><span>{String(index + 1).padStart(2, "0")} / {String(FEATURED_APPS.length).padStart(2, "0")}</span><i />{app.category}</div>
                 <div className={styles.appIdentity}>
@@ -87,14 +89,37 @@ export function AppShowcase() {
                 <h2 id={`title-${app.slug}`}>{app.screenHeadline}</h2>
                 <p className={styles.lead}>{app.lead}</p>
               </div>
-              <div className={styles.inlineVisual} data-landscape={isLandscape(app)}>
-                <div className={styles.inlinePhone}><div className={styles.inlineScreen}><AppScreen app={app} /></div><SceneDetails kind={scene.detail} watch={app.watchScreen} /></div>
-                <PipActivity activity={scene.activity} inline />
+              <div className={styles.beats} data-beats>
+                <div className={styles.beatsPin} data-beats-pin>
+                  <div className={styles.inlineVisual} data-landscape={isLandscape(app)}>
+                    <div className={styles.inlinePhone}>
+                      <div className={styles.inlineScreen}>
+                        <AppReel
+                          app={app}
+                          reel={state.reel}
+                          beat={beat}
+                          playing={index === state.inlineIndex}
+                          load={loadFor(index, state.inlineIndex)}
+                        />
+                      </div>
+                      <SceneDetails kind={scene.detail} watch={app.watchScreen} away={state.reel && (beat > 0 || scene.detail !== "watch")} />
+                      <PipActivity activity={scene.activity} inline />
+                    </div>
+                  </div>
+                  <div className={styles.features}>{app.showcaseFeatures.map((feature, i) => (
+                    <div className={styles.feature} key={feature.title} data-beat data-current={i === beat}>
+                      <span className={styles.featureGlyph} aria-hidden="true">{feature.glyph}</span>
+                      <div>
+                        <h3>{state.reel ? (
+                          <button type="button" onClick={(event) => scrollToBeat(event.currentTarget.closest("section")!, i, app.showcaseFeatures.length)}>{feature.title}</button>
+                        ) : feature.title}</h3>
+                        <div className={styles.featureDesc}><p>{feature.desc}</p></div>
+                      </div>
+                    </div>
+                  ))}</div>
+                </div>
               </div>
               <div className={styles.chapterInfo}>
-                <div className={styles.features}>{app.showcaseFeatures.map((feature) => (
-                  <div className={styles.feature} key={feature.title}><span className={styles.featureGlyph} aria-hidden="true">{feature.glyph}</span><div><h3>{feature.title}</h3><p>{feature.desc}</p></div></div>
-                ))}</div>
                 <div className={styles.ctaRow}>
                   <AppCta app={app} className={styles.sceneCta} />
                   {app.status === "live" && app.appStoreUrl && <AppStoreBadge href={app.appStoreUrl} />}

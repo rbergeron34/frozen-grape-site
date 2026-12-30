@@ -24,6 +24,16 @@ export interface ShowcaseFeature {
   glyph: string;
   title: string;
   desc: string;
+  /**
+   * What the home page phone shows while this feature is up: a short, silent
+   * recording of the real app, `<clip>.mp4`, with its first frame in
+   * `<clip>.jpg`, both in /assets/apps/<slug>/clips/. Keep clips under 5
+   * seconds, since they play without a pause button (WCAG 2.2.2), and give a
+   * changed clip a new name. Made with scripts/clips.sh.
+   */
+  clip?: string;
+  /** With no clip: the real screenshot to show instead, in /assets/apps/<slug>/. Defaults to the app's main screen. */
+  still?: string;
 }
 
 export interface AppEntry {
@@ -35,6 +45,12 @@ export interface AppEntry {
   status: "live" | "coming-soon";
   /** Shown in the home showcase + phone grid. Default true. */
   featured?: boolean;
+  /**
+   * Kept off the whole site for now: every list, the sitemap and its own page,
+   * which sends visitors home. Its privacy and terms still open by direct link,
+   * since the app and App Store Connect point at them.
+   */
+  hidden?: boolean;
 
   // --- App Store metadata (used by modal + detail page) ---
   tagline: string;
@@ -116,7 +132,7 @@ export interface AppEntry {
 export const NEUTRAL_ACCENT = "#7b4ae2";
 export const NEUTRAL_TINT = "rgba(123,74,226,.10)";
 
-export const APPS: AppEntry[] = [
+const CATALOG: AppEntry[] = [
   // ——— On the home page, most impressive and unique first ———
   // Ryan's choice of order, 2026-12-29. The ranking itself is a judgment call.
   {
@@ -167,8 +183,8 @@ export const APPS: AppEntry[] = [
     screenHeadline: "Everyone has a secret.",
     showcaseFeatures: [
       { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet." },
-      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end." },
-      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas." },
+      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end.", still: "secret-mission.webp" },
+      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas.", still: "story-map.webp" },
     ],
     screen: {
       kind: "image",
@@ -234,9 +250,9 @@ export const APPS: AppEntry[] = [
     lead: "A daily geography puzzle about where people live.",
     screenHeadline: "Watch the lights come on.",
     showcaseFeatures: [
-      { glyph: "◐", title: "Three puzzles every night", desc: "World, Your country and Wildcard." },
-      { glyph: "✦", title: "One streak", desc: "Kept by any puzzle finished on its night." },
-      { glyph: "◎", title: "Real data", desc: "A model of where people live, honestly labeled." },
+      { glyph: "◐", title: "Three puzzles every night", desc: "World, Your country and Wildcard.", still: "screen-3.png" },
+      { glyph: "✦", title: "One streak", desc: "Kept by any puzzle finished on its night.", still: "screen-2.png" },
+      { glyph: "◎", title: "Real data", desc: "A model of where people live, honestly labeled.", still: "screen-1.png" },
     ],
     screen: {
       kind: "image",
@@ -290,9 +306,9 @@ export const APPS: AppEntry[] = [
     lead: "Take your ball around the world.",
     screenHeadline: "Roll, build, move on.",
     showcaseFeatures: [
-      { glyph: "⚄", title: "Roll and hop", desc: "Land on it to grab it." },
-      { glyph: "⌂", title: "Build the court", desc: "Five things, three upgrades each." },
-      { glyph: "✎", title: "Get it signed", desc: "Then it's on to the next place." },
+      { glyph: "⚄", title: "Roll and hop", desc: "Land on it to grab it.", clip: "roll" },
+      { glyph: "⌂", title: "Build the court", desc: "Five things, three upgrades each.", clip: "build" },
+      { glyph: "✎", title: "Get it signed", desc: "Then it's on to the next place.", clip: "signed" },
     ],
     screen: {
       kind: "image",
@@ -377,9 +393,9 @@ export const APPS: AppEntry[] = [
     lead: "Keep your easy runs easy, with a coach in your ear.",
     screenHeadline: "Stay in your zone.",
     showcaseFeatures: [
-      { glyph: "∿", title: "Your zone, live", desc: "Your heart rate against your training band." },
+      { glyph: "∿", title: "Your zone, live", desc: "Your heart rate against your training band.", clip: "zone" },
       { glyph: "◉", title: "Seven coaches", desc: "Elise is free. Premium adds six more." },
-      { glyph: "▤", title: "A plan for your goal", desc: "From learning to run to the marathon." },
+      { glyph: "▤", title: "A plan for your goal", desc: "From learning to run to the marathon.", still: "screen-2.png" },
     ],
     // Runners watch the wrist, not the phone: the run itself is shown on the
     // watch, and the phone shows the day's plan.
@@ -443,9 +459,9 @@ export const APPS: AppEntry[] = [
     lead: "Learn to count cards, one idea at a time.",
     screenHeadline: "Learn the method.",
     showcaseFeatures: [
-      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations." },
-      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it." },
-      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly." },
+      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations.", still: "screen-2.png" },
+      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it.", still: "screen-3.png" },
+      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly.", still: "screen-4.png" },
     ],
     screen: {
       kind: "image",
@@ -516,9 +532,9 @@ export const APPS: AppEntry[] = [
     lead: "The alarm that walks you into your day.",
     screenHeadline: "Wake up — then keep going.",
     showcaseFeatures: [
-      { glyph: "◔", title: "An alarm that means it", desc: "Rings through silent mode and Focus." },
-      { glyph: "✓", title: "One thing at a time", desc: "A single step fills the screen, with its own timer." },
-      { glyph: "▷", title: "Straight into a routine", desc: "Dismissing the alarm starts your morning." },
+      { glyph: "◔", title: "An alarm that means it", desc: "Rings through silent mode and Focus.", clip: "alarm" },
+      { glyph: "✓", title: "One thing at a time", desc: "A single step fills the screen, with its own timer.", clip: "steps" },
+      { glyph: "▷", title: "Straight into a routine", desc: "Dismissing the alarm starts your morning.", clip: "routine" },
     ],
     screen: {
       kind: "image",
@@ -573,9 +589,9 @@ export const APPS: AppEntry[] = [
     lead: "A daily verse, a private journal, and a gentle companion.",
     screenHeadline: "A quiet daily rhythm.",
     showcaseFeatures: [
-      { glyph: "✦", title: "Daily verse", desc: "Cited Scripture each morning, with room to respond." },
-      { glyph: "✎", title: "Private journal", desc: "Encrypted on your device, never sold, never mined." },
-      { glyph: "❍", title: "A gentle companion", desc: "Good questions — never easy answers." },
+      { glyph: "✦", title: "Daily verse", desc: "Cited Scripture each morning, with room to respond.", clip: "verse" },
+      { glyph: "✎", title: "Private journal", desc: "Encrypted on your device, never sold, never mined.", clip: "journal" },
+      { glyph: "❍", title: "A gentle companion", desc: "Good questions — never easy answers.", clip: "companion" },
     ],
     screen: {
       kind: "image",
@@ -633,8 +649,8 @@ export const APPS: AppEntry[] = [
     screenHeadline: "One slate a day.",
     showcaseFeatures: [
       { glyph: "◎", title: "Six daily games", desc: "Now with Box Out, a crossword of player names." },
-      { glyph: "≡", title: "Hand-curated", desc: "Every slate checked against the record books." },
-      { glyph: "↗", title: "Challenge friends", desc: "Send a score link and compare the week." },
+      { glyph: "≡", title: "Hand-curated", desc: "Every slate checked against the record books.", still: "box-out-1-1.png" },
+      { glyph: "↗", title: "Challenge friends", desc: "Send a score link and compare the week.", still: "final-1-1.png" },
     ],
     screen: {
       kind: "image",
@@ -648,6 +664,7 @@ export const APPS: AppEntry[] = [
     shortName: "PassPhoto",
     category: "Photography",
     status: "coming-soon",
+    hidden: true, // Its sample photo looks wrong; bring it back with a better one (Ryan, 2026-12-29)
     tagline: "US passport photos, checked on your iPhone",
     description:
       "Your real photo, checked against US passport rules before you save or print it.",
@@ -770,7 +787,7 @@ export const APPS: AppEntry[] = [
     lead: "One proverb a day, beautifully set.",
     screenHeadline: "A small daily pause.",
     showcaseFeatures: [
-      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one idea at a time." },
+      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one idea at a time.", still: "screen-2.png" },
       { glyph: "✎", title: "Journal & favorites", desc: "Keep what resonates, privately." },
       { glyph: "—", title: "No feeds", desc: "Just a moment to think." },
     ],
@@ -882,11 +899,16 @@ export const APPS: AppEntry[] = [
   },
 ];
 
+/** Every app the site lists. */
+export const APPS: AppEntry[] = CATALOG.filter((a) => !a.hidden);
+/** next.config.ts sends these pages to the home page for now. */
+export const HIDDEN_APPS: AppEntry[] = CATALOG.filter((a) => a.hidden);
+
 /** Apps shown in the home showcase, phone grid, and studio links. */
 export const FEATURED_APPS: AppEntry[] = APPS.filter((a) => a.featured !== false);
 
 export function getApp(slug: string): AppEntry | undefined {
-  return APPS.find((a) => a.slug === slug);
+  return CATALOG.find((a) => a.slug === slug);
 }
 
 /** "Version 2.0 coming soon" for apps whose screenshots show an unreleased update. */
