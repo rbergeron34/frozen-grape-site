@@ -44,8 +44,9 @@ export default function KartfufflePrivacyPage() {
         </ul>
         <h2 id="what-stays-on-your-iphone" className={legalH2}>What stays on your iPhone</h2>
         <p>
-          Kartfuffle saves your player name, driver, kart look, story progress, best times and
-          settings on your iPhone. It also saves how many free races you&rsquo;ve hosted and whether
+          Kartfuffle saves your player name, driver, kart look, story progress, best times,
+          race record and settings on your iPhone. It remembers the names of up to eight friends
+          you&rsquo;ve raced with. It also saves how many free races you&rsquo;ve hosted and whether
           you have the Party Pass or the Full Game. We don&rsquo;t receive any of it. Depending on
           your settings, it may be included in a device backup that Apple manages.
         </p>
@@ -53,7 +54,9 @@ export default function KartfufflePrivacyPage() {
         <ul className={legalUl}>
           <li>
             <strong>To the phones in your race:</strong> your player name, your driver, how your kart
-            looks, and where your kart is while you race.
+            looks, its race record (races, wins and crashes), up to three names of friends
+            you&rsquo;ve raced with most, where your kart is while you race, and your race and
+            mission results.
           </li>
           <li>
             <strong>To phones nearby that are looking for a race:</strong> the driver of the person
@@ -70,7 +73,7 @@ export default function KartfufflePrivacyPage() {
         <h2 id="local-network-access" className={legalH2}>Local Network access</h2>
         <p>
           iOS asks for permission the first time you host or join a race. Kartfuffle uses it only to
-          find and talk to iPhones in the same race. You can say no and still play alone. You can
+          show a race you host to nearby iPhones, find races, and talk to the iPhones in your race. You can say no and still play alone. You can
           change it anytime in the iPhone&rsquo;s Settings › Apps › Kartfuffle.
         </p>
         <h2 id="what-we-collect" className={legalH2}>What we collect</h2>
