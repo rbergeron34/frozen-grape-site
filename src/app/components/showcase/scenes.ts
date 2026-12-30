@@ -10,7 +10,7 @@ export interface ShowcaseScene {
   surface: string;
   border: string;
   buttonInk: string;
-  detail?: "verse" | "heart" | "cards" | "watch";
+  detail?: "verse" | "heart" | "watch";
   activity?: PipActivityKind;
 }
 
@@ -26,8 +26,8 @@ export const SCENES: Record<string, ShowcaseScene> = {
     accent: "#8b641e", surface: "#fffdf7bb", border: "#8b641e26", buttonInk: "#ffffff", detail: "verse", activity: "journal",
   },
   brighterstart: {
-    background: "#fff0e6", glow: "#ffc091", ink: "#482c26", muted: "#79574c",
-    accent: "#ac471c", surface: "#fffaf5bb", border: "#ac471c26", buttonInk: "#ffffff", activity: "waking",
+    background: "#e2f4ff", glow: "#87cdf9", ink: "#102f49", muted: "#385870",
+    accent: "#ac471c", surface: "#fafcffbb", border: "#102f4926", buttonInk: "#ffffff", activity: "waking",
   },
   "daily-proverb": {
     background: "#eaf0e6", glow: "#c7d9b8", ink: "#293e2c", muted: "#53664f",
@@ -39,7 +39,7 @@ export const SCENES: Record<string, ShowcaseScene> = {
   },
   count21: {
     background: "#f4efdf", glow: "#ebcd85", ink: "#3d3220", muted: "#6e6046",
-    accent: "#885b0d", surface: "#fffdf6bb", border: "#885b0d26", buttonInk: "#ffffff", detail: "cards", activity: "cards",
+    accent: "#885b0d", surface: "#fffdf6bb", border: "#885b0d26", buttonInk: "#ffffff", activity: "cards",
   },
   "hoops-connect": {
     background: "#faf0e8", glow: "#ecc3a4", ink: "#422d23", muted: "#795c4c",
@@ -49,9 +49,17 @@ export const SCENES: Record<string, ShowcaseScene> = {
     background: "#eaf1fa", glow: "#bdd5f2", ink: "#273951", muted: "#52657e",
     accent: "#365f99", surface: "#f8fcffbb", border: "#365f9926", buttonInk: "#ffffff", activity: "portrait",
   },
-  hoopstrivia2: {
-    background: "#fff3da", glow: "#ffce96", ink: "#101820", muted: "#626052",
-    accent: "#1152b8", surface: "#fffaf0bb", border: "#1152b826", buttonInk: "#ffffff", activity: "basketball",
+  ballaroundtheworld: {
+    background: "#dfeefc", glow: "#a4d0f7", ink: "#0f2f63", muted: "#3f5a83",
+    accent: "#114fa0", surface: "#f7fbffbb", border: "#114fa026", buttonInk: "#ffffff", activity: "basketball",
+  },
+  kartfuffle: {
+    background: "#e4f4ef", glow: "#a8ddd4", ink: "#143331", muted: "#48655f",
+    accent: "#0f6e6a", surface: "#f8fffcbb", border: "#0f6e6a26", buttonInk: "#ffffff",
+  },
+  glowcount: {
+    background: "#0a1714", glow: "#28463c", ink: "#f6f1df", muted: "#cdc7b0",
+    accent: "#d8ff6e", surface: "#ffffff0a", border: "#d8ff6e26", buttonInk: "#1c2810",
   },
 };
 
@@ -69,13 +77,16 @@ export function sceneStyle(scene: ShowcaseScene): CSSProperties {
 }
 
 // Relative to the stage; destinations are measured from the real phone grid.
+// The bottom pair stays outside x 0.30–0.70, clear of the button and scroll hint.
 export const ORBITS = [
   { x: 0.13, y: 0.27, size: 91, angle: -14 },
   { x: 0.86, y: 0.25, size: 102, angle: 13 },
   { x: 0.075, y: 0.60, size: 73, angle: -10 },
   { x: 0.925, y: 0.59, size: 83, angle: 12 },
-  { x: 0.25, y: 0.84, size: 87, angle: -12 },
-  { x: 0.76, y: 0.83, size: 95, angle: 15 },
-  { x: 0.61, y: 0.90, size: 61, angle: -8 },
-  { x: 0.39, y: 0.91, size: 67, angle: 9 },
+  { x: 0.15, y: 0.80, size: 87, angle: -12 },
+  { x: 0.85, y: 0.79, size: 95, angle: 15 },
+  { x: 0.70, y: 0.90, size: 61, angle: -8 },
+  { x: 0.30, y: 0.90, size: 67, angle: 9 },
+  { x: 0.17, y: 0.44, size: 64, angle: 11 },
+  { x: 0.83, y: 0.43, size: 68, angle: -9 },
 ];

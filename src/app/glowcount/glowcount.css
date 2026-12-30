@@ -1,0 +1,132 @@
+/* Glowcount — bespoke landing page. Scoped under .gca so the light studio shell is untouched.
+   Palette: the app's night tokens (docs/03-design-tokens.md in the Glowcount repo). */
+.gca {
+  --bg: #06110f;
+  --glow: #28463c;
+  --surf: #101b19;
+  --sheet: #0d1d1a;
+  --line: rgba(246, 241, 223, 0.13);
+  --ink: #f6f1df;
+  --muted: #cdc7b0;
+  --people: #d8ff6e;
+  --lantern: #fff1c9;
+  --on-lantern: #2a1d05;
+  --answer: #ffad4d;
+  --display: var(--font-gca-display), "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --text: var(--font-gca-text), "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  margin-top: -1px;
+  overflow: hidden;
+}
+.gca-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.gca h1, .gca h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.04; }
+.gca h1 { font-size: clamp(44px, 7vw, 80px); }
+.gca h2 { font-size: clamp(30px, 4.2vw, 48px); }
+.gca-body { margin-top: 16px; color: var(--muted); font-size: 18px; line-height: 1.6; max-width: 52ch; }
+.gca-fine { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.gca-section { padding-block: 96px; border-top: 1px solid var(--line); }
+
+/* hero */
+.gca-hero {
+  position: relative;
+  padding-block: 136px 88px;
+  background:
+    radial-gradient(ellipse 70% 60% at 72% 30%, rgba(40, 70, 60, 0.55), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 8% 100%, rgba(216, 255, 110, 0.05), transparent 70%);
+}
+.gca-flies { position: absolute; inset: 0; pointer-events: none; }
+.gca-flies span {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, #f6ffcd 0, rgba(216, 255, 110, 0.9) 22%, rgba(170, 235, 70, 0.25) 55%, transparent 100%);
+  animation: gca-glow 4.8s ease-in-out infinite;
+}
+@keyframes gca-glow {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-8px); }
+}
+.gca-hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+.gca-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.gca-brand img { border-radius: 11px; }
+.gca-brand > span { font: 800 24px/1 var(--display); }
+.gca-brand em {
+  font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--people); border: 1px solid rgba(216, 255, 110, 0.4); border-radius: 999px; padding: 6px 11px;
+}
+.gca-lede { margin-top: 22px; color: var(--muted); font-size: 19px; line-height: 1.6; max-width: 46ch; }
+.gca-ctas { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+.gca-center-row { justify-content: center; }
+.gca-btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px;
+  font-weight: 700; font-size: 16px; transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.gca-btn:active { transform: scale(0.97); }
+.gca-btn-lantern { background: var(--lantern); color: var(--on-lantern); box-shadow: 0 0 28px rgba(255, 241, 201, 0.18); }
+.gca-btn-lantern:hover { background: #fff8e3; }
+.gca-btn-ghost { border: 1px solid var(--line); color: var(--ink); background: transparent; }
+.gca-btn-ghost:hover { border-color: var(--people); color: var(--people); }
+
+/* phones */
+.gca-phone {
+  position: relative; width: 100%; max-width: 260px; margin: 0 auto; aspect-ratio: 1320 / 2868;
+  border-radius: 36px; overflow: hidden; border: 6px solid #1b2724; background: #000;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+.gca-phone img { object-fit: cover; }
+.gca-phone-lg { max-width: 310px; }
+.gca-pair { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 520px; }
+.gca-phone-back { position: absolute; left: 0; top: 0; max-width: 220px; transform: rotate(-6deg); opacity: 0.85; }
+.gca-phone-front {
+  max-width: 290px; margin: 40px 0 0 auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 90px rgba(216, 255, 110, 0.12);
+}
+
+/* three puzzles */
+.gca-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.gca-nightly { margin-top: 28px; display: grid; gap: 14px; max-width: 46ch; }
+.gca-nightly li {
+  padding: 18px 20px; border-radius: 20px; background: var(--surf); border: 1px solid var(--line);
+  color: var(--muted); font-size: 17px; line-height: 1.5;
+}
+.gca-nightly strong { color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 19px; }
+
+/* streak + plus */
+.gca-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.gca-card { background: var(--surf); border: 1px solid var(--line); border-radius: 24px; padding: 32px; }
+.gca-card h2 { font-size: clamp(26px, 3vw, 34px); }
+.gca-card.is-plus { background: linear-gradient(180deg, rgba(255, 173, 77, 0.12), var(--surf)); border-color: rgba(255, 173, 77, 0.35); }
+.gca-card.is-plus h2 { color: var(--answer); }
+.gca-checks { margin-top: 20px; display: grid; gap: 12px; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.gca-checks li { display: flex; gap: 10px; }
+.gca-checks li::before { content: "✓"; color: var(--people); font-weight: 700; }
+
+/* data + privacy */
+.gca-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.gca-facts h3 { font: 700 26px/1.2 var(--display); }
+.gca-facts p { margin-top: 10px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+
+/* close */
+.gca-close { padding-block: 96px 56px; border-top: 1px solid var(--line); text-align: center; }
+.gca-close h2 { font-size: clamp(28px, 3.6vw, 40px); }
+.gca-legal { margin-top: 32px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; }
+.gca-legal a { color: var(--muted); }
+.gca-legal a:hover { color: var(--people); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gca-flies span { animation: none; opacity: 0.6; }
+}
+@media (max-width: 880px) {
+  .gca-hero { padding-block: 116px 64px; }
+  .gca-hero-grid, .gca-split, .gca-cards, .gca-facts { grid-template-columns: 1fr; gap: 40px; }
+  .gca-section { padding-block: 68px; }
+  .gca-pair { min-height: 0; }
+  .gca-phone-front { margin: 40px auto 0 32%; max-width: 250px; }
+  .gca-phone-back { left: 4%; max-width: 190px; }
+}
+@media (max-width: 480px) {
+  .gca-card { padding: 24px 20px; }
+  .gca-phone-back { display: none; }
+  .gca-phone-front { margin: 0 auto; max-width: 240px; }
+}

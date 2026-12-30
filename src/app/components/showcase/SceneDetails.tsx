@@ -1,13 +1,13 @@
-import { PlayingCard } from "../../count21/PlayingCard";
 import type { AppEntry } from "@/lib/apps";
 import { WatchFrame } from "../WatchFrame";
 import type { ShowcaseScene } from "./scenes";
 import styles from "./showcase.module.css";
 
-export function SceneDetails({ kind, watch }: { kind: ShowcaseScene["detail"]; watch?: AppEntry["watchScreen"] }) {
+/** A prop beside the phone. It steps `away` so it never covers the later features. */
+export function SceneDetails({ kind, watch, away = false }: { kind: ShowcaseScene["detail"]; watch?: AppEntry["watchScreen"]; away?: boolean }) {
   if (!kind || (kind === "watch" && !watch)) return null;
   return (
-    <div className={styles.detail} aria-hidden="true">
+    <div className={styles.detail} data-away={away} aria-hidden="true">
       {kind === "verse" && (
         <div className={styles.verseCard}>
           <span className={styles.detailEyebrow}>A moment to reflect</span>
@@ -31,13 +31,6 @@ export function SceneDetails({ kind, watch }: { kind: ShowcaseScene["detail"]; w
       {kind === "watch" && watch && (
         <div className={styles.watchDetail}>
           <WatchFrame src={watch.src} alt="" sizes="170px" />
-        </div>
-      )}
-      {kind === "cards" && (
-        <div className={styles.cardFan}>
-          <PlayingCard rank="K" suit="♠" size={100} className={styles.playingCard} />
-          <PlayingCard rank="5" suit="♥" size={100} className={styles.playingCard} />
-          <PlayingCard rank="9" suit="♦" size={100} className={styles.playingCard} />
         </div>
       )}
     </div>

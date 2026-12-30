@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { getApp, smartAppBanner, upcomingLabel } from "@/lib/apps";
+import { shareTags } from "@/lib/share";
 import "./dailyproverb.css";
 import { AppStoreBadge } from "../components/AppStoreBadge";
 import { navScene } from "../components/nav/navScene";
@@ -33,12 +34,11 @@ export const metadata: Metadata = {
     "A clean, distraction-free way to read, journal, and reflect on the Book of Proverbs — one verse a day, with private iCloud sync and no feeds.",
   alternates: { canonical: "/dailyproverb" },
   ...smartAppBanner("daily-proverb"),
-  openGraph: {
-    type: "website",
+  ...shareTags("daily-proverb", {
     url: "/dailyproverb",
     title: "Daily Proverb — One proverb a day, beautifully set.",
     description: "A small daily pause with the Book of Proverbs.",
-  },
+  }),
 };
 
 const features = [

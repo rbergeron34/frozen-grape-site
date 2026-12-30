@@ -50,7 +50,7 @@
 .companion[data-pip-activity="portrait"] .base { transform-origin: 40% 91%; animation-name: pose; }
 .cameraSparkle { opacity: 0; transform-origin: 86% 50%; animation-name: shutter; }
 
-.inline { position: relative; inset: auto; width: 156px; flex: none; opacity: 1; transform: none; }
+.inline { right: calc(100% - 34px); bottom: 0; width: 104px; opacity: 1; transform: none; }
 
 @media (min-width: 901px) {
   :global([data-pip-ready="false"]) .companion:not(.inline) .animated { animation-name: none !important; }

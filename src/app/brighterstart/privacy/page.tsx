@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalHeader, SupportEmail, legalH2, legalExt } from "../../components/legal";
+import { GOVERNING_LAW_STATE, LEGAL_ENTITY } from "@/lib/studio";
+import { LegalHeader, SupportEmail, legalH2, legalUl, legalExt } from "../../components/legal";
 
 // Bespoke policy for BrighterStart 2.0 — this URL is the Privacy Policy URL in
 // App Store Connect. Source copy lives in the app repo (docs/Site/privacy.md);
 // keep the two in sync if the app's behavior changes.
+
+// Set this to the day this page is published.
+const EFFECTIVE_DATE = "December 29, 2026";
 
 export const metadata: Metadata = {
   title: "BrighterStart — Privacy Policy",
@@ -15,21 +19,50 @@ export const metadata: Metadata = {
 export default function BrighterStartPrivacyPage() {
   return (
     <article className="max-w-2xl mx-auto px-6 pt-28 pb-20">
-      <LegalHeader title="Privacy Policy" effectiveDate="August 10, 2026" appName="BrighterStart" />
+      <LegalHeader title="Privacy Policy" effectiveDate={EFFECTIVE_DATE} appName="BrighterStart" />
       <div className="mt-8 space-y-5 text-[var(--ink)]/80 leading-relaxed border-t border-[var(--border)] pt-8">
-        <h2 className={legalH2}>In one sentence</h2>
+        <p>BrighterStart is a wake-up alarm and guided morning routine from Frozen Grape Studios.</p>
+
+        <h2 className={legalH2}>In short</h2>
+        <ul className={legalUl}>
+          <li>
+            What you do in BrighterStart stays on your iPhone or iPad. There&rsquo;s no account,
+            and we have no server to send it to.
+          </li>
+          <li>No ads, no analytics, no tracking.</li>
+          <li>Apple handles purchases. We never see your payment details.</li>
+          <li>App Store privacy label: <strong>Data Not Collected</strong>.</li>
+        </ul>
+
+        <h2 className={legalH2}>What stays on your device</h2>
         <p>
-          BrighterStart has no accounts, no analytics, no ads, and no tracking — your data stays on
-          your phone and in your own iCloud, and we never see it, collect it, sell it, or share it.
+          BrighterStart keeps your alarms, routines, morning and night records, check-ins, app
+          blocker choices, Apple Home choices and settings on your device. If you connect Apple
+          Health, it also keeps the sleep times it reads. We don&rsquo;t receive any of it.
+        </p>
+        <p>
+          BrighterStart doesn&rsquo;t sync between devices. If you back up your device, Apple may
+          include the app&rsquo;s data in that backup.
         </p>
 
-        <h2 className={legalH2}>What the app stores, and where</h2>
+        <h2 className={legalH2}>What we collect</h2>
         <p>
-          BrighterStart keeps your alarms, routines, morning and sleep logs, app blocker choices,
-          and settings on your device. If your iPhone has iCloud enabled, that data syncs through
-          your <em>private</em> iCloud database so it can restore to your own devices. That
-          database belongs to your Apple Account; we have no access to it. Apple&rsquo;s handling
-          of iCloud data is governed by{" "}
+          Nothing. BrighterStart has no advertising, analytics or tracking software in it. It
+          doesn&rsquo;t collect your name, email, location, contacts, advertising identifier or any
+          other personal information.
+        </p>
+
+        <h2 className={legalH2}>Purchases</h2>
+        <p>
+          Apple processes BrighterStart Yearly, Monthly and Lifetime through your Apple Account.
+          The app asks Apple whether you have a plan, when it ends, and which version of
+          BrighterStart you first downloaded, because people who had version 1.0 get version 2.0
+          free. It keeps the answer on your device. We never receive your payment card information.
+          Buying and restoring need a connection to the App Store.
+        </p>
+        <p>
+          Apple gives us sales reports. They don&rsquo;t include your name, email or payment
+          details. Apple&rsquo;s part is covered by{" "}
           <a
             href="https://www.apple.com/legal/privacy/"
             target="_blank"
@@ -40,85 +73,137 @@ export default function BrighterStartPrivacyPage() {
           </a>
           .
         </p>
-
-        <h2 className={legalH2}>Apple Health (HealthKit)</h2>
         <p>
-          You can optionally let BrighterStart <strong>read</strong> your sleep data from Apple
-          Health. It is used for exactly one thing: overlaying your true wake times (and
-          back-to-sleep mornings) on the app&rsquo;s wake rhythm chart, on your device.
-          BrighterStart never writes to Health, never transmits Health data anywhere, and never
-          uses it for advertising, marketing, or any purpose other than showing you your own
-          sleep. Health data is never disclosed to any third party. You can revoke access at any
-          time in Settings &rsaquo; Privacy &amp; Security &rsaquo; Health, and the app works
-          fully without it.
+          Apple manages renewals and cancellations. You can see or cancel your subscription anytime
+          in Settings &rsaquo; [your name] &rsaquo; Subscriptions.
+        </p>
+
+        <h2 className={legalH2}>Apple Health</h2>
+        <p>
+          With your permission, BrighterStart reads your sleep records from Apple Health. It uses
+          them to:
+        </p>
+        <ul className={legalUl}>
+          <li>show when you really woke up, and how much you slept</li>
+          <li>give you suggestions in the sleep coach</li>
+          <li>
+            wake you earlier once you&rsquo;ve slept enough, if you turn on{" "}
+            <strong>Use sleep goal</strong> for an alarm. For this, the app can check for new sleep
+            records in the background.
+          </li>
+        </ul>
+        <p>
+          BrighterStart saves those sleep times on your device so your history stays in place. It
+          never writes to Health. Your health data is never used for advertising or marketing, and
+          never disclosed to anyone else. Your alarm works without Health. You can turn access off
+          anytime in Settings &rsaquo; Privacy &amp; Security &rsaquo; Health.
         </p>
 
         <h2 className={legalH2}>Screen Time (the app blocker)</h2>
         <p>
-          The optional evening app blocker uses Apple&rsquo;s Screen Time (Family Controls)
-          framework to quiet apps you choose during your night window. Your selections and
-          schedule are stored on your device and shared only with the app&rsquo;s own monitor
-          extension. BrighterStart cannot see which apps you choose — Apple&rsquo;s framework
-          keeps those tokens opaque even to us — and nothing about your Screen Time usage is
-          transmitted anywhere. You can revoke access at any time in Settings &rsaquo; Screen
-          Time.
+          If you turn on the app blocker, BrighterStart uses Apple&rsquo;s Screen Time to quiet the
+          apps you choose at night. Apple doesn&rsquo;t tell us which apps you picked, and
+          doesn&rsquo;t tell the app either: it hands over private codes that only Screen Time can
+          read. Your choices and schedule stay on your device. You can turn access off anytime in
+          the Settings app, under Screen Time.
         </p>
 
-        <h2 className={legalH2}>Camera &amp; motion (wake-up missions)</h2>
+        <h2 className={legalH2}>Apple Home</h2>
         <p>
-          The photo wake-up mission uses your camera to confirm you&rsquo;re up, and the steps
-          mission counts steps with your iPhone&rsquo;s motion sensors. Both are analyzed entirely
-          on your device — photos are checked in the moment and never stored or uploaded, and
-          step counts never leave your phone.
+          If you connect Apple Home, BrighterStart reads the homes, rooms, devices and scenes
+          you&rsquo;ve set up, so you can choose what changes when your morning or wind-down
+          starts. Your choices stay on your device. Commands go through Apple Home, not through us.
+          You can turn access off anytime in Settings &rsaquo; Privacy &amp; Security &rsaquo;
+          HomeKit.
         </p>
 
-        <h2 className={legalH2}>Apple Music</h2>
+        <h2 className={legalH2}>Camera and motion</h2>
         <p>
-          If you turn on &ldquo;wake to music,&rdquo; BrighterStart asks for access to your music
-          library only to let you pick a song and play it after the alarm is dismissed. Your
-          library contents are not collected or transmitted.
+          The photo wake-up task takes a photo and checks on your device that you&rsquo;re up. The
+          photo isn&rsquo;t saved or sent anywhere. The steps task counts your steps on your device
+          while the task is running. Both are optional.
         </p>
 
-        <h2 className={legalH2}>Alarms &amp; notifications</h2>
+        <h2 className={legalH2}>Apple Music and speakers</h2>
         <p>
-          Alarms are scheduled through Apple&rsquo;s AlarmKit on your device. No alarm data leaves
-          your phone.
+          If you choose music for after your alarm, BrighterStart reads your Apple Music library so
+          you can pick a song or playlist. Apple Music plays it, and Apple&rsquo;s speaker button
+          chooses where it plays. We never receive what&rsquo;s in your library or what you listen
+          to.
         </p>
 
-        <h2 className={legalH2}>What we collect</h2>
+        <h2 className={legalH2}>Alarms and notifications</h2>
         <p>
-          Nothing. BrighterStart contains no analytics or advertising SDKs, requires no account,
-          and sends no data to us or to third parties. Because we hold no personal data about
-          you, there is nothing for us to sell, share, or delete on your behalf — deleting the
-          app (and its iCloud data via Settings &rsaquo; [your name] &rsaquo; iCloud) removes
-          everything.
+          Alarms and reminders are scheduled on your device. That includes the reminder that your
+          free trial is about to end. Nothing is sent to us to schedule them.
         </p>
-        <p>This matches the app&rsquo;s App Store privacy label: <strong>No Data Collected</strong>.</p>
 
-        <h2 className={legalH2}>Apple App Store &amp; diagnostics</h2>
+        <h2 className={legalH2}>Sharing</h2>
         <p>
-          Apple processes the app download under its own privacy policy. If you choose to share
-          diagnostics with developers in iOS Settings, Apple may send us anonymized crash
-          reports. They contain no personal information.
+          If you tap Share after a morning, BrighterStart makes a picture and opens Apple&rsquo;s
+          share sheet. Nothing is shared unless you choose where it goes. After that, the terms of
+          the app or person you sent it to apply.
+        </p>
+
+        <h2 className={legalH2}>Apple App Store and diagnostics</h2>
+        <p>
+          When you download BrighterStart, Apple processes the download under its own privacy
+          policy. If you&rsquo;ve chosen to share analytics with app developers (Settings &rsaquo;
+          Privacy &amp; Security &rsaquo; Analytics &amp; Improvements), Apple may send us crash
+          reports and usage statistics that don&rsquo;t identify you.
+        </p>
+
+        <h2 className={legalH2}>Third parties</h2>
+        <p>
+          BrighterStart doesn&rsquo;t share data with anyone. The only outside services involved
+          are Apple&rsquo;s, described above.
+        </p>
+
+        <h2 className={legalH2}>Keeping and deleting your data</h2>
+        <ul className={legalUl}>
+          <li>
+            <strong>On your device:</strong> your data stays until you delete the app. Deleting it
+            removes the data from your device. An older device backup may still hold a copy.
+          </li>
+          <li>
+            <strong>If you turn off a permission:</strong> the app stops reading new data. Sleep
+            times it already saved stay on your device until you delete the app.
+          </li>
+          <li>
+            <strong>Purchases:</strong> Apple keeps your purchase history with your Apple Account.
+            Deleting the app doesn&rsquo;t cancel a subscription.
+          </li>
+        </ul>
+
+        <h2 className={legalH2}>When you contact us</h2>
+        <p>
+          If you email us, we use what you send only to reply to you. Please leave out health
+          details that we don&rsquo;t need, and never send passwords or payment details.
         </p>
 
         <h2 className={legalH2}>Children</h2>
         <p>
-          BrighterStart is not directed at children, and collects no data from anyone, children
-          included.
+          BrighterStart isn&rsquo;t directed at children. It doesn&rsquo;t knowingly collect
+          information from anyone, including children.
+        </p>
+
+        <h2 className={legalH2}>Where we operate</h2>
+        <p>
+          BrighterStart is operated by {LEGAL_ENTITY} from {GOVERNING_LAW_STATE}, United States.
         </p>
 
         <h2 className={legalH2}>Changes to this policy</h2>
         <p>
-          If a future version of the app changes any of the above — for example, if optional
-          subscriptions are added — this policy will be updated first, with the effective date
-          above.
+          If what BrighterStart does with data changes, we&rsquo;ll update this page and its
+          effective date before the change ships. We&rsquo;ll also mention it in the app&rsquo;s
+          release notes.
         </p>
 
         <h2 className={legalH2}>Contact</h2>
         <p>
-          Questions about privacy? Email <SupportEmail /> or visit the{" "}
-          <Link href="/brighterstart/support" className={legalExt}>BrighterStart support page</Link>.
+          Questions about privacy? Email <SupportEmail /> or visit{" "}
+          <Link href="/brighterstart/support" className={legalExt}>BrighterStart Support</Link>. We
+          read every message.
         </p>
       </div>
     </article>

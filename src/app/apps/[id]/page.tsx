@@ -3,7 +3,8 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { APPS, getApp, smartAppBanner, upcomingLabel } from "@/lib/apps";
-import { AppScreen } from "../../components/showcase/screens";
+import { shareTags } from "@/lib/share";
+import { AppScreen, isLandscape } from "../../components/showcase/screens";
 import { AppStoreBadge } from "../../components/AppStoreBadge";
 import { WatchFrame } from "../../components/WatchFrame";
 
@@ -24,7 +25,11 @@ export async function generateMetadata({
     description: app.description,
     alternates: { canonical: `/apps/${app.slug}` },
     ...smartAppBanner(app.slug),
-    openGraph: { title: `${app.name} · Frozen Grape`, description: app.description },
+    ...shareTags(app.slug, {
+      url: `/apps/${app.slug}`,
+      title: `${app.name} · Frozen Grape`,
+      description: app.description,
+    }),
   };
 }
 
@@ -162,8 +167,8 @@ export default async function AppPage({ params }: { params: Promise<{ id: string
 
             {/* preview phone */}
             <div className="flex justify-center">
-              <div className="relative">
-                <div className="m-phone">
+              <div className={isLandscape(app) ? "relative w-full max-w-[512px]" : "relative"}>
+                <div className={isLandscape(app) ? "m-phone m-phone-wide" : "m-phone"}>
                   <div className="m-screen">
                     <AppScreen app={app} />
                   </div>

@@ -98,7 +98,7 @@ export default function RootLayout({
           <Link href="/" className={styles.brandLink} aria-label="Frozen Grape Studios — home">
             <BrandLockup />
           </Link>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/#apps" className="hover:text-[var(--ink)] transition-colors">
               Apps
             </Link>

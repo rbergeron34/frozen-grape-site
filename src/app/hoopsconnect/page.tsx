@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getApp, smartAppBanner } from "@/lib/apps";
+import { shareTags } from "@/lib/share";
 import "./hoopsconnect.css";
 import { AppStoreBadge } from "../components/AppStoreBadge";
 import { navScene } from "../components/nav/navScene";
@@ -12,31 +13,32 @@ const NAV_SCENE = { bg: "#fbf9f4", ink: "#14181e", muted: "#5f636a", accent: "#d
 const APP_STORE_URL = getApp("hoops-connect")?.appStoreUrl ?? "/apps/hoops-connect";
 
 export const metadata: Metadata = {
-  title: "Hoops Slate — Five basketball puzzles. One slate.",
+  title: "Hoops Slate — Six basketball puzzles. One slate.",
   description:
-    "A fresh slate of five quick basketball puzzles every day: Hoop Connections, Lineup, Journey, Crossover, and HoopGrid.",
+    "A fresh slate of six quick basketball puzzles every day: Box Out, Hoop Connections, Lineup, Journey, Crossover, and HoopGrid.",
   alternates: { canonical: "/hoopsconnect" },
   ...smartAppBanner("hoops-connect"),
-  openGraph: {
-    type: "website",
+  ...shareTags("hoops-connect", {
     url: "/hoopsconnect",
-    title: "Hoops Slate — Five basketball puzzles. One slate.",
-    description: "Five daily basketball puzzles, built for the group chat.",
-  },
+    title: "Hoops Slate — Six basketball puzzles. One slate.",
+    description: "Six daily basketball puzzles, built for the group chat.",
+  }),
 };
 
 const games = [
-  ["01", "Hoop Connections", "Sort 16 names into their four hidden squads."],
-  ["02", "Lineup", "Guess the mystery player in eight clues."],
-  ["03", "Journey", "Name the player from their career path."],
-  ["04", "Crossover", "Spot the odd one out across five rounds."],
-  ["05", "HoopGrid", "Nine cells, nine guesses. Fill the grid."],
+  ["01", "Box Out", "Fill a crossword with player last names."],
+  ["02", "Hoop Connections", "Sort 16 names into their four hidden squads."],
+  ["03", "Lineup", "Guess the mystery player in eight tries."],
+  ["04", "Journey", "Name the player from their career path."],
+  ["05", "Crossover", "Spot the odd one out across five rounds."],
+  ["06", "HoopGrid", "Nine cells, nine guesses. Fill the grid."],
 ];
 
 const shots = [
-  ["/assets/apps/hoops-connect/screen-1.png", "Hoops Slate daily challenge screen with five basketball games"],
-  ["/assets/apps/hoops-connect/screen-2.png", "Hoop Connections basketball grouping puzzle"],
-  ["/assets/apps/hoops-connect/screen-3.png", "Hoops Slate basketball player puzzle"],
+  ["/assets/apps/hoops-connect/home-1-1.png", "Hoops Slate home screen with today's six basketball games"],
+  ["/assets/apps/hoops-connect/box-out-1-1.png", "Box Out, a crossword of basketball player names, partly filled in"],
+  ["/assets/apps/hoops-connect/final-1-1.png", "A finished slate, with buttons to challenge friends or share the front page"],
+  ["/assets/apps/hoops-connect/connections-1-1.png", "Hoop Connections, sorting 16 names into four groups"],
 ];
 
 export default function HoopsConnectPage() {
@@ -47,10 +49,10 @@ export default function HoopsConnectPage() {
           <div>
             <p className="hs-kicker">A daily basketball puzzle suite</p>
             <h1>HOOPS<br /><span>SLATE</span></h1>
-            <p className="hs-tagline">Five puzzles. One slate.</p>
+            <p className="hs-tagline">Six puzzles. One slate.</p>
             <p className="hs-lede">
-              Every midnight, a fresh slate of five quick games drops for basketball obsessives.
-              Play in about a minute, keep your streak alive, then flex the spoiler-free grid in
+              Every midnight, a fresh slate of six quick games drops for basketball obsessives.
+              Keep your streak alive, finish the slate, then flex the spoiler-free front page in
               the group chat.
             </p>
             <div className="hs-actions">
@@ -85,11 +87,12 @@ export default function HoopsConnectPage() {
           <p className="hs-kicker">One fresh slate, every day</p>
           <h2>Made for the group chat.</h2>
           <p className="hs-copy">
-            Everyone plays the same hand-curated puzzles. Build wins-only streaks, grow your
-            career Box Score, and share emoji results without giving away an answer.
+            Everyone plays the same hand-curated puzzles. Build a daily streak by finishing any
+            of today&rsquo;s puzzles, win or lose. Send a score link or start a league, and
+            compare a week of scores with friends.
           </p>
           <div className="hs-shots">
-            {shots.map(([src, alt], index) => (
+            {shots.slice(1).map(([src, alt], index) => (
               <div className={index === 1 ? "hs-shot hs-shot-raised" : "hs-shot"} key={src}>
                 <Image src={src} alt={alt} fill sizes="(max-width: 760px) 76vw, 300px" />
               </div>

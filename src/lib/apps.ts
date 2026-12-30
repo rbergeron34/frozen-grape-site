@@ -3,15 +3,17 @@
 // /apps/[id] detail pages, and the generated per-app legal pages
 // (/apps/[id]/privacy and /apps/[id]/terms).
 //
+// Order here is the order on the home page, most impressive and unique first.
 // `featured` (default true) controls the home showcase/grid; unfeatured apps
-// (Hoops Trivia) keep their detail + legal pages and stay listed on
+// (both Hoops Trivia entries) keep their detail + legal pages and stay listed on
 // Support/Legal so live App Store links never break.
 
 import type { Metadata } from "next";
 import { APP_STORE_SELLER } from "./studio";
 
 export type ScreenKind =
-  | { kind: "image"; src: string; alt: string }
+  /** landscape: the app only runs sideways, so the phone turns to match. */
+  | { kind: "image"; src: string; alt: string; landscape?: boolean }
   | { kind: "mock"; component: MockComponent };
 
 // Every featured app uses a capture from its current build. This mock remains
@@ -22,6 +24,16 @@ export interface ShowcaseFeature {
   glyph: string;
   title: string;
   desc: string;
+  /**
+   * What the home page phone shows while this feature is up: a short, silent
+   * recording of the real app, `<clip>.mp4`, with its first frame in
+   * `<clip>.jpg`, both in /assets/apps/<slug>/clips/. Keep clips under 5
+   * seconds, since they play without a pause button (WCAG 2.2.2), and give a
+   * changed clip a new name. Made with scripts/clips.sh.
+   */
+  clip?: string;
+  /** With no clip: the real screenshot to show instead, in /assets/apps/<slug>/. Defaults to the app's main screen. */
+  still?: string;
 }
 
 export interface AppEntry {
@@ -33,6 +45,12 @@ export interface AppEntry {
   status: "live" | "coming-soon";
   /** Shown in the home showcase + phone grid. Default true. */
   featured?: boolean;
+  /**
+   * Kept off the whole site for now: every list, the sitemap and its own page,
+   * which sends visitors home. Its privacy and terms still open by direct link,
+   * since the app and App Store Connect point at them.
+   */
+  hidden?: boolean;
 
   // --- App Store metadata (used by modal + detail page) ---
   tagline: string;
@@ -114,7 +132,416 @@ export interface AppEntry {
 export const NEUTRAL_ACCENT = "#7b4ae2";
 export const NEUTRAL_TINT = "rgba(123,74,226,.10)";
 
-export const APPS: AppEntry[] = [
+const CATALOG: AppEntry[] = [
+  // ——— On the home page, most impressive and unique first ———
+  // Ryan's choice of order, 2026-12-29. The ranking itself is a judgment call.
+  {
+    slug: "kartfuffle",
+    name: "Kartfuffle",
+    shortName: "Kartfuffle",
+    category: "Games",
+    status: "coming-soon",
+    tagline: "Race the people next to you",
+    description:
+      "Kart racing for two to four people on nearby iPhones, with a secret mission for everyone and a 48-race story to play alone.",
+    longDescription:
+      "Kartfuffle puts two to four nearby iPhones in the same kart race. One person hosts, everyone else taps Join, and there's no internet or account needed. Every racer gets a secret mission, and after the podium one of them is shown on every screen. On your own, race the computer in six worlds or play the 48-race story of Nell and the League of Terrible Inventions.",
+    icon: "/assets/apps/kartfuffle/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "9+", // App Store Connect's result, 2026-12-29 (12+ in Vietnam)
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Two to four people race on nearby iPhones, with no internet or accounts",
+      "A secret mission for every racer, worth bonus points",
+      "Quick Race in six worlds: Island, Mountain, Space, River, Snow and Reef",
+      "A 48-race story across 14 worlds, with short animated films",
+      "Four inventors to drive as, all at the same speed",
+      "Paint, numbers, stickers, gear and suits for your kart",
+      "No ads, chat, strangers or tracking",
+    ],
+    privacyInfo: "No data collected",
+    platforms: ["iPhone"],
+    // The two one-time purchases are left out until launch, so no price shows on the site.
+    // At launch add inAppPurchases: "Kartfuffle Party Pass" and "Kartfuffle Full Game", with their prices.
+    privacyNotes: [
+      {
+        heading: "Local Network",
+        body: "With your permission, Kartfuffle uses the local network to find and talk to iPhones in the same race. Your player name, driver, kart look and kart position go only to the phones in that race, and never to us.",
+      },
+    ],
+    legal: { privacy: "/kartfuffle/privacy", terms: "/kartfuffle/terms" },
+    landingPath: "/kartfuffle",
+    legalEffectiveDate: "December 29, 2026",
+    accent: "#0F6E6A",
+    tint: "rgba(15,110,106,.12)",
+    iconBg: "#17A9A6",
+    fallbackGlyph: "⚑",
+    lead: "Race the people next to you.",
+    screenHeadline: "Everyone has a secret.",
+    showcaseFeatures: [
+      { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet.", clip: "race" },
+      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end.", clip: "mission" },
+      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas.", clip: "story" },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/kartfuffle/screen-1.webp",
+      alt: "Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them",
+      landscape: true, // the game is locked to landscape
+    },
+  },
+  {
+    // Copy mirrors release/website-content/landing.md in the Glowcount app repo
+    // ("Population Puzzle (Idea)"); prices mirror release/iap/.
+    slug: "glowcount",
+    name: "Glowcount",
+    shortName: "Glowcount",
+    category: "Games",
+    status: "coming-soon",
+    tagline: "Paint where the people live.",
+    description:
+      "A daily geography puzzle: paint where half of a country's people live, on as little land as you can, then watch the lights come on.",
+    longDescription:
+      "Everyone in a country is hiding as fireflies. Paint where half of them live, on as little land as you can, then lock it in and watch the lights come on. A few cities hold a surprising share of a country, and Glowcount shows you exactly how little land they need. Three puzzles every night (World, Your country and Wildcard), one streak, a spoiler-free card to share your night, and Glowcount Plus for every night since launch, unlimited fresh puzzles and Pick a place.",
+    icon: "/assets/apps/glowcount/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "4+",
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Three puzzles every night: World, Your country and Wildcard",
+      "New puzzles at midnight, wherever you are",
+      "One streak, kept by any puzzle finished on its night",
+      "The last 7 nights are free to catch up",
+      "A spoiler-free card to share your night",
+      "A Home Screen widget and an optional nightly reminder",
+      "Glowcount Plus: every night since launch, unlimited fresh puzzles and Pick a place",
+    ],
+    privacyInfo: "Data not linked to you",
+    platforms: ["iPhone"],
+    inAppPurchases: [
+      { name: "Glowcount Plus, monthly", price: "$4.99" },
+      { name: "Glowcount Plus, yearly", price: "$24.99" },
+      { name: "Glowcount Plus, lifetime", price: "$49.99" },
+    ],
+    subscription: {
+      name: "Glowcount Plus",
+      period: "per month",
+      price: "$4.99",
+      note: "A yearly plan ($24.99 per year, with a 1-week free trial) and a one-time lifetime purchase ($49.99) are also available. The three nightly puzzles, the last 7 nights, the streak, sharing, the widget and the reminder stay free.",
+    },
+    gameCenter: true,
+    disclaimers: [
+      "Glowcount's population figures are estimates from a global model (GHS-POP R2023A, European Commission Joint Research Centre), not a headcount. Answers are a good picture, not a census.",
+      "Borders and place names come from Natural Earth. Their appearance in Glowcount isn't a statement about any border or territory, and Glowcount leaves out countries whose borders are disputed or legally sensitive.",
+    ],
+    legal: { privacy: "/glowcount/privacy", terms: "/glowcount/terms" },
+    legalEffectiveDate: "October 22, 2026", // same as EFFECTIVE_DATE in src/app/glowcount/content.ts
+    landingPath: "/glowcount",
+    accent: "#436838",
+    tint: "rgba(170,235,70,.16)",
+    iconBg: "#06110f",
+    fallbackGlyph: "✦",
+    lead: "A daily geography puzzle about where people live.",
+    screenHeadline: "Watch the lights come on.",
+    showcaseFeatures: [
+      { glyph: "◐", title: "Three puzzles every night", desc: "World, Your country and Wildcard.", clip: "paint" },
+      { glyph: "✦", title: "One streak", desc: "Kept by any puzzle finished on its night.", clip: "streak" },
+      { glyph: "◎", title: "Real data", desc: "A model of where people live, honestly labeled.", clip: "lights" },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/glowcount/screen-1.png",
+      alt: "Glowcount's reveal for Egypt: fireflies light up along the Nile, half of Egypt fits on just 0.74% of the land, and the score is 45",
+    },
+  },
+  {
+    slug: "ballaroundtheworld",
+    name: "Ball Around the World",
+    shortName: "Ball World",
+    category: "Games",
+    status: "coming-soon",
+    tagline: "A basketball dice board game.",
+    description:
+      "A basketball dice board game for iPhone. Roll around 60 courts, build each one, get your ball signed and hop to the next place. Free, with no ads.",
+    longDescription:
+      "Take one small basketball around the world, one court at a time. Roll the dice and hop around the court as Rookie, land on coins, card packs and sneakers, and spend your coins to build the court up. When it's finished, the Local who runs it signs your ball and you're off to the next place. There are three trips, 20 places on each and 60 courts in all, from a frozen lake to a hot-air balloon. Chance decides everything, and the odds are in the game.",
+    icon: "/assets/apps/ballaroundtheworld/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "—",
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Three trips around the world, 20 places and 60 courts",
+      "Five things to build on every court, each with three upgrades",
+      "60 Locals to meet, with 360 cards to collect",
+      "Quick hoop games of luck, and Rim Drop every 48 hours",
+      "The odds shown in the game",
+      "Play without a connection; follows Reduce Motion",
+    ],
+    privacyInfo: "No data collected",
+    platforms: ["iPhone"],
+    inAppPurchases: [
+      { name: "60 Rolls", price: "$0.99" },
+      { name: "340 Rolls", price: "$4.99" },
+      { name: "800 Rolls", price: "$9.99" },
+    ],
+    legal: { privacy: "/ballaroundtheworld/privacy", terms: "/ballaroundtheworld/terms" },
+    legalEffectiveDate: "December 29, 2026",
+    landingPath: "/ballaroundtheworld",
+    disclaimers: [
+      "Ball Around the World is a game of chance played for fun. It has no betting, and no cash or prizes with real value. It is not affiliated with or endorsed by any sports league, team, player or place.",
+    ],
+    accent: "#114FA0",
+    tint: "rgba(17,79,160,.12)",
+    iconBg: "#8FC4F5",
+    fallbackGlyph: "🏀",
+    lead: "Take your ball around the world.",
+    screenHeadline: "Roll, build, move on.",
+    showcaseFeatures: [
+      { glyph: "⚄", title: "Roll and hop", desc: "Land on it to grab it.", clip: "roll" },
+      { glyph: "⌂", title: "Build the court", desc: "Five things, three upgrades each.", clip: "build" },
+      { glyph: "✎", title: "Get it signed", desc: "Then it's on to the next place.", clip: "signed" },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/ballaroundtheworld/screen-1.jpg",
+      alt: "Ball Around the World: Rookie the basketball landing on coins and a shield on an arcade floor court",
+    },
+  },
+  {
+    slug: "lockin",
+    name: "LockIN",
+    shortName: "LockIN",
+    category: "Health & Fitness",
+    status: "live",
+    tagline: "Keep your easy runs easy, with a coach in your ear.",
+    description:
+      "A running coach for iPhone and Apple Watch that shows your heart-rate training zone and tells you, out loud, when you drift outside it.",
+    longDescription:
+      "LockIN uses your Apple Watch heart rate to show your training zone and tells you, out loud, when you drift outside it. Hear the cue, adjust your pace, and keep running. Seven coaches each have their own voice: Elise is free for everyone, and Premium adds Nova, Mark, Finn, Theo, June and Dez. Pick a plan for 5K, 10K, half marathon or marathon, or for building base, getting fit, learning to run, staying fit or coming back from a break. Replay your runs on a map, bring in past runs from Apple Health, and build an Apple Music mix that fits the length of your run.",
+    icon: "/assets/apps/lockin/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "4+", // matches the live App Store listing (checked 2026-11-17); the site said 9+ before 1.1
+    size: "62.4 MB",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Seven coaches, each with their own voice — Elise is free, Premium adds six more",
+      "Your heart rate against your personal training band, on Apple Watch and iPhone",
+      "Spoken cues through your iPhone when you drift outside your zone",
+      "A guided field test to help set your training zones",
+      "Plans for 5K, 10K, half marathon and marathon, or building base, getting fit, learning to run, staying fit, or coming back from a break",
+      "A workouts library, from easy runs with strides to hill repeats",
+      "Run history and Maps: replay a route and compare runs on the same loop",
+      "Apple Music mixes that fit the length of your run",
+      "Premium Health report: zone minutes, running efficiency, heart-rate recovery, resting heart rate, HRV and VO₂max over time",
+    ],
+    appStoreUrl: "https://apps.apple.com/us/app/lockin-zone-2-running/id6788562182",
+    privacyInfo: "Data not linked to you",
+    platforms: ["iPhone", "Apple Watch"],
+    usesAI: true,
+    aiNote: "Drafts playlists with on-device Apple Intelligence — nothing is sent to AI servers.",
+    subscription: {
+      name: "LockIN Premium",
+      period: "per month",
+      price: "$5.99",
+      note: "An annual plan ($39.99/year) and a one-time lifetime unlock ($99.99) are also available.",
+    },
+    privacyNotes: [
+      {
+        heading: "Health & workout data",
+        body: "With your permission, LockIN reads from Apple Health: heart rate, resting heart rate, heart rate variability, heart-rate recovery, VO₂max, steps, your workouts and their routes, and your date of birth. It uses them to coach you in real time, set your zones, bring in past runs and build your Health report, and it saves each run back to Apple Health as a workout. All of it stays in Apple Health and on your device — LockIN has no servers, and your health data is never transmitted to us or anyone else, and never used for advertising.",
+      },
+      {
+        heading: "Location",
+        body: "If you allow location access, LockIN records your route and pace with GPS during runs. Location is optional — coaching works without it — and routes are stored only on your device.",
+      },
+      {
+        heading: "Apple Music & AI mixes",
+        body: "If you connect Apple Music, LockIN plays your library and can draft playlists using Apple Intelligence, entirely on your device. Building a mix sends only catalog searches (like genre or song titles) to Apple Music — never your health, workout, or location data.",
+      },
+    ],
+    // 1.1 sends crash and hang reports to Sentry in Release builds
+    // (sendDefaultPii, screenshots and view hierarchy off; no analytics or ad SDKs).
+    privacyCollection: {
+      summary:
+        "LockIN keeps your health and training data on your devices; it only sends crash reports to Sentry.",
+      paragraphs: [
+        "LockIN has no accounts and no servers of its own. The one thing it sends is crash reports: when the app crashes or freezes, it sends a report to Sentry, our crash-reporting service, so we can find and fix the bug. A report contains technical details such as the device model, iOS version, app version and the steps inside the app that led to the crash. It never contains your health data, location, routes, name or email, and it is not linked to you or used for tracking or advertising. There are no analytics or advertising SDKs.",
+      ],
+      label: "Data Not Linked to You — Diagnostics",
+    },
+    legalEffectiveDate: "December 2, 2026", // LockIN 1.1: crash reporting via Sentry. Set to the day this goes live.
+    disclaimers: [
+      "LockIN is a fitness training tool, not a medical device. Heart-rate zones and coaching cues are general fitness guidance, not medical advice — consult a qualified physician before starting a new training program, especially if you have a heart condition.",
+    ],
+    legal: { privacy: "/apps/lockin/privacy", terms: "/apps/lockin/terms" },
+    landingPath: "/lockin",
+    accent: "#65A30D",
+    tint: "rgba(132,204,22,.13)",
+    iconBg: "#101509",
+    fallbackGlyph: "◉",
+    lead: "Keep your easy runs easy, with a coach in your ear.",
+    screenHeadline: "Stay in your zone.",
+    showcaseFeatures: [
+      { glyph: "∿", title: "Your zone, live", desc: "Your heart rate against your training band.", clip: "zone" },
+      { glyph: "◉", title: "Seven coaches", desc: "Elise is free. Premium adds six more.", clip: "coaches" },
+      { glyph: "▤", title: "A plan for your goal", desc: "From learning to run to the marathon.", clip: "plan" },
+    ],
+    // Runners watch the wrist, not the phone: the run itself is shown on the
+    // watch, and the phone shows the day's plan.
+    screen: {
+      kind: "image",
+      src: "/assets/apps/lockin/screen-1.png",
+      alt: "LockIN's Today screen: keep it easy, a 30-minute run in the 138–150 bpm band, and a Start today's run button",
+    },
+    watchScreen: {
+      src: "/assets/apps/lockin/watch-locked.png",
+      alt: "LockIN on Apple Watch mid-run: 144 bpm inside the 138–150 training band",
+    },
+  },
+  {
+    slug: "count21",
+    name: "Count21",
+    shortName: "Count21",
+    category: "Education",
+    status: "live",
+    tagline: "A clear idea. A little practice.",
+    description:
+      "A Hi-Lo card-counting trainer for iPhone and iPad — short lessons, focused drills, and a practice table that explains your decisions.",
+    longDescription:
+      "Count21 teaches blackjack card counting one skill at a time. Seven lessons take you from why counting works through Hi-Lo values, running and true count, basic strategy, deviations and betting concepts — each ending in a ten-question check. Five self-paced drills build fast recall, and a six-deck practice table reviews every decision, separating decision accuracy from whether you won the hand. Inspect the shoe, replay any shuffle seed, and export your hand history. Count21 is an educational simulation: no real-money play, no live-game tracking.",
+    icon: "/assets/apps/count21/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "18+",
+    size: "3.7 MB",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Seven Hi-Lo lessons, each ending in a ten-question check",
+      "Five drills: card values, running count, true count, basic strategy, deviations",
+      "Six-deck practice table (S17, DAS, late surrender) with a review of every decision",
+      "Count checks after each hand and optional strategy hints",
+      "Shoe inspection, reproducible shuffle seeds and CSV hand-history export",
+      "Accuracy, pace and practice-day tracking — all on your device",
+      "Dedicated iPhone and iPad layouts, light and dark appearance",
+    ],
+    appStoreUrl: "https://apps.apple.com/us/app/count21-blackjack-practice/id6815519440",
+    privacyInfo: "No data collected",
+    platforms: ["iPhone", "iPad"],
+    inAppPurchases: [{ name: "Count21 Complete (one-time)", price: "$14.99" }],
+    privacyNotes: [
+      {
+        heading: "Practice data",
+        body: "Lesson progress, drill results, hand history and preferences are stored only on your device. There is no Count21 account or cloud sync. Settings › Delete practice data removes them.",
+      },
+    ],
+    disclaimers: [
+      "Count21 is an educational simulation. It does not offer real-money gambling, track live games, or guarantee results. All practice cards are generated within the app.",
+    ],
+    legal: { privacy: "/count21/privacy", terms: "/apps/count21/terms" },
+    legalEffectiveDate: "September 22, 2026",
+    landingPath: "/count21",
+    accent: "#895600",
+    tint: "rgba(237,181,76,.16)",
+    iconBg: "#EDB54C",
+    fallbackGlyph: "♠",
+    lead: "Learn to count cards, one idea at a time.",
+    screenHeadline: "Learn the method.",
+    showcaseFeatures: [
+      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations.", clip: "lesson" },
+      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it.", clip: "drill" },
+      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly.", clip: "table" },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/count21/screen-1.png",
+      alt: "Count21 Learn screen showing three of seven Hi-Lo lessons complete and the True count lesson up next",
+    },
+  },
+  {
+    slug: "brighterstart",
+    name: "BrighterStart",
+    shortName: "BrighterStart",
+    category: "Productivity",
+    status: "live",
+    tagline: "The alarm that walks you into your day",
+    description:
+      "A wake-up app that doesn't stop at the alarm — dismissing it walks you straight into a guided morning routine.",
+    longDescription:
+      "BrighterStart is a wake-up app that doesn't stop at the alarm. Its alarm rings with Clock-level reliability — through silent mode and Focus — and turning it off starts your morning. After a quick wake-up task, BrighterStart walks you through a guided routine, one step at a time, mirrored to your Lock Screen and Dynamic Island. Built for anyone who wins the alarm and still loses the morning.",
+    icon: "/assets/apps/brighterstart/icon.png",
+    rating: 5.0,
+    ratingsCount: 1,
+    price: "Free",
+    ageRating: "9+", // recalculated 2026-08 under Apple's new questionnaire (Health or Wellness Topics)
+    size: "6.7 MB", // the live 1.0 build
+    developer: APP_STORE_SELLER,
+    features: [
+      "A reliable alarm that breaks through silent mode and Focus",
+      "Turn off the alarm and a guided, timed routine starts, one step at a time",
+      "Routine timeline on the Lock Screen and Dynamic Island",
+      "A wake-up check that rings again, for up to 45 minutes, if you fall back asleep",
+      "Wake-rhythm trends and a gentle wake-earlier goal",
+      "Guilt-free streaks — skip days don't break them",
+    ],
+    appStoreUrl: "https://apps.apple.com/us/app/brighterstart/id6745766308",
+    // 2.0 went to App Review on 2026-12-23 and releases by itself once approved.
+    // Remove this block that day, and update size, rating and ratingsCount.
+    upcoming: {
+      version: "2.0",
+      notes: "The all-new BrighterStart: a reliable alarm, a quick wake-up task, and a guided morning routine that starts the moment you're up.",
+      today: "Version 1.0 on the App Store is the original BrighterStart routines app.",
+    },
+    privacyInfo: "No data collected",
+    platforms: ["iPhone", "iPad"],
+    inAppPurchases: [
+      { name: "BrighterStart Yearly", price: "$39.99" },
+      { name: "BrighterStart Monthly", price: "$9.99" },
+      { name: "BrighterStart Lifetime", price: "$49.99" },
+    ],
+    subscription: {
+      name: "BrighterStart Yearly",
+      period: "per year",
+      price: "$39.99",
+      note: "Starts with a 14-day free trial. A monthly plan ($9.99/month) and a one-time Lifetime purchase ($49.99) are also available.",
+    },
+    // Privacy specifics (HealthKit, Screen Time blocker, camera/motion)
+    // live in the bespoke policy at /brighterstart/privacy.
+    disclaimers: [
+      "BrighterStart is a wellness and productivity tool, not a medical device or mental-health treatment. It does not diagnose, treat, or cure ADHD, insomnia, or any other condition, and it is not a substitute for advice from a qualified healthcare professional.",
+      "BrighterStart is built to ring dependably, but no app can ring on a phone that is powered off, out of battery, or where alarm permissions have been revoked. Don't rely on it as your only alarm in situations where missing a wake-up could put you or others at risk.",
+      "The evening app blocker is a self-management tool you turn on, configure, and can end yourself from inside the app. It is not a parental control and should not be relied on as one.",
+    ],
+    legal: { privacy: "/brighterstart/privacy", terms: "/brighterstart/terms" },
+    landingPath: "/brighterstart",
+    accent: "#AC471C",
+    tint: "rgba(238,115,59,.1)",
+    iconBg: "#E1F3FF",
+    fallbackGlyph: "☀",
+    lead: "The alarm that walks you into your day.",
+    screenHeadline: "Wake up — then keep going.",
+    showcaseFeatures: [
+      { glyph: "◔", title: "An alarm that means it", desc: "Rings through silent mode and Focus.", clip: "alarm" },
+      { glyph: "✓", title: "One thing at a time", desc: "A single step fills the screen, with its own timer.", clip: "steps" },
+      { glyph: "▷", title: "Straight into a routine", desc: "Dismissing the alarm starts your morning.", clip: "routine" },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/brighterstart/home-2-0.png",
+      alt: "BrighterStart Home showing the next wake time, 6:30, above a paper sun",
+    },
+  },
   {
     slug: "guiding-light",
     name: "Guiding Light",
@@ -162,9 +589,9 @@ export const APPS: AppEntry[] = [
     lead: "A daily verse, a private journal, and a gentle companion.",
     screenHeadline: "A quiet daily rhythm.",
     showcaseFeatures: [
-      { glyph: "✦", title: "Daily verse", desc: "Cited Scripture each morning, with room to respond." },
-      { glyph: "✎", title: "Private journal", desc: "Encrypted on your device, never sold, never mined." },
-      { glyph: "❍", title: "A gentle companion", desc: "Good questions — never easy answers." },
+      { glyph: "✦", title: "Daily verse", desc: "Cited Scripture each morning, with room to respond.", clip: "verse" },
+      { glyph: "✎", title: "Private journal", desc: "Encrypted on your device, never sold, never mined.", clip: "journal" },
+      { glyph: "❍", title: "A gentle companion", desc: "Good questions — never easy answers.", clip: "companion" },
     ],
     screen: {
       kind: "image",
@@ -173,64 +600,126 @@ export const APPS: AppEntry[] = [
     },
   },
   {
-    slug: "brighterstart",
-    name: "BrighterStart",
-    shortName: "BrighterStart",
-    category: "Productivity",
-    status: "live", // the original 1.0 listing; the all-new 2.0 shown here replaces it when it ships
-    tagline: "The alarm that walks you into your day",
+    // Slug stays `hoops-connect` so URLs and legal paths survive the rename.
+    slug: "hoops-connect",
+    name: "Hoops Slate", // renamed in-app July 2026; trademark check still pending
+    shortName: "Slate",
+    category: "Games",
+    status: "live",
+    tagline: "Six daily basketball puzzles",
     description:
-      "A wake-up app that doesn't stop at the alarm — dismissing it walks you straight into a guided morning routine.",
+      "A daily basketball puzzle suite: six quick games on one fresh slate, every day.",
     longDescription:
-      "BrighterStart is a wake-up app that doesn't stop at the alarm. Its alarm rings with Clock-level reliability — through silent mode and Focus — and clearing it takes a small mission: solve the math, take the steps, or prove you're up with a live photo checked entirely on your device. The moment you're up, BrighterStart walks you into a guided, one-step-at-a-time morning routine, mirrored to your Lock Screen and Dynamic Island. Built for anyone who wins the alarm and still loses the morning.",
-    icon: "/assets/apps/brighterstart/icon.png",
-    rating: 5.0,
-    ratingsCount: 1,
+      "Hoops Slate is a daily basketball puzzle suite in the spirit of the great newspaper games. Every day brings a fresh slate of six: Box Out (a crossword of player last names), Hoop Connections (group 16 names into four fours), Lineup (pin down the mystery player in eight guesses), Journey (name the player from their career path), Crossover (spot the odd one out), and HoopGrid (fill the 3×3). Build a daily streak by finishing any of today's puzzles, win or lose. Finish the slate to share a spoiler-free front page, or send a score link and compare a week with friends. It plays offline, with no account needed.",
+    icon: "/assets/apps/hoops-connect/icon.png",
+    rating: 0,
+    ratingsCount: 0,
     price: "Free",
-    ageRating: "9+", // recalculated 2026-08 under Apple's new questionnaire (Health or Wellness Topics)
-    size: "6.7 MB", // the live 1.0 build
+    ageRating: "4+",
+    size: "28.1 MB",
     developer: APP_STORE_SELLER,
     features: [
-      "A reliable alarm that breaks through silent mode and Focus",
-      "Dismissal missions: math, steps, or a live 'prove you're up' photo",
-      "Dismiss → a guided, timed morning routine, one step at a time",
-      "Routine timeline on the Lock Screen and Dynamic Island",
-      "A wake-up check that re-rings until you're actually up",
-      "Wake-rhythm trends and a gentle wake-earlier goal",
-      "Guilt-free streaks — skip days don't break them",
+      "Six daily games: Box Out, Hoop Connections, Lineup, Journey, Crossover, HoopGrid",
+      "One fresh hand-curated slate every day",
+      "Daily streaks for finishing any of today's puzzles, win or lose, and a career Box Score",
+      "Score links and leagues for comparing a week with friends",
+      "A spoiler-free front page to share when you finish the slate",
+      "The past 30 days, practice and themed Lineup collections with Pro",
+      "No ads, no account, and it plays offline",
     ],
-    appStoreUrl: "https://apps.apple.com/us/app/brighterstart/id6745766308",
-    upcoming: {
-      version: "2.0",
-      notes: "The all-new BrighterStart: a reliable alarm, wake-up missions, and a guided morning routine that starts the moment you're up.",
-      today: "Version 1.0 on the App Store is the original BrighterStart routines app.",
-    },
+    appStoreUrl: "https://apps.apple.com/us/app/hoop-slate/id6788613770",
     privacyInfo: "No data collected",
-    platforms: ["iPhone", "iPad"],
-    // Privacy specifics (HealthKit, Screen Time blocker, camera/motion, iCloud)
-    // live in the bespoke policy at /brighterstart/privacy.
+    platforms: ["iPhone"],
+    subscription: {
+      name: "Hoops Slate Pro",
+      period: "per month",
+      price: "$2.99",
+      note: "An annual plan ($9.99/year) and a one-time Lifetime unlock ($24.99) are also available.",
+    },
     disclaimers: [
-      "BrighterStart is a wellness and productivity tool, not a medical device or mental-health treatment. It does not diagnose, treat, or cure ADHD, insomnia, or any other condition, and it is not a substitute for advice from a qualified healthcare professional.",
-      "BrighterStart is built to ring dependably, but no app can ring on a phone that is powered off, out of battery, or where alarm permissions have been revoked. Don't rely on it as your only alarm in situations where missing a wake-up could put you or others at risk.",
-      "The evening app blocker is a self-management tool you turn on, configure, and can end yourself from inside the app. It is not a parental control and should not be relied on as one.",
+      "Hoops Slate is an independent puzzle game. It is not affiliated with, endorsed by, or sponsored by the NBA or any team, league, or player. Player names and factual sports information are used solely for informational and puzzle purposes.",
     ],
-    legal: { privacy: "/brighterstart/privacy", terms: "/brighterstart/terms" },
-    landingPath: "/brighterstart",
-    accent: "#FF8A3D",
-    tint: "rgba(255,138,61,.12)",
-    iconBg: "#FFE9DA",
-    fallbackGlyph: "☀",
-    lead: "The alarm that walks you into your day.",
-    screenHeadline: "Wake up — then keep going.",
+    legal: { privacy: "/hoopsconnect/privacy", terms: "/apps/hoops-connect/terms" },
+    landingPath: "/hoopsconnect",
+    accent: "#D2742E",
+    tint: "rgba(210,116,46,.12)",
+    iconBg: "#f4f3f0",
+    fallbackGlyph: "🏀",
+    lead: "Six daily basketball puzzles, one slate.",
+    screenHeadline: "One slate a day.",
     showcaseFeatures: [
-      { glyph: "◔", title: "An alarm that means it", desc: "Rings through silent mode and Focus." },
-      { glyph: "✓", title: "Prove you're up", desc: "Math, steps, or a live photo — no snooze spiral." },
-      { glyph: "▷", title: "Straight into a routine", desc: "Dismissing the alarm starts your morning." },
+      { glyph: "◎", title: "Six daily games", desc: "Now with Box Out, a crossword of player names.", clip: "crossword" },
+      { glyph: "≡", title: "Hand-curated", desc: "Every slate checked against the record books.", clip: "connections" },
+      { glyph: "↗", title: "Challenge friends", desc: "Send a score link and compare the week.", clip: "friends" },
     ],
     screen: {
       kind: "image",
-      src: "/assets/apps/brighterstart/screen-1.png",
-      alt: "BrighterStart's home screen with a 6:28 weekday alarm, wake-rhythm chart, and morning routine",
+      src: "/assets/apps/hoops-connect/home-1-1.png",
+      alt: "Hoops Slate's home screen with today's six games: Lineup, Connections, Journey, Crossover, HoopGrid and Box Out",
+    },
+  },
+  {
+    slug: "passphoto",
+    name: "PassPhoto", // passport photos only since 2026-12-21; copy follows specs/01-product-spec.md in the app repo
+    shortName: "PassPhoto",
+    category: "Photography",
+    status: "coming-soon",
+    hidden: true, // Its sample photo looks wrong; bring it back with a better one (Ryan, 2026-12-29)
+    tagline: "US passport photos, checked on your iPhone",
+    description:
+      "Your real photo, checked against US passport rules before you save or print it.",
+    longDescription:
+      "PassPhoto takes and checks US passport photos. Cues on screen and out loud help you line up, then it counts down and takes the photo. It measures head height, background, light, focus and tilt against the US rules, and tells you how to fix what doesn't pass. Your photo is cropped, straightened and resized, and never edited, because passport photos can't be. Save a digital file for renewing online, or a 4×6 sheet with two exact 2×2 inch photos. Everything happens on your iPhone, and nothing is uploaded.",
+    icon: "/assets/apps/passphoto/icon.png",
+    rating: 0,
+    ratingsCount: 0,
+    price: "Free",
+    ageRating: "4+",
+    size: "—",
+    developer: APP_STORE_SELLER,
+    features: [
+      "Cues on screen and out loud, with a countdown when you're lined up",
+      "Checks head height, background, light, focus, tilt and more, with a fix for each",
+      "Tips for adults, children and babies",
+      "Cropped, straightened and resized only, never edited",
+      "A digital file for renewing online",
+      "A 4×6 sheet with two exact 2×2 inch photos and a ruler to check the print",
+      "Free to check a photo. $7.99 once to save or print, with no subscription",
+      "Photos are never uploaded",
+    ],
+    privacyInfo: "No data collected",
+    platforms: ["iPhone"],
+    // $7.99 is Ryan's pick of 2026-12-29. Set the same price in App Store Connect before launch.
+    inAppPurchases: [{ name: "PassPhoto Unlock (one-time)", price: "$7.99" }],
+    privacyNotes: [
+      {
+        heading: "Your photos",
+        body: "Photos are taken, checked and prepared entirely on your iPhone. Nothing you take or choose is ever uploaded. Photos you finish stay in the app on your iPhone until you delete them, and are saved to your photo library only when you ask.",
+      },
+      {
+        heading: "Camera",
+        body: "The camera is used only to take your photo, with live framing guidance computed on-device. Camera frames are analyzed in the moment and never stored or transmitted.",
+      },
+    ],
+    disclaimers: [
+      "PassPhoto checks photos against the published US passport photo rules, but the State Department makes the final decision. PassPhoto is an independent app and is not affiliated with any government agency.",
+    ],
+    legal: { privacy: "/apps/passphoto/privacy", terms: "/apps/passphoto/terms" },
+    accent: "#3B6FD4",
+    tint: "rgba(59,111,212,.12)",
+    iconBg: "#E4ECFA",
+    fallbackGlyph: "▣",
+    lead: "Your real photo, checked against US passport rules.",
+    screenHeadline: "Frame. Check. Print.",
+    showcaseFeatures: [
+      { glyph: "◎", title: "Live coaching", desc: "Cues on screen and out loud, then a countdown." },
+      { glyph: "✓", title: "Checked, never edited", desc: "Head height, background, light and more." },
+      { glyph: "▣", title: "Never uploaded", desc: "Every pixel processed on your iPhone." },
+    ],
+    screen: {
+      kind: "image",
+      src: "/assets/apps/passphoto/review-1-0.png",
+      alt: "PassPhoto's review screen: a sample photo that passes every check, with its head height measured at 1.18 inches",
     },
   },
   {
@@ -298,9 +787,9 @@ export const APPS: AppEntry[] = [
     lead: "One proverb a day, beautifully set.",
     screenHeadline: "A small daily pause.",
     showcaseFeatures: [
-      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one idea at a time." },
-      { glyph: "✎", title: "Journal & favorites", desc: "Keep what resonates, privately." },
-      { glyph: "—", title: "No feeds", desc: "Just a moment to think." },
+      { glyph: "✦", title: "A verse a day", desc: "365 proverbs, one idea at a time.", clip: "verse" },
+      { glyph: "✎", title: "Journal & favorites", desc: "Keep what resonates, privately.", clip: "favorite" },
+      { glyph: "—", title: "No feeds", desc: "Just a moment to think.", clip: "reflect" },
     ],
     screen: {
       kind: "image",
@@ -308,285 +797,15 @@ export const APPS: AppEntry[] = [
       alt: "Daily Proverb's Today screen with a Proverbs verse, reading streak, and saved reflection",
     },
   },
-  {
-    slug: "lockin",
-    name: "LockIN",
-    shortName: "LockIN",
-    category: "Health & Fitness",
-    status: "live",
-    tagline: "Run smarter. Stay locked in.",
-    description:
-      "A Zone 2–first running coach for iPhone and Apple Watch that keeps your easy runs actually easy.",
-    longDescription:
-      "LockIN is a Zone 2–first running coach. It calibrates a personal easy-effort heart-rate band, then keeps you inside it while you run — a live band chart on your wrist, gentle haptics, and a voice that says 'ease up' before you drift. An adaptive 80/20 plan builds toward your goal (5K to marathon, or just a solid base), and every run is scored by minutes in zone, not pace. Music comes along too: Apple Music with coaching cues ducked over your mix, and on-device AI playlists matched to your effort.",
-    icon: "/assets/apps/lockin/icon.png",
-    rating: 0,
-    ratingsCount: 0,
-    price: "Free",
-    ageRating: "4+", // matches the live App Store listing (checked 2026-11-17); the site said 9+ before 1.1
-    size: "17 MB",
-    developer: APP_STORE_SELLER,
-    features: [
-      "Live heart-rate coaching on 'The Line' — your personal Zone 2 band",
-      "Voice cues and directional haptics when you drift high or low",
-      "Personalized zone calibration, with three methods and manual override",
-      "Adaptive 80/20 training plans, from 5K to marathon",
-      "A full Apple Watch app that mirrors live to your iPhone",
-      "Runs scored by minutes in zone — not pace",
-      "Apple Music with coaching-cue ducking and on-device AI mixes",
-    ],
-    appStoreUrl: "https://apps.apple.com/us/app/lockin-zone-2-running/id6788562182",
-    privacyInfo: "Data not linked to you",
-    platforms: ["iPhone", "Apple Watch"],
-    usesAI: true,
-    aiNote: "Drafts playlists with on-device Apple Intelligence — nothing is sent to AI servers.",
-    subscription: {
-      name: "LockIN Premium",
-      period: "per month",
-      price: "$5.99",
-      note: "An annual plan ($39.99/year) and a one-time lifetime unlock ($99.99) are also available.",
-    },
-    privacyNotes: [
-      {
-        heading: "Health & workout data",
-        body: "With your permission, LockIN reads from Apple Health: heart rate, resting heart rate, heart rate variability, heart-rate recovery, VO₂max, steps, your workouts and their routes, and your date of birth. It uses them to coach you in real time, set your zones, bring in past runs and build your Health report, and it saves each run back to Apple Health as a workout. All of it stays in Apple Health and on your device — LockIN has no servers, and your health data is never transmitted to us or anyone else, and never used for advertising.",
-      },
-      {
-        heading: "Location",
-        body: "If you allow location access, LockIN records your route and pace with GPS during runs. Location is optional — coaching works without it — and routes are stored only on your device.",
-      },
-      {
-        heading: "Apple Music & AI mixes",
-        body: "If you connect Apple Music, LockIN plays your library and can draft playlists using Apple Intelligence, entirely on your device. Building a mix sends only catalog searches (like genre or song titles) to Apple Music — never your health, workout, or location data.",
-      },
-    ],
-    // 1.1 sends crash and hang reports to Sentry in Release builds
-    // (sendDefaultPii, screenshots and view hierarchy off; no analytics or ad SDKs).
-    privacyCollection: {
-      summary:
-        "LockIN keeps your health and training data on your devices; it only sends crash reports to Sentry.",
-      paragraphs: [
-        "LockIN has no accounts and no servers of its own. The one thing it sends is crash reports: when the app crashes or freezes, it sends a report to Sentry, our crash-reporting service, so we can find and fix the bug. A report contains technical details such as the device model, iOS version, app version and the steps inside the app that led to the crash. It never contains your health data, location, routes, name or email, and it is not linked to you or used for tracking or advertising. There are no analytics or advertising SDKs.",
-      ],
-      label: "Data Not Linked to You — Diagnostics",
-    },
-    legalEffectiveDate: "December 2, 2026", // LockIN 1.1: crash reporting via Sentry. Set to the day this goes live.
-    disclaimers: [
-      "LockIN is a fitness training tool, not a medical device. Heart-rate zones and coaching cues are general fitness guidance, not medical advice — consult a qualified physician before starting a new training program, especially if you have a heart condition.",
-    ],
-    legal: { privacy: "/apps/lockin/privacy", terms: "/apps/lockin/terms" },
-    landingPath: "/lockin",
-    accent: "#65A30D",
-    tint: "rgba(132,204,22,.13)",
-    iconBg: "#101509",
-    fallbackGlyph: "◉",
-    lead: "A Zone 2 running coach on your wrist.",
-    screenHeadline: "Stay in the zone.",
-    showcaseFeatures: [
-      { glyph: "∿", title: "The Line", desc: "Your live heart rate against your easy band." },
-      { glyph: "◉", title: "Gentle cues", desc: "A voice and a tap before you drift." },
-      { glyph: "▤", title: "80/20 plan", desc: "Scored by minutes in zone, not pace." },
-    ],
-    // Runners watch the wrist, not the phone: the run itself is shown on the
-    // watch, and the phone shows the day's plan.
-    screen: {
-      kind: "image",
-      src: "/assets/apps/lockin/screen-1.png",
-      alt: "LockIN's Today screen: keep it easy, a 30-minute run in the 138–150 bpm Zone 2 band, and a Start today's run button",
-    },
-    watchScreen: {
-      src: "/assets/apps/lockin/watch-locked.png",
-      alt: "LockIN on Apple Watch mid-run: 144 bpm locked inside the 138–150 target band",
-    },
-  },
-  {
-    slug: "count21",
-    name: "Count21",
-    shortName: "Count21",
-    category: "Education",
-    status: "live",
-    tagline: "A clear idea. A little practice.",
-    description:
-      "A Hi-Lo card-counting trainer for iPhone and iPad — short lessons, focused drills, and a practice table that explains your decisions.",
-    longDescription:
-      "Count21 teaches blackjack card counting one skill at a time. Seven lessons take you from why counting works through Hi-Lo values, running and true count, basic strategy, deviations and betting concepts — each ending in a ten-question check. Five self-paced drills build fast recall, and a six-deck practice table reviews every decision, separating decision accuracy from whether you won the hand. Inspect the shoe, replay any shuffle seed, and export your hand history. Count21 is an educational simulation: no real-money play, no live-game tracking.",
-    icon: "/assets/apps/count21/icon.png",
-    rating: 0,
-    ratingsCount: 0,
-    price: "Free",
-    ageRating: "18+",
-    size: "3.7 MB",
-    developer: APP_STORE_SELLER,
-    features: [
-      "Seven Hi-Lo lessons, each ending in a ten-question check",
-      "Five drills: card values, running count, true count, basic strategy, deviations",
-      "Six-deck practice table (S17, DAS, late surrender) with a review of every decision",
-      "Count checks after each hand and optional strategy hints",
-      "Shoe inspection, reproducible shuffle seeds and CSV hand-history export",
-      "Accuracy, pace and practice-day tracking — all on your device",
-      "Dedicated iPhone and iPad layouts, light and dark appearance",
-    ],
-    appStoreUrl: "https://apps.apple.com/us/app/count21-blackjack-practice/id6815519440",
-    privacyInfo: "No data collected",
-    platforms: ["iPhone", "iPad"],
-    inAppPurchases: [{ name: "Count21 Complete (one-time)", price: "$14.99" }],
-    privacyNotes: [
-      {
-        heading: "Practice data",
-        body: "Lesson progress, drill results, hand history and preferences are stored only on your device. There is no Count21 account or cloud sync. Settings › Delete practice data removes them.",
-      },
-    ],
-    disclaimers: [
-      "Count21 is an educational simulation. It does not offer real-money gambling, track live games, or guarantee results. All practice cards are generated within the app.",
-    ],
-    legal: { privacy: "/count21/privacy", terms: "/apps/count21/terms" },
-    legalEffectiveDate: "September 22, 2026",
-    landingPath: "/count21",
-    accent: "#895600",
-    tint: "rgba(237,181,76,.16)",
-    iconBg: "#EDB54C",
-    fallbackGlyph: "♠",
-    lead: "Learn to count cards, one idea at a time.",
-    screenHeadline: "Learn the method.",
-    showcaseFeatures: [
-      { glyph: "①", title: "Seven lessons", desc: "From card values to deviations." },
-      { glyph: "±", title: "Five drills", desc: "Fast recall, with guidance when you need it." },
-      { glyph: "♠", title: "Practice table", desc: "Every decision reviewed, honestly." },
-    ],
-    screen: {
-      kind: "image",
-      src: "/assets/apps/count21/screen-1.png",
-      alt: "Count21 Learn screen showing three of seven Hi-Lo lessons complete and the True count lesson up next",
-    },
-  },
-  {
-    // Slug stays `hoops-connect` so URLs and legal paths survive the rename.
-    slug: "hoops-connect",
-    name: "Hoops Slate", // renamed in-app July 2026; trademark check still pending
-    shortName: "Slate",
-    category: "Games",
-    status: "live",
-    tagline: "Five daily basketball puzzles",
-    description:
-      "A daily NBA puzzle suite — five quick games on one fresh slate, every day.",
-    longDescription:
-      "Hoops Slate is a daily basketball puzzle suite in the spirit of the great newspaper games. Every day brings a fresh slate of five: Hoop Connections (group 16 names into four fours), Lineup (pin down the mystery player in eight guesses), Journey (name the player from their career path), Crossover (spot the odd one out), and HoopGrid (fill the 3×3). Build wins-only streaks, watch your Box Score grow, and share your grids — all offline, no account needed.",
-    icon: "/assets/apps/hoops-connect/icon.png",
-    rating: 0,
-    ratingsCount: 0,
-    price: "Free",
-    ageRating: "4+",
-    size: "2.9 MB",
-    developer: APP_STORE_SELLER,
-    features: [
-      "Five daily games: Hoop Connections, Lineup, Journey, Crossover, HoopGrid",
-      "One fresh hand-curated slate every day",
-      "Wins-only streaks and a career Box Score of your stats",
-      "Emoji share grids for every game",
-      "A 30-day puzzle archive for subscribers",
-      "Fully offline — no account, no waiting",
-    ],
-    appStoreUrl: "https://apps.apple.com/us/app/hoop-slate/id6788613770",
-    privacyInfo: "No data collected",
-    platforms: ["iPhone"],
-    subscription: {
-      name: "Hoops Slate Pro",
-      period: "per month",
-      price: "$2.99",
-      note: "A one-time Lifetime unlock ($24.99) is also available.",
-    },
-    disclaimers: [
-      "Hoops Slate is an independent puzzle game. It is not affiliated with, endorsed by, or sponsored by the NBA or any team, league, or player. Player names and factual sports information are used solely for informational and puzzle purposes.",
-    ],
-    legal: { privacy: "/hoopsconnect/privacy", terms: "/apps/hoops-connect/terms" },
-    landingPath: "/hoopsconnect",
-    accent: "#D2742E",
-    tint: "rgba(210,116,46,.12)",
-    iconBg: "#f4f3f0",
-    fallbackGlyph: "🏀",
-    lead: "Five daily basketball puzzles, one slate.",
-    screenHeadline: "One slate a day.",
-    showcaseFeatures: [
-      { glyph: "◎", title: "Five daily games", desc: "Connections, Lineup, Journey, Crossover, HoopGrid." },
-      { glyph: "≡", title: "Hand-curated", desc: "Every slate checked against the record books." },
-      { glyph: "↗", title: "Streaks & Box Score", desc: "Keep your run going, share the grid." },
-    ],
-    screen: {
-      kind: "image",
-      src: "/assets/apps/hoops-connect/screen-1.png",
-      alt: "Hoops Slate's daily challenge screen listing Hoop Connections, Lineup, Journey, Crossover, and HoopGrid",
-    },
-  },
-  {
-    slug: "passphoto",
-    name: "PassPhoto", // EDITABLE — rebrand planned before release (headshot pivot)
-    shortName: "PassPhoto",
-    category: "Photography",
-    status: "coming-soon",
-    tagline: "Passport photos & headshots, entirely on your iPhone",
-    description:
-      "Compliant passport photos and clean professional headshots — captured, checked, and finished on-device.",
-    longDescription:
-      "PassPhoto turns your iPhone into a photo booth that knows the rules. Live camera coaching guides you into frame, an on-device compliance engine checks head size, background, and lighting against published requirements, and one tap renders a finished photo — a US passport or visa photo, a LinkedIn or résumé headshot, or a clean profile picture. Export digital sizes or a printable 4×6 sheet. It's a real photo of the real you: everything is processed on your iPhone, never uploaded, never synthesized.",
-    icon: "/assets/apps/passphoto/icon.png",
-    rating: 0,
-    ratingsCount: 0,
-    price: "Free",
-    ageRating: "4+",
-    size: "—",
-    developer: APP_STORE_SELLER,
-    features: [
-      "Live camera coaching with auto-capture when you're framed right",
-      "Compliance checks: head size, background, lighting, and more",
-      "Styles for passport, US visa, LinkedIn, résumé, and profile photos",
-      "Background replacement — white, studio gray, or a soft gradient",
-      "Digital exports plus a printable 4×6 sheet with cut lines",
-      "Restyle any photo into another format without retaking it",
-      "100% on-device — photos are never uploaded",
-    ],
-    privacyInfo: "No data collected",
-    platforms: ["iPhone"],
-    inAppPurchases: [
-      { name: "PassPhoto Unlock", price: "$12.99" }, // EDITABLE — pre-release pricing
-    ],
-    privacyNotes: [
-      {
-        heading: "Your photos",
-        body: "Photos are captured, checked, and rendered entirely on your iPhone. The app contains no networking code at all — nothing you shoot or import is ever uploaded, and finished photos are saved to your photo library only when you ask.",
-      },
-      {
-        heading: "Camera",
-        body: "The camera is used only to take your photo, with live framing guidance computed on-device. Camera frames are analyzed in the moment and never stored or transmitted.",
-      },
-    ],
-    disclaimers: [
-      "PassPhoto checks photos against published government and platform guidelines, but final acceptance is always decided by the issuing authority. PassPhoto is an independent app and is not affiliated with any government agency.",
-    ],
-    legal: { privacy: "/apps/passphoto/privacy", terms: "/apps/passphoto/terms" },
-    accent: "#3B6FD4",
-    tint: "rgba(59,111,212,.12)",
-    iconBg: "#E4ECFA",
-    fallbackGlyph: "▣",
-    lead: "Passport photos done right, on-device.",
-    screenHeadline: "Frame. Check. Print.",
-    showcaseFeatures: [
-      { glyph: "◎", title: "Live coaching", desc: "Guided into frame, captured automatically." },
-      { glyph: "✓", title: "Compliance checks", desc: "Head size, background, lighting — verified." },
-      { glyph: "▣", title: "Never uploaded", desc: "Every pixel processed on your iPhone." },
-    ],
-    screen: {
-      kind: "image",
-      src: "/assets/apps/passphoto/screen-1.png",
-      alt: "PassPhoto style picker offering passport, visa, LinkedIn, résumé, and profile photo formats",
-    },
-  },
 
+  // ——— Not on the home page; detail and legal pages stay up ———
   {
     slug: "hoopstrivia2",
     name: "Hoops Trivia 2.0",
     shortName: "Hoops 2.0",
     category: "Games",
     status: "coming-soon",
+    featured: false, // Ball Around the World took its place on the home page (Ryan, 2026-12-29)
     tagline: "Know the game. Build your court.",
     description:
       "A new basketball board game: roll through the neighborhood, answer trivia, build your court and put together your team. Coming soon for iPhone and iPad.",
@@ -632,69 +851,6 @@ export const APPS: AppEntry[] = [
       alt: "Hoops Trivia 2.0 development build showing two orange dice, the basketball mascot and a neighborhood board around a home court",
     },
   },
-
-  {
-    slug: "kartfuffle",
-    name: "Kartfuffle",
-    shortName: "Kartfuffle",
-    category: "Games",
-    status: "coming-soon",
-    featured: false, // switch on at launch: needs a scene in scenes.ts and an orbit position
-    tagline: "Race the people next to you",
-    description:
-      "Kart racing for two to four people on nearby iPhones, with a secret mission for everyone and a 48-race story to play alone.",
-    longDescription:
-      "Kartfuffle puts two to four nearby iPhones in the same kart race. One person hosts, everyone else taps Join, and there's no internet or account needed. Every racer gets a secret mission, and after the podium one of them is shown on every screen. On your own, race the computer in six worlds or play the 48-race story of Nell and the League of Terrible Inventions.",
-    icon: "/assets/apps/kartfuffle/icon.png",
-    rating: 0,
-    ratingsCount: 0,
-    price: "Free",
-    ageRating: "9+", // App Store Connect's result, 2026-12-29 (12+ in Vietnam)
-    size: "—",
-    developer: APP_STORE_SELLER,
-    features: [
-      "Two to four people race on nearby iPhones, with no internet or accounts",
-      "A secret mission for every racer, worth bonus points",
-      "Quick Race in six worlds: Island, Mountain, Space, River, Snow and Reef",
-      "A 48-race story across 14 worlds, with short animated films",
-      "Four inventors to drive as, all at the same speed",
-      "Paint, numbers, stickers, gear and suits for your kart",
-      "No ads, chat, strangers or tracking",
-    ],
-    privacyInfo: "No data collected",
-    platforms: ["iPhone"],
-    // The two one-time purchases are left out until launch, so no price shows on the site.
-    // At launch add inAppPurchases: "Kartfuffle Party Pass" and "Kartfuffle Full Game", with their prices.
-    privacyNotes: [
-      {
-        heading: "Local Network",
-        body: "With your permission, Kartfuffle uses the local network to find and talk to iPhones in the same race. Your player name, driver, kart look and kart position go only to the phones in that race, and never to us.",
-      },
-    ],
-    legal: { privacy: "/kartfuffle/privacy", terms: "/kartfuffle/terms" },
-    landingPath: "/kartfuffle",
-    legalEffectiveDate: "December 29, 2026",
-    accent: "#0F6E6A",
-    tint: "rgba(15,110,106,.12)",
-    iconBg: "#17A9A6",
-    fallbackGlyph: "⚑",
-    lead: "Race the people next to you.",
-    screenHeadline: "Everyone has a secret.",
-    showcaseFeatures: [
-      { glyph: "⚑", title: "Same room, same race", desc: "Two to four iPhones, side by side. No internet." },
-      { glyph: "?", title: "Secret missions", desc: "Only you can see yours, until the end." },
-      { glyph: "✦", title: "48 story races", desc: "Four inventors and a lot of bad ideas." },
-    ],
-    screen: {
-      kind: "image",
-      // A Simulator capture of a real Island race, December 29, 2026.
-      // It is landscape, so the portrait phone on /apps/kartfuffle crops to the middle.
-      src: "/assets/apps/kartfuffle/screen-1.webp",
-      alt: "Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them",
-    },
-  },
-
-  // ——— Live but no longer featured on the home page ———
   {
     slug: "hoops-trivia",
     name: "Hoops Trivia",
@@ -743,11 +899,16 @@ export const APPS: AppEntry[] = [
   },
 ];
 
+/** Every app the site lists. */
+export const APPS: AppEntry[] = CATALOG.filter((a) => !a.hidden);
+/** next.config.ts sends these pages to the home page for now. */
+export const HIDDEN_APPS: AppEntry[] = CATALOG.filter((a) => a.hidden);
+
 /** Apps shown in the home showcase, phone grid, and studio links. */
 export const FEATURED_APPS: AppEntry[] = APPS.filter((a) => a.featured !== false);
 
 export function getApp(slug: string): AppEntry | undefined {
-  return APPS.find((a) => a.slug === slug);
+  return CATALOG.find((a) => a.slug === slug);
 }
 
 /** "Version 2.0 coming soon" for apps whose screenshots show an unreleased update. */
