@@ -41,6 +41,8 @@ export default function BallAroundTheWorldSupportPage() {
         <p>No. Chance decides everything. There&rsquo;s nothing to aim or time, and tapping sooner or later doesn&rsquo;t change what you get.</p>
         <h3 id="what-can-i-buy" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">What can I buy?</h3>
         <p>Only rolls: 60 for $0.99, 340 for $4.99, 800 for $9.99 or 1,800 for $19.99 in the US, and a one-time welcome offer of 200 for $1.99. The first time you buy each of the four sizes, it brings 50% more. The App Store shows your local price. Cards and coins can&rsquo;t be bought, and there are no ads or subscriptions.</p>
+        <h3 id="why-can-t-i-buy-rolls" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Why can&rsquo;t I buy rolls?</h3>
+        <p>We don&rsquo;t sell them in Washington State. The shop checks roughly where you are each time it opens, and in the US it asks you one question before your first purchase. If it can&rsquo;t tell, for example with a VPN on or no signal, the packs stay hidden. Try again on another connection. If you pressed the wrong answer, the game asks again after 90 days. The free rolls keep coming either way.</p>
         <h3 id="what-are-the-odds" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">What are the odds?</h3>
         <p>They&rsquo;re in the game. Tap your rolls, then THE ODDS. Buying rolls gives you more turns with the same odds.</p>
         <h3 id="i-bought-rolls-and-they-didn-t-come" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">I bought rolls and they didn&rsquo;t come</h3>
@@ -61,8 +63,8 @@ export default function BallAroundTheWorldSupportPage() {
         <p>Open MAP, tap the three lines at the top left, tap START OVER, then tap TAP AGAIN TO ERASE. This erases your progress on this iPhone and its iCloud copy, with any rolls you have left, bought ones too. You can&rsquo;t undo it.</p>
         <h3 id="how-do-i-turn-off-the-music-or-sound" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">How do I turn off the music or sound?</h3>
         <p>Open MAP and tap the three lines at the top left. SOUND and MUSIC each have a switch.</p>
-        <h3 id="how-do-i-turn-off-the-play-counts" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">How do I turn off the play counts?</h3>
-        <p>Open MAP and tap the three lines at the top left, then the switch beside SHARE ANONYMOUS PLAY COUNTS. They show us how far players get, not who they are.</p>
+        <h3 id="how-do-i-turn-the-play-counts-on-or-off" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">How do I turn the play counts on or off?</h3>
+        <p>Open MAP and tap the three lines at the top left, then the switch beside SHARE ANONYMOUS PLAY COUNTS. They&rsquo;re off unless you said yes. They show us how far players get, not who they are.</p>
         <h3 id="can-i-have-less-movement-on-screen" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Can I have less movement on screen?</h3>
         <p>Yes. Turn on Reduce Motion in Settings › Accessibility › Motion. The game follows it.</p>
         <h3 id="does-it-work-with-voiceover" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Does it work with VoiceOver?</h3>
