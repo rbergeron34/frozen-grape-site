@@ -56,7 +56,7 @@ const WORLDS = [
 const PROMISES = [
   { title: "Only the people near you", body: "No online play, strangers or chat." },
   { title: "No internet needed", body: "The iPhones talk straight to each other." },
-  { title: "Nothing collected", body: "No accounts, ads or tracking. Your progress stays on your iPhone." },
+  { title: "No accounts or ads", body: "No tracking either. Your progress stays on your iPhone." },
 ];
 
 export default function KartfufflePage() {

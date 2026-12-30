@@ -9,7 +9,7 @@ const EFFECTIVE_DATE = "December 29, 2026";
 export const metadata: Metadata = {
   title: "Kartfuffle — Privacy Policy",
   description:
-    "Kartfuffle collects no data: no account, ads, analytics or tracking. When you race together, the iPhones talk straight to each other.",
+    "No account, ads or tracking. Kartfuffle sends anonymous play counts you can turn off. When you race together, the iPhones talk straight to each other.",
   alternates: { canonical: "/kartfuffle/privacy" },
 };
 
@@ -26,11 +26,11 @@ export default function KartfufflePrivacyPage() {
         <h2 id="in-short" className={legalH2}>In short</h2>
         <ul className={legalUl}>
           <li>
-            Kartfuffle collects no data about you. There&rsquo;s no Kartfuffle account and no server of
-            ours.
+            There&rsquo;s no Kartfuffle account, and there are no ads or tracking.
           </li>
           <li>
-            No ads, no third-party analytics, no tracking.
+            The game sends us anonymous play counts, such as how many players finish a race with a
+            friend. They don&rsquo;t tell us who you are, and you can turn them off.
           </li>
           <li>
             When you race together, the phones talk straight to each other.
@@ -39,7 +39,8 @@ export default function KartfufflePrivacyPage() {
             Apple handles purchases. We never see your payment details.
           </li>
           <li>
-            App Store privacy label: <strong>Data Not Collected</strong>.
+            App Store privacy label: <strong>Data Not Linked to You</strong> (Purchases and Usage
+            Data).
           </li>
         </ul>
         <h2 id="what-stays-on-your-iphone" className={legalH2}>What stays on your iPhone</h2>
@@ -47,7 +48,8 @@ export default function KartfufflePrivacyPage() {
           Kartfuffle saves your player name, driver, kart look, story progress, best times,
           race record and settings on your iPhone. It remembers the names of up to eight friends
           you&rsquo;ve raced with. It also saves how many free races you&rsquo;ve hosted and whether
-          you have the Party Pass or the Full Game. We don&rsquo;t receive any of it. Depending on
+          you have the Party Pass or the Full Game, and notes which play counts (below) it has
+          already sent. We don&rsquo;t receive your saved game. Depending on
           your settings, it may be included in a device backup that Apple manages.
         </p>
         <h2 id="racing-with-friends" className={legalH2}>Racing with friends</h2>
@@ -63,7 +65,9 @@ export default function KartfufflePrivacyPage() {
             hosting, such as Nell. They don&rsquo;t see the name you typed.
           </li>
           <li>
-            <strong>To us:</strong> nothing. The race doesn&rsquo;t pass through a server.
+            <strong>To us:</strong> nothing about the race itself, which doesn&rsquo;t pass through a
+            server. The play counts below include that a race with friends was finished, but not who was
+            in it.
           </li>
         </ul>
         <p>
@@ -78,34 +82,63 @@ export default function KartfufflePrivacyPage() {
         </p>
         <h2 id="what-we-collect" className={legalH2}>What we collect</h2>
         <p>
-          Nothing. Kartfuffle has no advertising, analytics or tracking code. It doesn&rsquo;t collect
-          your name, email, location, contacts, advertising identifier or any other personal
-          information.
+          Anonymous play counts, and nothing else. They show us which parts of the game people reach,
+          so we can make it better.
+        </p>
+        <ul className={legalUl}>
+          <li>
+            <strong>What&rsquo;s sent:</strong> a few firsts, once each. They are: opening the game, coming back a day or a week later, finishing a race alone, finishing the fourth story race, tapping RACE WITH FRIENDS, finding another phone, finishing a race with friends, a rematch, a race with three or more people, seeing the purchase screen, tapping a price, and which purchase you make first. The game&rsquo;s version, the date you first opened it, and whether it&rsquo;s a test copy go with them.
+          </li>
+          <li>
+            <strong>What isn&rsquo;t:</strong> your player name, your friends&rsquo; names, your email address, Apple Account, location, or any ID for you or your iPhone. Each send has a random number made for that send alone, so we don&rsquo;t count it twice. We delete those numbers after about 30 days.
+          </li>
+          <li>
+            <strong>What we keep:</strong> totals, such as &ldquo;40 players finished a race with a friend&rdquo;. We can&rsquo;t tell which players they were. A few firsts can arrive together, but we add each one to its own total and don&rsquo;t keep that they came together.
+          </li>
+          <li>
+            <strong>What any connection shows:</strong> anything sent online shows the company that receives it your internet address, and details such as the app&rsquo;s version, the iPhone&rsquo;s software and its language. We don&rsquo;t save those with the counts, or use them to work out who or where you are.
+          </li>
+          <li>
+            <strong>Turning it off:</strong> on the home screen, tap the gear, then tap ANONYMOUS PLAY COUNTS ON so it says OFF. From then on the game doesn&rsquo;t note or send any.
+          </li>
+        </ul>
+        <p>
+          Kartfuffle has no advertising or tracking code. It doesn&rsquo;t collect your name, email,
+          location, contacts or advertising identifier.
         </p>
         <h2 id="purchases" className={legalH2}>Purchases</h2>
         <p>
           Apple processes the two optional purchases, the Party Pass and the Full Game. Kartfuffle
           reads Apple&rsquo;s signed record of them on your iPhone to know what to open. We never
-          receive your card details.{" "}
+          receive your card details. The play counts include which purchase came first, but not who made
+          it.{" "}
           <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" className={legalExt}>Apple&rsquo;s
           privacy policy</a> covers how Apple handles the payment. Buying and restoring need an
           internet connection.
         </p>
         <h2 id="third-parties" className={legalH2}>Third parties</h2>
         <p>
-          Kartfuffle sends no personal data to any company. Apple provides the App Store and in-app
-          purchases under its own privacy policy.
+          We don&rsquo;t sell the play counts or share them with advertisers. Two companies handle them
+          for us: Vercel, which runs our website and receives them, and Neon, which stores the totals.
+          Apple provides the App Store and in-app purchases under its own privacy policy. If
+          you&rsquo;ve chosen to share analytics with app developers in your iPhone&rsquo;s settings,
+          Apple may also send us crash reports and usage statistics that don&rsquo;t say who you are.
         </p>
         <h2 id="keeping-and-deleting-your-data" className={legalH2}>Keeping and deleting your data</h2>
         <p>
-          Your data stays on your iPhone until you delete Kartfuffle. Deleting the app deletes your
+          The play counts we hold are only totals. They don&rsquo;t say who anyone is, so there&rsquo;s
+          nothing about you for us to look up or delete, and they have no end date.
+        </p>
+        <p>
+          Your saved game stays on your iPhone until you delete Kartfuffle. Deleting the app deletes your
           progress, kart look and settings. A backup managed by Apple may keep a copy. Your purchases
           stay with your Apple Account.
         </p>
         <h2 id="children" className={legalH2}>Children</h2>
         <p>
-          Kartfuffle isn&rsquo;t in the App Store&rsquo;s Kids category. It doesn&rsquo;t collect
-          personal information from anyone, including children. It has no chat, ads or strangers.
+          Kartfuffle isn&rsquo;t in the App Store&rsquo;s Kids category. It doesn&rsquo;t ask
+          anyone, including children, for personal information, and the play counts don&rsquo;t say who
+          anyone is. It has no chat, ads or strangers.
         </p>
         <h2 id="if-you-email-us" className={legalH2}>If you email us</h2>
         <p>
