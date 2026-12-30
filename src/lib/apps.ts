@@ -286,7 +286,7 @@ const CATALOG: AppEntry[] = [
       "The odds shown in the game",
       "Play without a connection; follows Reduce Motion",
     ],
-    privacyInfo: "No data collected",
+    privacyInfo: "Data not linked to you",
     platforms: ["iPhone"],
     inAppPurchases: [
       { name: "60 Rolls", price: "$0.99" },
@@ -296,7 +296,7 @@ const CATALOG: AppEntry[] = [
       { name: "Welcome Offer (one-time)", price: "$1.99" },
     ],
     legal: { privacy: "/ballaroundtheworld/privacy", terms: "/ballaroundtheworld/terms" },
-    legalEffectiveDate: "December 29, 2026",
+    legalEffectiveDate: "December 30, 2026",
     landingPath: "/ballaroundtheworld",
     disclaimers: [
       "Ball Around the World is a game of chance played for fun. It has no betting, and no cash or prizes with real value. It is not affiliated with or endorsed by any sports league, team, player or place.",

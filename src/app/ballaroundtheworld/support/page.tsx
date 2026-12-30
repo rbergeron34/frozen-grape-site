@@ -61,6 +61,8 @@ export default function BallAroundTheWorldSupportPage() {
         <p>Open MAP, tap the three lines at the top left, tap START OVER, then tap TAP AGAIN TO ERASE. This erases your progress on this iPhone and its iCloud copy, with any rolls you have left, bought ones too. You can&rsquo;t undo it.</p>
         <h3 id="how-do-i-turn-off-the-music-or-sound" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">How do I turn off the music or sound?</h3>
         <p>Open MAP and tap the three lines at the top left. SOUND and MUSIC each have a switch.</p>
+        <h3 id="how-do-i-turn-off-the-play-counts" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">How do I turn off the play counts?</h3>
+        <p>Open MAP and tap the three lines at the top left, then the switch beside SHARE ANONYMOUS PLAY COUNTS. They show us how far players get, not who they are.</p>
         <h3 id="can-i-have-less-movement-on-screen" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Can I have less movement on screen?</h3>
         <p>Yes. Turn on Reduce Motion in Settings › Accessibility › Motion. The game follows it.</p>
         <h3 id="does-it-work-with-voiceover" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Does it work with VoiceOver?</h3>
@@ -68,7 +70,7 @@ export default function BallAroundTheWorldSupportPage() {
         <h3 id="can-i-make-the-text-bigger" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Can I make the text bigger?</h3>
         <p>A little. The game follows Text Size in Settings › Display &amp; Brightness, as far as each label has room.</p>
         <h3 id="does-it-work-offline" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Does it work offline?</h3>
-        <p>Yes. Only buying rolls and the iCloud copy need a connection.</p>
+        <p>Yes. Only buying rolls, the iCloud copy and the anonymous play counts need a connection.</p>
         <h3 id="what-do-i-need" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">What do I need?</h3>
         <p>An iPhone with iOS 27 or later. The game is in English.</p>
         <h2 id="troubleshooting" className={legalH2}>Troubleshooting</h2>
