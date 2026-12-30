@@ -292,6 +292,8 @@ const CATALOG: AppEntry[] = [
       { name: "60 Rolls", price: "$0.99" },
       { name: "340 Rolls", price: "$4.99" },
       { name: "800 Rolls", price: "$9.99" },
+      { name: "1,800 Rolls", price: "$19.99" },
+      { name: "Welcome Offer (one-time)", price: "$1.99" },
     ],
     legal: { privacy: "/ballaroundtheworld/privacy", terms: "/ballaroundtheworld/terms" },
     legalEffectiveDate: "December 29, 2026",
