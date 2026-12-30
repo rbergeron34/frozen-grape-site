@@ -95,9 +95,9 @@ const QA: { q: string; a: ReactNode }[] = [
     a: (
         <>
           <p>
-            Each racer gets a private goal, such as finishing ahead of someone or taking two jumps.
-            Doing it adds three points to your finish. After the race, one player&rsquo;s mission is
-            shown to everyone.
+            In Quick Race and races with friends, each racer gets a private goal, such as finishing
+            ahead of someone or taking two jumps. Doing it adds three points to your finish. On the
+            podium, one player&rsquo;s mission is shown to everyone. SCORES shows them all.
           </p>
         </>
     ),
@@ -151,7 +151,7 @@ const QA: { q: string; a: ReactNode }[] = [
     a: (
         <>
           <p>
-            A free hosted race is used only when a friend finishes it on their own iPhone. If your
+            A free hosted race is used only when a friend finishes it on their own iPhone. If every
             friend drops out, or you race only computer karts, it isn&rsquo;t used.
           </p>
         </>

@@ -169,7 +169,7 @@ const CATALOG: AppEntry[] = [
     privacyNotes: [
       {
         heading: "Local Network",
-        body: "With your permission, Kartfuffle uses the local network to find and talk to iPhones in the same race. Your player name, driver, kart look and kart position go only to the phones in that race, and never to us.",
+        body: "With your permission, Kartfuffle uses the local network to show a race you host to nearby iPhones, find races, and talk to the iPhones in your race. Your player name, driver, kart look, race record, up to three names of friends you've raced with most, kart position and race results go only to the phones in that race, and never to us. Phones looking for a race see only the host's driver.",
       },
     ],
     legal: { privacy: "/kartfuffle/privacy", terms: "/kartfuffle/terms" },
