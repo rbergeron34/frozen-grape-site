@@ -113,7 +113,7 @@ export default function BallAroundTheWorldPage() {
           <h2>Free, with no ads.</h2>
           <p className="batw-body">
             Rolls come back by themselves, five every 30 minutes up to 50. If you&rsquo;d like more, you can buy
-            them. Cards and coins aren&rsquo;t for sale. There&rsquo;s no account, and we don&rsquo;t collect any data.
+            them. Cards and coins aren&rsquo;t for sale. There&rsquo;s no account, and nothing that tells us who you are.
           </p>
           <ul className="batw-prices">
             {app.inAppPurchases!.map((p) => (
