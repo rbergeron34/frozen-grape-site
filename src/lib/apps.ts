@@ -136,17 +136,17 @@ const CATALOG: AppEntry[] = [
   // ——— On the home page, most impressive and unique first ———
   // Ryan's choice of order, 2026-12-29. The ranking itself is a judgment call.
   {
-    slug: "kartfuffle",
-    name: "Kartfuffle",
-    shortName: "Kartfuffle",
+    slug: "kartraption",
+    name: "Kartraption",
+    shortName: "Kartraption",
     category: "Games",
     status: "coming-soon",
     tagline: "Race the people next to you",
     description:
       "Kart racing for two to four people on nearby iPhones, with a secret mission for everyone and a 48-race story to play alone.",
     longDescription:
-      "Kartfuffle puts two to four nearby iPhones in the same kart race. One person hosts, everyone else taps Join, and there's no internet or account needed. Every racer gets a secret mission, and after the podium one of them is shown on every screen. On your own, race the computer in six worlds or play the 48-race story of Nell and the League of Terrible Inventions.",
-    icon: "/assets/apps/kartfuffle/icon.png",
+      "Kartraption puts two to four nearby iPhones in the same kart race. One person hosts, everyone else taps Join, and there's no internet or account needed. Every racer gets a secret mission, and after the podium one of them is shown on every screen. On your own, race the computer in six worlds or play the 48-race story of Nell and the League of Terrible Inventions.",
+    icon: "/assets/apps/kartraption/icon.png",
     rating: 0,
     ratingsCount: 0,
     price: "Free",
@@ -162,18 +162,18 @@ const CATALOG: AppEntry[] = [
       "Paint, numbers, stickers, gear and suits for your kart",
       "No ads, chat, strangers or tracking",
     ],
-    privacyInfo: "No data collected",
+    privacyInfo: "Data not linked to you", // only with the play counts turned on; matches the published App Store label
     platforms: ["iPhone"],
     // The two one-time purchases are left out until launch, so no price shows on the site.
-    // At launch add inAppPurchases: "Kartfuffle Party Pass" and "Kartfuffle Full Game", with their prices.
+    // At launch add inAppPurchases: "Kartraption Party Pass" and "Kartraption Full Game", with their prices.
     privacyNotes: [
       {
         heading: "Local Network",
-        body: "With your permission, Kartfuffle uses the local network to show a race you host to nearby iPhones, find races, and talk to the iPhones in your race. Your player name, driver, kart look, race record, up to three names of friends you've raced with most, kart position and race results go only to the phones in that race, and never to us. Phones looking for a race see only the host's driver.",
+        body: "With your permission, Kartraption uses the local network to show a race you host to nearby iPhones, find races, and talk to the iPhones in your race. Your player name, driver, kart look, race record, kart position and race results go only to the phones in that race, and never to us. Phones looking for a race see only the host's driver.",
       },
     ],
-    legal: { privacy: "/kartfuffle/privacy", terms: "/kartfuffle/terms" },
-    landingPath: "/kartfuffle",
+    legal: { privacy: "/kartraption/privacy", terms: "/kartraption/terms" },
+    landingPath: "/kartraption",
     legalEffectiveDate: "December 29, 2026",
     accent: "#0F6E6A",
     tint: "rgba(15,110,106,.12)",
@@ -188,8 +188,8 @@ const CATALOG: AppEntry[] = [
     ],
     screen: {
       kind: "image",
-      src: "/assets/apps/kartfuffle/screen-1.webp",
-      alt: "Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them",
+      src: "/assets/apps/kartraption/screen-1.webp",
+      alt: "Four karts side by side on an Island bend in Kartraption, with a waterfall behind them",
       landscape: true, // the game is locked to landscape
     },
   },

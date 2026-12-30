@@ -2,35 +2,34 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalHeader, SupportEmail, legalExt, legalH2, legalUl } from "../../components/legal";
 
-// Mirrors release/website-content/privacy.md in the Kartfuffle repo. Update both together.
+// Mirrors release/website-content/privacy.md in the Kartraption repo. Update both together.
 // This URL is the Privacy Policy URL in App Store Connect.
-const EFFECTIVE_DATE = "December 29, 2026";
+const EFFECTIVE_DATE = "December 30, 2026";
 
 export const metadata: Metadata = {
-  title: "Kartfuffle — Privacy Policy",
+  title: "Kartraption — Privacy Policy",
   description:
-    "No account, ads or tracking. Kartfuffle sends anonymous play counts you can turn off. When you race together, the iPhones talk straight to each other.",
-  alternates: { canonical: "/kartfuffle/privacy" },
+    "No account, ads or tracking. Anonymous play counts are off unless you turn them on. When you race together, the iPhones talk straight to each other.",
+  alternates: { canonical: "/kartraption/privacy" },
 };
 
-export default function KartfufflePrivacyPage() {
+export default function KartraptionPrivacyPage() {
   return (
     <article className="max-w-2xl mx-auto px-6 pt-28 pb-20">
-      <LegalHeader title="Privacy Policy" effectiveDate={EFFECTIVE_DATE} appName="Kartfuffle" />
+      <LegalHeader title="Privacy Policy" effectiveDate={EFFECTIVE_DATE} appName="Kartraption" />
 
       <div className="mt-8 space-y-5 text-[var(--ink)]/80 leading-relaxed border-t border-[var(--border)] pt-8">
         <p>
-          Kartfuffle is a kart racing game for nearby iPhones from Frozen Grape Studios. It is coming
+          Kartraption is a kart racing game for nearby iPhones from Frozen Grape Studios. It is coming
           soon. This policy describes version 1.0.
         </p>
         <h2 id="in-short" className={legalH2}>In short</h2>
         <ul className={legalUl}>
           <li>
-            There&rsquo;s no Kartfuffle account, and there are no ads or tracking.
+            There&rsquo;s no Kartraption account, and there are no ads or tracking.
           </li>
           <li>
-            The game sends us anonymous play counts, such as how many players finish a race with a
-            friend. They don&rsquo;t tell us who you are, and you can turn them off.
+            If you turn them on, the game sends us anonymous play counts, such as how many players finish a race with a friend. They&rsquo;re off until you do, and they don&rsquo;t tell us who you are.
           </li>
           <li>
             When you race together, the phones talk straight to each other.
@@ -45,9 +44,8 @@ export default function KartfufflePrivacyPage() {
         </ul>
         <h2 id="what-stays-on-your-iphone" className={legalH2}>What stays on your iPhone</h2>
         <p>
-          Kartfuffle saves your player name, driver, kart look, story progress, best times,
-          race record and settings on your iPhone. It remembers the names of up to eight friends
-          you&rsquo;ve raced with. It also saves how many free races you&rsquo;ve hosted and whether
+          Kartraption saves your player name, driver, kart look, story progress, best times,
+          race record and settings on your iPhone. It remembers the names of up to eight friends you&rsquo;ve raced with, and never sends them to anybody. It also saves how many free races you&rsquo;ve hosted and whether
           you have the Party Pass or the Full Game, and notes which play counts (below) it has
           already sent. We don&rsquo;t receive your saved game. Depending on
           your settings, it may be included in a device backup that Apple manages.
@@ -56,8 +54,7 @@ export default function KartfufflePrivacyPage() {
         <ul className={legalUl}>
           <li>
             <strong>To the phones in your race:</strong> your player name, your driver, how your kart
-            looks, its race record (races, wins and crashes), up to three names of friends
-            you&rsquo;ve raced with most, where your kart is while you race, and your race and
+            looks, its race record (races, wins and crashes), where your kart is while you race, and your race and
             mission results.
           </li>
           <li>
@@ -66,28 +63,26 @@ export default function KartfufflePrivacyPage() {
           </li>
           <li>
             <strong>To us:</strong> nothing about the race itself, which doesn&rsquo;t pass through a
-            server. The play counts below include that a race with friends was finished, but not who was
-            in it.
+            server. If you&rsquo;ve turned the play counts on, they include that a race with friends was finished, but not who was in it.
           </li>
         </ul>
         <p>
-          Kartfuffle has no chat and no online play. Pick a player name you&rsquo;re happy for the
+          Kartraption has no chat and no online play. Pick a player name you&rsquo;re happy for the
           people in your race to see. You don&rsquo;t have to set one.
         </p>
         <h2 id="local-network-access" className={legalH2}>Local Network access</h2>
         <p>
-          iOS asks for permission the first time you host or join a race. Kartfuffle uses it only to
+          iOS asks for permission the first time you host or join a race. Kartraption uses it only to
           show a race you host to nearby iPhones, find races, and talk to the iPhones in your race. You can say no and still play alone. You can
-          change it anytime in the iPhone&rsquo;s Settings › Apps › Kartfuffle.
+          change it anytime in the iPhone&rsquo;s Settings › Apps › Kartraption.
         </p>
         <h2 id="what-we-collect" className={legalH2}>What we collect</h2>
         <p>
-          Anonymous play counts, and nothing else. They show us which parts of the game people reach,
-          so we can make it better.
+          Nothing, unless you turn on anonymous play counts. They show us which parts of the game people reach, so we can make it better. The game plays the same either way.
         </p>
         <ul className={legalUl}>
           <li>
-            <strong>What&rsquo;s sent:</strong> a few firsts, once each. They are: opening the game, coming back a day or a week later, finishing a race alone, finishing the fourth story race, tapping RACE WITH FRIENDS, finding another phone, finishing a race with friends, a rematch, a race with three or more people, seeing the purchase screen, tapping a price, and which purchase you make first. The game&rsquo;s version, the date you first opened it, and whether it&rsquo;s a test copy go with them.
+            <strong>What&rsquo;s sent:</strong> a few firsts, once each. They are: opening the game, coming back a day or a week later, finishing a race alone, finishing the fourth story race, tapping RACE WITH FRIENDS, finding another phone, finishing a race with friends, a rematch, a race with three or more people, seeing the purchase screen, tapping a price, and which purchase you make first. The game&rsquo;s version, the date you first turned the counts on, and whether it&rsquo;s a test copy go with them.
           </li>
           <li>
             <strong>What isn&rsquo;t:</strong> your player name, your friends&rsquo; names, your email address, Apple Account, location, or any ID for you or your iPhone. Each send has a random number made for that send alone, so we don&rsquo;t count it twice. We delete those numbers after about 30 days.
@@ -99,19 +94,18 @@ export default function KartfufflePrivacyPage() {
             <strong>What any connection shows:</strong> anything sent online shows the company that receives it your internet address, and details such as the app&rsquo;s version, the iPhone&rsquo;s software and its language. We don&rsquo;t save those with the counts, or use them to work out who or where you are.
           </li>
           <li>
-            <strong>Turning it off:</strong> on the home screen, tap the gear, then tap ANONYMOUS PLAY COUNTS ON so it says OFF. From then on the game doesn&rsquo;t note or send any.
+            <strong>Turning it on or off:</strong> on the home screen, tap the gear, then tap SHARE ANONYMOUS PLAY COUNTS. While it says OFF, the game doesn&rsquo;t note or send any.
           </li>
         </ul>
         <p>
-          Kartfuffle has no advertising or tracking code. It doesn&rsquo;t collect your name, email,
+          Kartraption has no advertising or tracking code. It doesn&rsquo;t collect your name, email,
           location, contacts or advertising identifier.
         </p>
         <h2 id="purchases" className={legalH2}>Purchases</h2>
         <p>
-          Apple processes the two optional purchases, the Party Pass and the Full Game. Kartfuffle
+          Apple processes the two optional purchases, the Party Pass and the Full Game. Kartraption
           reads Apple&rsquo;s signed record of them on your iPhone to know what to open. We never
-          receive your card details. The play counts include which purchase came first, but not who made
-          it.{" "}
+          receive your card details. If they&rsquo;re on, the play counts include which purchase came first, but not who made it.{" "}
           <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" className={legalExt}>Apple&rsquo;s
           privacy policy</a> covers how Apple handles the payment. Buying and restoring need an
           internet connection.
@@ -130,15 +124,18 @@ export default function KartfufflePrivacyPage() {
           nothing about you for us to look up or delete, and they have no end date.
         </p>
         <p>
-          Your saved game stays on your iPhone until you delete Kartfuffle. Deleting the app deletes your
+          Your saved game stays on your iPhone until you delete Kartraption. Deleting the app deletes your
           progress, kart look and settings. A backup managed by Apple may keep a copy. Your purchases
           stay with your Apple Account.
         </p>
         <h2 id="children" className={legalH2}>Children</h2>
         <p>
-          Kartfuffle isn&rsquo;t in the App Store&rsquo;s Kids category. It doesn&rsquo;t ask
-          anyone, including children, for personal information, and the play counts don&rsquo;t say who
-          anyone is. It has no chat, ads or strangers.
+          Kartraption isn&rsquo;t in the App Store&rsquo;s Kids category. It doesn&rsquo;t ask anyone, including children, for personal information, and it has no chat, ads or strangers. The play counts are off unless somebody turns them on.
+        </p>
+        <p>
+          Some places, such as Texas, require apps to check a player&rsquo;s age group. There, on iOS 26.2 or later, the game asks Apple for it when it opens. Apple may tell you that it was shared. We use it only to keep the
+          play counts away from anyone under 18, or whose age group we don&rsquo;t get. It isn&rsquo;t saved and
+          never leaves the iPhone.
         </p>
         <h2 id="if-you-email-us" className={legalH2}>If you email us</h2>
         <p>
@@ -147,13 +144,13 @@ export default function KartfufflePrivacyPage() {
         </p>
         <h2 id="changes" className={legalH2}>Changes</h2>
         <p>
-          If Kartfuffle&rsquo;s data practices change, we&rsquo;ll update this page and its date
+          If Kartraption&rsquo;s data practices change, we&rsquo;ll update this page and its date
           before the change takes effect.
         </p>
         <h2 id="contact" className={legalH2}>Contact</h2>
         <p>
           Email <SupportEmail /> or visit{" "}
-          <Link href="/kartfuffle/support" className={legalExt}>Kartfuffle Support</Link>.
+          <Link href="/kartraption/support" className={legalExt}>Kartraption Support</Link>.
         </p>
       </div>
     </article>

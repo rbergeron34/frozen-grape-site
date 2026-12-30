@@ -4,9 +4,9 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import { getApp, smartAppBanner } from "@/lib/apps";
 import { navScene } from "../components/nav/navScene";
-import "./kartfuffle.css";
+import "./kartraption.css";
 
-// Landing page for Kartfuffle, coming soon. This URL is the Marketing URL in
+// Landing page for Kartraption, coming soon. This URL is the Marketing URL in
 // App Store Connect. Facts mirror release/metadata/listing-copy.md in the game's
 // repo and src/lib/apps.ts, so update them together.
 // Before launch: no price and no App Store badge on this page.
@@ -15,18 +15,18 @@ const display = localFont({ src: "../../fonts/barlow-condensed-black.ttf", weigh
 const text = localFont({ src: "../../fonts/nunito.woff2", weight: "400 900", variable: "--font-kfl-text", display: "swap" });
 
 const NAV_SCENE = { bg: "#0c1422", ink: "#ffffff", muted: "#b8c4d6", accent: "#ffb81f" };
-const ART = "/assets/apps/kartfuffle";
-const TITLE = "Kartfuffle: race the people next to you";
+const ART = "/assets/apps/kartraption";
+const TITLE = "Kartraption: race the people next to you";
 const DESCRIPTION =
   "Kart racing for two to four people on nearby iPhones. Everyone gets a secret mission. No internet, accounts or ads. Coming soon.";
-const OG = { url: `${ART}/og.png`, width: 1200, height: 630, alt: "The Kartfuffle logo over its four drivers, Nell, Kit, Bea and Otis. Race the people next to you." };
+const OG = { url: `${ART}/og.png`, width: 1200, height: 630, alt: "The Kartraption logo over its four drivers, Nell, Kit, Bea and Otis. Race the people next to you." };
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/kartfuffle" },
-  ...smartAppBanner("kartfuffle"),
-  openGraph: { type: "website", url: "/kartfuffle", title: TITLE, description: DESCRIPTION, images: [OG] },
+  alternates: { canonical: "/kartraption" },
+  ...smartAppBanner("kartraption"),
+  openGraph: { type: "website", url: "/kartraption", title: TITLE, description: DESCRIPTION, images: [OG] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG] },
 };
 
@@ -59,14 +59,14 @@ const PROMISES = [
   { title: "No accounts or ads", body: "No tracking either. Your progress stays on your iPhone." },
 ];
 
-export default function KartfufflePage() {
-  const app = getApp("kartfuffle");
+export default function KartraptionPage() {
+  const app = getApp("kartraption");
   return (
     <div className={`kfl ${display.variable} ${text.variable}`} {...navScene(NAV_SCENE)}>
       <section className="kfl-hero">
         <div className="kfl-wrap">
           <h1 className="kfl-logo">
-            <Image src={`${ART}/wordmark.webp`} alt="Kartfuffle" width={1200} height={400} priority sizes="(max-width: 720px) 88vw, 560px" />
+            <Image src={`${ART}/wordmark.webp`} alt="Kartraption" width={1200} height={400} priority sizes="(max-width: 720px) 88vw, 560px" />
           </h1>
           <p className="kfl-tag">Race the people next to you.</p>
           <p className="kfl-lede">
@@ -81,7 +81,7 @@ export default function KartfufflePage() {
           <div className="kfl-phone">
             <Image
               src={`${ART}/screen-1.webp`}
-              alt="Four karts side by side on an Island bend in Kartfuffle, with a waterfall behind them"
+              alt="Four karts side by side on an Island bend in Kartraption, with a waterfall behind them"
               width={1966}
               height={904}
               priority
@@ -174,8 +174,8 @@ export default function KartfufflePage() {
           <p className="kfl-fine">
             For iPhone with iOS 17 or later. Some art, voices and music were made with AI tools.
           </p>
-          <nav className="kfl-links" aria-label="Kartfuffle links">
-            <Link href="/kartfuffle/support">Support</Link>
+          <nav className="kfl-links" aria-label="Kartraption links">
+            <Link href="/kartraption/support">Support</Link>
             <Link href={app?.legal?.privacy ?? "/privacy"}>Privacy</Link>
             <Link href={app?.legal?.terms ?? "/terms"}>Terms</Link>
           </nav>

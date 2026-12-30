@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/count21/support",
     "/hoopstrivia2/support",
     "/dailyproverb/support",
-    "/kartfuffle/support",
+    "/kartraption/support",
     "/glowcount/support",
     "/ballaroundtheworld/support",
   ].map((path) => ({

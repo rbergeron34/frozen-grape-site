@@ -19,7 +19,7 @@ export const MILESTONES: Record<string, ReadonlySet<string>> = {
     "out", "shop-rose", "shop-opened", "price", "cancelled", "failed",
     "first-welcome200", "first-rolls60", "first-rolls340", "first-rolls800", "first-rolls1800",
   ]),
-  // What each one means: docs/brief/U2-play-counts.md in the Kartfuffle repo. Its report: docs/counts-report-kartfuffle.sql.
+  // What each one means: docs/brief/U2-play-counts.md in the Kartraption repo. The game was called Kartfuffle; this key stays, because the app sends it. Its report: docs/counts-report-kartfuffle.sql.
   kartfuffle: new Set([
     "open", "day-1", "day-7", "race-1", "story-4",
     "friends", "found", "friend-race", "rematch", "friends-3",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getApp } from "./apps";
 
 // Link-preview images. The og.png files come from scripts/share-images.mjs,
-// except Kartfuffle's, Ball Around the World's and Glowcount's own art and Hoops Trivia 2.0's generated route.
+// except Kartraption's, Ball Around the World's and Glowcount's own art and Hoops Trivia 2.0's generated route.
 const SHARE_IMAGES: Record<string, string> = {
   "guiding-light": "/assets/apps/guiding-light/og.png",
   brighterstart: "/assets/apps/brighterstart/og.png",
@@ -11,7 +11,7 @@ const SHARE_IMAGES: Record<string, string> = {
   count21: "/assets/apps/count21/og.png",
   "hoops-connect": "/assets/apps/hoops-connect/og.png",
   passphoto: "/assets/apps/passphoto/og.png",
-  kartfuffle: "/assets/apps/kartfuffle/og.png",
+  kartraption: "/assets/apps/kartraption/og.png",
   ballaroundtheworld: "/assets/apps/ballaroundtheworld/og.png",
   glowcount: "/assets/apps/glowcount/og.png",
   hoopstrivia2: "/hoopstrivia2/opengraph-image",
