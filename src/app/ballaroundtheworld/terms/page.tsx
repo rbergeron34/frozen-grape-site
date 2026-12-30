@@ -30,12 +30,15 @@ export default function BallAroundTheWorldTermsPage() {
             <tr><td className="border-b border-[var(--border)] py-2">60 rolls</td><td className="border-b border-[var(--border)] py-2">$0.99</td></tr>
             <tr><td className="border-b border-[var(--border)] py-2">340 rolls</td><td className="border-b border-[var(--border)] py-2">$4.99</td></tr>
             <tr><td className="border-b border-[var(--border)] py-2">800 rolls</td><td className="border-b border-[var(--border)] py-2">$9.99</td></tr>
+            <tr><td className="border-b border-[var(--border)] py-2">1,800 rolls</td><td className="border-b border-[var(--border)] py-2">$19.99</td></tr>
+            <tr><td className="border-b border-[var(--border)] py-2">Welcome offer, 200 rolls, once per player</td><td className="border-b border-[var(--border)] py-2">$1.99</td></tr>
           </tbody>
         </table>
         <ul className={legalUl}>
+          <li>The first time you buy each pack in a game, it brings 50% more: 90, 510, 1,200 or 2,700 rolls. The welcome offer always brings 200.</li>
           <li>The App Store shows your local price before you confirm. Apple charges your Apple Account.</li>
           <li>Rolls are used up as you play. These aren&rsquo;t subscriptions, and nothing renews.</li>
-          <li>Rolls you&rsquo;ve bought are part of your saved game. They can&rsquo;t be restored like a one-time unlock. They move to a new iPhone only with your game, through your own iCloud. Starting over erases them.</li>
+          <li>Rolls you&rsquo;ve bought are part of your saved game. They can&rsquo;t be restored like a one-time unlock. They can only reach a new iPhone with your game, through your own iCloud, and we can&rsquo;t promise that it will arrive. Starting over erases them.</li>
           <li>Rolls are the only thing sold. Cards, coins and gear come from playing.</li>
           <li>Apple handles refunds. Request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer" className={legalExt}>reportaproblem.apple.com</a>.</li>
           <li>If you&rsquo;re under 18, ask a parent or guardian before you buy.</li>

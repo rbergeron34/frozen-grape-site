@@ -19,7 +19,7 @@ export default function BallAroundTheWorldPrivacyPage() {
         <p>Ball Around the World is a dice board game from Frozen Grape Studios.</p>
         <h2 id="in-short" className={legalH2}>In short</h2>
         <ul className={legalUl}>
-          <li>Your game is saved on your iPhone. If iCloud is on, a copy also goes in your own iCloud, so it can follow you to a new phone. We can&rsquo;t see either one.</li>
+          <li>Your game is saved on your iPhone. If iCloud is on, a copy also goes in your own iCloud. We can&rsquo;t see either one.</li>
           <li>There&rsquo;s no account, and there are no ads, analytics or tracking.</li>
           <li>Apple handles purchases. We never see your payment details.</li>
           <li>App Store privacy label: <strong>Data Not Collected</strong>.</li>
@@ -28,7 +28,7 @@ export default function BallAroundTheWorldPrivacyPage() {
         <p>The game saves your progress: where you are, what you&rsquo;ve built, your coins, rolls, cards and gear, and which purchases have been added to your rolls. It also saves your sound and music settings. It keeps a few spare copies, so one damaged file doesn&rsquo;t lose your game.</p>
         <p>We don&rsquo;t receive any of this. Depending on your settings, it may be part of a device backup that Apple manages.</p>
         <h2 id="icloud" className={legalH2}>iCloud</h2>
-        <p>If you&rsquo;re signed in to iCloud and it&rsquo;s on for Ball Around the World, the game keeps a copy of your progress there. It uses Apple&rsquo;s key-value storage, a small space that belongs to your Apple Account. On a new iPhone with the same account, the game can carry on from that copy.</p>
+        <p>If you&rsquo;re signed in to iCloud and it&rsquo;s on for Ball Around the World, the game keeps a copy of your progress there. It uses Apple&rsquo;s key-value storage, a small space that belongs to your Apple Account. If you play on another iPhone with the same account, the game there can use that copy.</p>
         <ul className={legalUl}>
           <li><strong>What&rsquo;s in it:</strong> the progress listed above. It has no name, email address or other contact details.</li>
           <li><strong>How your phones are told apart:</strong> each iPhone&rsquo;s copy is filed under a short code. The code is made from an ID that Apple gives our apps on that phone. We never receive it.</li>
