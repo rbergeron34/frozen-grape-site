@@ -36,11 +36,11 @@ export default function BallAroundTheWorldSupportPage() {
         <p>Never send passwords or payment details.</p>
         <h2 id="quick-answers" className={legalH2}>Quick answers</h2>
         <h3 id="i-m-out-of-rolls-what-now" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">I&rsquo;m out of rolls. What now?</h3>
-        <p>When you have fewer than 50, five come back free every 30 minutes, whether the game is open or closed. Prizes can take you above 50. While you wait, you can still spend coins in BUILD or drop any balls you have in RIM DROP. If you&rsquo;d rather not wait, tap your rolls to buy more.</p>
+        <p>When you have fewer than 50, five come back free every 30 minutes, whether the game is open or closed. Tap your rolls to pick up two more every 8 hours. Prizes can take you above 50. While you wait, you can still spend coins in BUILD or drop any balls you have in RIM DROP. If you&rsquo;d rather not wait, tap your rolls to buy more.</p>
         <h3 id="can-i-get-better-at-it" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Can I get better at it?</h3>
         <p>No. Chance decides everything. There&rsquo;s nothing to aim or time, and tapping sooner or later doesn&rsquo;t change what you get.</p>
         <h3 id="what-can-i-buy" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">What can I buy?</h3>
-        <p>Only rolls: 60 for $0.99, 340 for $4.99 or 800 for $9.99 in the US. The App Store shows your local price. Cards and coins can&rsquo;t be bought, and there are no ads or subscriptions.</p>
+        <p>Only rolls: 60 for $0.99, 340 for $4.99, 800 for $9.99 or 1,800 for $19.99 in the US, and a one-time welcome offer of 200 for $1.99. The first time you buy each of the four sizes, it brings 50% more. The App Store shows your local price. Cards and coins can&rsquo;t be bought, and there are no ads or subscriptions.</p>
         <h3 id="what-are-the-odds" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">What are the odds?</h3>
         <p>They&rsquo;re in the game. Tap your rolls, then THE ODDS. Buying rolls gives you more turns with the same odds.</p>
         <h3 id="i-bought-rolls-and-they-didn-t-come" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">I bought rolls and they didn&rsquo;t come</h3>
@@ -48,11 +48,11 @@ export default function BallAroundTheWorldSupportPage() {
         <h3 id="can-i-get-a-refund" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Can I get a refund?</h3>
         <p>Apple processes every payment, so refunds go through Apple. Sign in at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer" className={legalExt}>reportaproblem.apple.com</a>, choose &ldquo;I&rsquo;d like to&rdquo;, then &ldquo;Request a refund&rdquo;. We can&rsquo;t issue refunds ourselves.</p>
         <h3 id="can-i-restore-rolls-i-bought-before" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Can I restore rolls I bought before?</h3>
-        <p>Rolls are used up as you play, so there&rsquo;s nothing to restore. The ones you have left are part of your saved game, and move to a new iPhone with it.</p>
+        <p>Rolls are used up as you play, so there&rsquo;s nothing to restore. The ones you have left are part of your saved game.</p>
         <h3 id="where-is-my-game-saved" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">Where is my game saved?</h3>
         <p>On your iPhone, and in your own iCloud if it&rsquo;s on for Ball Around the World. We can&rsquo;t see it, so we can&rsquo;t restore a lost game for you.</p>
         <h3 id="how-do-i-move-to-a-new-iphone" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">How do I move to a new iPhone?</h3>
-        <p>Use the same Apple Account on both, with iCloud on for Ball Around the World. Open the game on your old iPhone while it&rsquo;s online, play a roll, then leave the game so it saves. Install it on the new one and open it before you start playing. Your game can take a few minutes to arrive. If you&rsquo;ve already played for a while on the new iPhone, it keeps that game instead.</p>
+        <p>Use the same Apple Account on both, with iCloud on for Ball Around the World. Open the game on your old iPhone while it&rsquo;s online, play a roll, then leave the game so it saves. Install it on the new one and open it before you start playing. Your game can take a few minutes to arrive. This depends on iCloud, so keep the game on your old iPhone until you see your progress on the new one. If you&rsquo;ve already played for a while on the new iPhone, it keeps that game instead.</p>
         <h3 id="my-game-didn-t-come-across" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">My game didn&rsquo;t come across</h3>
         <p>Check that both iPhones use the same Apple Account, and that iCloud is on for Ball Around the World in Settings › [your name] › iCloud. Check that both are online. Then open the game on the old iPhone again, wait a minute, and reopen it on the new one.</p>
         <h3 id="it-says-to-update-the-game" className="pt-2 font-bold text-[var(--ink)] scroll-mt-24">It says to update the game</h3>
