@@ -53,7 +53,7 @@ export const SCENES: Record<string, ShowcaseScene> = {
     background: "#dfeefc", glow: "#a4d0f7", ink: "#0f2f63", muted: "#3f5a83",
     accent: "#114fa0", surface: "#f7fbffbb", border: "#114fa026", buttonInk: "#ffffff", activity: "basketball",
   },
-  kartfuffle: {
+  kartraption: {
     background: "#e4f4ef", glow: "#a8ddd4", ink: "#143331", muted: "#48655f",
     accent: "#0f6e6a", surface: "#f8fffcbb", border: "#0f6e6a26", buttonInk: "#ffffff",
   },

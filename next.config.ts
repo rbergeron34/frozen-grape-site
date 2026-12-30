@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
         destination: "/apps/daily-proverb",
         permanent: true,
       },
+      // Kartfuffle was renamed Kartraption on 2026-12-30; older builds and links use the old address.
+      { source: "/kartfuffle/:path*", destination: "/kartraption/:path*", permanent: true },
+      { source: "/apps/kartfuffle/:path*", destination: "/apps/kartraption/:path*", permanent: true },
       // Hoop Slate's App Store listing links here for its privacy policy and
       // support URL; the real pages live under /hoopsconnect.
       {

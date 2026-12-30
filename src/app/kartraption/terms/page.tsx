@@ -2,37 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalHeader, SupportEmail, legalExt, legalH2, legalUl } from "../../components/legal";
 
-// Mirrors release/website-content/terms.md in the Kartfuffle repo. Update both together.
+// Mirrors release/website-content/terms.md in the Kartraption repo. Update both together.
 // Leave the price out until launch: the App Store shows it before anyone buys.
 const EFFECTIVE_DATE = "December 29, 2026";
 
 export const metadata: Metadata = {
-  title: "Kartfuffle — Terms of Use",
+  title: "Kartraption — Terms of Use",
   description:
-    "Terms of use for Kartfuffle, a kart racing game for nearby iPhones.",
-  alternates: { canonical: "/kartfuffle/terms" },
+    "Terms of use for Kartraption, a kart racing game for nearby iPhones.",
+  alternates: { canonical: "/kartraption/terms" },
 };
 
-export default function KartfuffleTermsPage() {
+export default function KartraptionTermsPage() {
   return (
     <article className="max-w-2xl mx-auto px-6 pt-28 pb-20">
-      <LegalHeader title="Terms of Use" effectiveDate={EFFECTIVE_DATE} appName="Kartfuffle" />
+      <LegalHeader title="Terms of Use" effectiveDate={EFFECTIVE_DATE} appName="Kartraption" />
 
       <div className="mt-8 space-y-5 text-[var(--ink)]/80 leading-relaxed border-t border-[var(--border)] pt-8">
         <h2 id="agreement" className={legalH2}>Agreement</h2>
         <p>
-          These terms cover your use of Kartfuffle. By downloading or using the app, you agree to
+          These terms cover your use of Kartraption. By downloading or using the app, you agree to
           them. If you don&rsquo;t agree, please don&rsquo;t use the app. If anything is unclear, ask
           us at <SupportEmail />.
         </p>
-        <h2 id="what-kartfuffle-is" className={legalH2}>What Kartfuffle is</h2>
+        <h2 id="what-kartraption-is" className={legalH2}>What Kartraption is</h2>
         <p>
-          Kartfuffle is a kart racing game for two to four people on nearby iPhones, or for one person
+          Kartraption is a kart racing game for two to four people on nearby iPhones, or for one person
           against computer karts. It is a game for fun. It has no prizes, gambling or in-game money.
         </p>
         <h2 id="license" className={legalH2}>License</h2>
         <p>
-          We grant you a personal, non-exclusive, non-transferable license to use Kartfuffle on Apple
+          We grant you a personal, non-exclusive, non-transferable license to use Kartraption on Apple
           devices you own or control, as the App Store terms permit. Your use is also governed by
           Apple&rsquo;s standard{" "}
           <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" className={legalExt}>Licensed
@@ -102,25 +102,25 @@ export default function KartfuffleTermsPage() {
         </p>
         <h2 id="privacy" className={legalH2}>Privacy</h2>
         <p>
-          The <Link href="/kartfuffle/privacy" className={legalExt}>Privacy Policy</Link> explains
+          The <Link href="/kartraption/privacy" className={legalExt}>Privacy Policy</Link> explains
           what stays on your iPhone and what goes to the other phones in your race.
         </p>
         <h2 id="as-is" className={legalH2}>As is</h2>
         <p>
-          Kartfuffle is provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo; without
+          Kartraption is provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo; without
           warranties of any kind, to the extent the law allows. We don&rsquo;t promise that it will be
           free of errors or always work.
         </p>
         <h2 id="limit-of-liability" className={legalH2}>Limit of liability</h2>
         <p>
           To the extent the law allows, Frozen Grape isn&rsquo;t liable for indirect, incidental,
-          special or consequential damages from your use of Kartfuffle. Nothing in these terms limits
+          special or consequential damages from your use of Kartraption. Nothing in these terms limits
           rights that the law says can&rsquo;t be limited.
         </p>
         <h2 id="changes" className={legalH2}>Changes</h2>
         <p>
           We may update these terms when the app or the law changes. The date at the top shows the
-          latest version. If you keep using Kartfuffle after a change, you accept the new terms.
+          latest version. If you keep using Kartraption after a change, you accept the new terms.
         </p>
         <h2 id="governing-law" className={legalH2}>Governing law</h2>
         <p>

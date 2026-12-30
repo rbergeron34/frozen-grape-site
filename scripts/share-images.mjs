@@ -1,7 +1,7 @@
 // Renders each app's 1200×630 link-preview image to public/assets/apps/<slug>/og.png.
 // Uses the site's own fonts and screenshots, and the installed Google Chrome:
 //   node scripts/share-images.mjs [slug …]
-// Kartfuffle and Hoops Trivia 2.0 have their own art and aren't listed here.
+// Kartraption and Hoops Trivia 2.0 have their own art and aren't listed here.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -5,13 +5,13 @@ import type { ReactNode } from "react";
 import { SUPPORT_EMAIL } from "@/lib/studio";
 import { legalUl } from "../../components/legal";
 
-// Mirrors release/website-content/support.md in the Kartfuffle repo. Update both together.
+// Mirrors release/website-content/support.md in the Kartraption repo. Update both together.
 // This URL is the Support URL in App Store Connect. Menu names must match the game word for word.
 
 export const metadata: Metadata = {
-  title: "Kartfuffle — Support",
-  description: "Help with Kartfuffle: racing with friends nearby, secret missions, the full game and restoring a purchase.",
-  alternates: { canonical: "/kartfuffle/support" },
+  title: "Kartraption — Support",
+  description: "Help with Kartraption: racing with friends nearby, secret missions, the full game and restoring a purchase.",
+  alternates: { canonical: "/kartraption/support" },
 };
 
 const mail = (subject: string) => `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}`;
@@ -42,10 +42,10 @@ const QA: { q: string; a: ReactNode }[] = [
               Wi-Fi is turned on.
             </li>
             <li>
-              Local Network access is on: Settings › Apps › Kartfuffle › Local Network.
+              Local Network access is on: Settings › Apps › Kartraption › Local Network.
             </li>
             <li>
-              Both have the same version of Kartfuffle. If the screen says UPDATE THE GAME ON EVERY PHONE,
+              Both have the same version of Kartraption. If the screen says UPDATE THE GAME ON EVERY PHONE,
               update both.
             </li>
             <li>
@@ -74,7 +74,7 @@ const QA: { q: string; a: ReactNode }[] = [
     a: (
         <>
           <p>
-            No. Kartfuffle only connects iPhones that are near each other. There is no online play.
+            No. Kartraption only connects iPhones that are near each other. There is no online play.
           </p>
         </>
     ),
@@ -207,7 +207,7 @@ const QA: { q: string; a: ReactNode }[] = [
     a: (
         <>
           <p>
-            Kartfuffle needs an iPhone with iOS 17 or later. You play with the phone on its side. It
+            Kartraption needs an iPhone with iOS 17 or later. You play with the phone on its side. It
             takes about 480 MB once installed.
           </p>
         </>
@@ -215,31 +215,31 @@ const QA: { q: string; a: ReactNode }[] = [
   },
 ];
 
-export default function KartfuffleSupportPage() {
+export default function KartraptionSupportPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pt-28 pb-20">
       <div className="flex items-center gap-4">
-        <Image src="/assets/apps/kartfuffle/icon.png" alt="Kartfuffle icon" width={72} height={72} className="rounded-2xl shadow-md" />
+        <Image src="/assets/apps/kartraption/icon.png" alt="Kartraption icon" width={72} height={72} className="rounded-2xl shadow-md" />
         <div>
-          <p className="text-sm font-bold text-[#0F6E6A] uppercase tracking-wider">Kartfuffle · Coming soon</p>
+          <p className="text-sm font-bold text-[#0F6E6A] uppercase tracking-wider">Kartraption · Coming soon</p>
           <h1 className="text-4xl font-extrabold tracking-tight">Support</h1>
         </div>
       </div>
       <p className="mt-6 text-[var(--muted)] text-lg max-w-2xl">
-        Kartfuffle is a kart racing game for two to four nearby iPhones. Stuck on something, or found
+        Kartraption is a kart racing game for two to four nearby iPhones. Stuck on something, or found
         a bug? We read every message.
       </p>
 
       <div className="mt-8 grid sm:grid-cols-2 gap-4">
-        <a href={mail("Kartfuffle support")} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--ink)] transition-colors">
+        <a href={mail("Kartraption support")} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--ink)] transition-colors">
           <h2 className="font-bold text-lg">Contact support</h2>
           <p className="text-sm text-[var(--muted)] mt-1">{SUPPORT_EMAIL}</p>
         </a>
-        <a href={mail("Kartfuffle bug report")} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--ink)] transition-colors">
+        <a href={mail("Kartraption bug report")} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--ink)] transition-colors">
           <h2 className="font-bold text-lg">Report a problem</h2>
           <p className="text-sm text-[var(--muted)] mt-1">
             Tell us the iPhone model and iOS version of everyone in the race, the app version (Settings
-            › General › iPhone Storage › Kartfuffle), what happened and what you expected. A screenshot
+            › General › iPhone Storage › Kartraption), what happened and what you expected. A screenshot
             helps. Never send passwords or payment details.
           </p>
         </a>
@@ -256,9 +256,9 @@ export default function KartfuffleSupportPage() {
       </section>
 
       <div className="mt-12 flex flex-wrap gap-5 text-sm">
-        <Link href="/kartfuffle" className="font-medium underline">Kartfuffle home</Link>
-        <Link href="/kartfuffle/privacy" className="font-medium underline">Privacy Policy</Link>
-        <Link href="/kartfuffle/terms" className="font-medium underline">Terms of Use</Link>
+        <Link href="/kartraption" className="font-medium underline">Kartraption home</Link>
+        <Link href="/kartraption/privacy" className="font-medium underline">Privacy Policy</Link>
+        <Link href="/kartraption/terms" className="font-medium underline">Terms of Use</Link>
       </div>
     </div>
   );
