@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function BallAroundTheWorldTermsPage() {
   return (
     <article className="max-w-2xl mx-auto px-6 pt-28 pb-20">
-      <LegalHeader title="Terms of Use" effectiveDate="December 29, 2026" appName="Ball Around the World" />
+      <LegalHeader title="Terms of Use" effectiveDate="December 30, 2026" appName="Ball Around the World" />
       <div className="mt-8 space-y-5 text-[var(--ink)]/80 leading-relaxed border-t border-[var(--border)] pt-8">
         <h2 id="agreement" className={legalH2}>Agreement</h2>
         <p>These terms cover your use of Ball Around the World. By downloading or using the game, you agree to them. If you don&rsquo;t agree, please don&rsquo;t use it. If anything is unclear, ask us at <SupportEmail />.</p>
@@ -40,6 +40,7 @@ export default function BallAroundTheWorldTermsPage() {
           <li>Rolls are used up as you play. These aren&rsquo;t subscriptions, and nothing renews.</li>
           <li>Rolls you&rsquo;ve bought are part of your saved game. They can&rsquo;t be restored like a one-time unlock. They can only reach a new iPhone with your game, through your own iCloud, and we can&rsquo;t promise that it will arrive. Starting over erases them.</li>
           <li>Rolls are the only thing sold. Cards, coins and gear come from playing.</li>
+          <li>We don&rsquo;t sell rolls in Washington State. Please don&rsquo;t buy them if you live there or while you&rsquo;re there. The game itself is free to play there, and the free rolls keep coming.</li>
           <li>Apple handles refunds. Request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer" className={legalExt}>reportaproblem.apple.com</a>.</li>
           <li>If you&rsquo;re under 18, ask a parent or guardian before you buy.</li>
         </ul>
