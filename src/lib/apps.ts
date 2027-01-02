@@ -276,7 +276,7 @@ const CATALOG: AppEntry[] = [
     ratingsCount: 0,
     price: "Free",
     ageRating: "4+",
-    size: "—",
+    size: "373 MB",
     developer: APP_STORE_SELLER,
     features: [
       "Three trips around the world, 20 places and 60 courts",
