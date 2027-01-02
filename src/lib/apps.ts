@@ -265,7 +265,7 @@ const CATALOG: AppEntry[] = [
     name: "Ball Around the World",
     shortName: "Ball World",
     category: "Games",
-    status: "coming-soon",
+    status: "live",
     tagline: "A basketball dice board game.",
     description:
       "A basketball dice board game for iPhone. Roll around 60 courts, build each one, get your ball signed and hop to the next place. Free, with no ads.",
@@ -275,7 +275,7 @@ const CATALOG: AppEntry[] = [
     rating: 0,
     ratingsCount: 0,
     price: "Free",
-    ageRating: "—",
+    ageRating: "4+",
     size: "—",
     developer: APP_STORE_SELLER,
     features: [
@@ -286,6 +286,7 @@ const CATALOG: AppEntry[] = [
       "The odds shown in the game",
       "Play without a connection; follows Reduce Motion",
     ],
+    appStoreUrl: "https://apps.apple.com/us/app/ball-around-the-world/id6853744762",
     privacyInfo: "Data not linked to you",
     platforms: ["iPhone"],
     inAppPurchases: [
