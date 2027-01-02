@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { smartAppBanner } from "@/lib/apps";
-import { AppStoreBadge } from "../components/AppStoreBadge";
 import { navScene } from "../components/nav/navScene";
 import { HERO, ROUTE, STEPS, app } from "./content";
+import { StoreButton } from "./StoreButton";
 import "./ballaroundtheworld.css";
 
 // Bespoke landing page for Ball Around the World. This URL is the Marketing URL
@@ -45,7 +45,7 @@ export default function BallAroundTheWorldPage() {
               your ball signed, and hop to the next place.
             </p>
             <div className="batw-ctas">
-              {live ? <AppStoreBadge href={app.appStoreUrl!} height={48} /> : <Link href="/#notify" className="batw-btn">Get notified</Link>}
+              {live ? <StoreButton href={app.appStoreUrl!} /> : <Link href="/#notify" className="batw-btn">Get notified</Link>}
             </div>
             <p className="batw-fine">Free to play on iPhone with iOS 27 or later. Rolls are the only thing sold. No ads.</p>
           </div>
